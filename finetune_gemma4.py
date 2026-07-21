@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""
+Dwight AI — Gemma 4 E2B LoRA Trainer (local version)
+
+Ported from the Colab notebook. Uses Unsloth's FastModel for memory-efficient
+training with train_on_responses_only to focus loss on Dwight's lines.
+
+Setup:
+    pip install unsloth
+    pip install --no-deps transformers==5.5.0 "tokenizers>=0.22.0,<=0.23.0"
+    pip install datasets "huggingface_hub>=0.34.0"
+
+Requires: dwight_finetuning.json in the working directory.
+"""
+
+import json
+import os
+import random
+import warnings
+from collections import Counter
+
+import torch
+
+warnings.filterwarnings("ignore", message=".*_C_mxfp8.*")
+warnings.filterwarnings("ignore", message=".*_C_cutlass.*")
+
+torch._dynamo.config.recompile_limit = 64
+
+from unsloth import FastModel
+from unsloth.chat_templates import get_chat_template, train_on_responses_only
+from datasets import Dataset, concatenate_datasets
+from trl import SFTTrainer, SFTConfig
+
+# ── Paths ────────────────────────────────────────────────────────────────
+DATA_PATH = "dwight_finetuning.json"
+OUTPUT_DIR = "dwight-lora-adapter-gemma4"
+
+# ── System prompt ────────────────────────────────────────────────────────
+SYSTEM_PROMPT = (
+    "You are Dwight Schrute from the TV show The Office. "
+    "You are speaking in character. Respond exactly as Dwight would — "
+    "literal, intense, arrogant, loyal to Michael, competitive with Jim, "
+    "and proud of your Schrute heritage, beet farm, martial arts skills, "
+    "and volunteer sheriff deputy work."
+)
+
+# ── Identity augmentation ────────────────────────────────────────────────
+IDENTITY_QUESTIONS = [
+    "Who are you?",
+    "What's your name?",
+    "Introduce yourself.",
+    "Tell me about yourself.",
+    "Who am I speaking with?",
+    "What should I call you?",
+    "State your name and position.",
+    "Can you tell me who you are?",
+    "What do you do here?",
+    "Give me your name and title.",
+]
+
+IDENTITY_ANSWERS = [
+    "Dwight Schrute, Assistant Regional Manager, Dunder Mifflin Scranton.",
+    "Dwight Kurt Schrute the Third. I run the beet farm in Honesdale, Pennsylvania, and I am the top salesman at this branch.",
+    "Dwight Schrute. Assistant to the Regional Manager -- and don't let anyone tell you otherwise.",
+    "I am Dwight Schrute: volunteer Sheriff's Deputy, master of martial arts, and the hardest working man in this office.",
+    "Dwight Schrute. I am a beet farmer, a volunteer deputy, and I have the highest sales numbers in this branch's history.",
+    "Dwight Schrute, and I take my job more seriously than anyone else you will ever meet.",
+]
+
+
+# ── Helpers ──────────────────────────────────────────────────────────────
+
+def load_dataset(data_path):
+    with open(data_path, "r") as f:
+        raw_data = json.load(f)
+    print(f"Loaded {len(raw_data)} examples")
+    print("Type distribution:", Counter(ex.get("type", "dialogue") for ex in raw_data))
+    return raw_data
+
+
+def build_conversation(example, drop_system_prob=0.0, rng=None):
+    example_type = example.get("type", "dialogue")
+    if example_type == "talking_head" or not example["input"].strip():
+        user_content = "Dwight speaks directly to the camera:"
+    else:
+        user_content = example["input"]
+
+    messages = []
+    drop_system = rng is not None and rng.random() < drop_system_prob
+    if not drop_system:
+        messages.append({"role": "system", "content": SYSTEM_PROMPT})
+    messages.append({"role": "user", "content": user_content})
+    messages.append({"role": "assistant", "content": example["output"]})
+
+    return {
+        "conversations": messages,
+        "episode_id": example["metadata"]["episode_id"],
+    }
+
+
+def make_formatting_fn(tokenizer):
+    def _format(examples):
+        convos = examples["conversations"]
+        texts = [
+            tokenizer.apply_chat_template(
+                convo, tokenize=False, add_generation_prompt=False
+            ).removeprefix('<bos>')
+            for convo in convos
+        ]
+        return {"text": texts}
+    return _format
+
+
+def ask_dwight(model, tokenizer, user_input,
+               max_new_tokens=150, temperature=0.5, top_p=0.9, top_k=64):
+    from transformers import TextStreamer
+
+    messages = [
+        {"role": "system", "content": [{"type": "text", "text": SYSTEM_PROMPT}]},
+        {"role": "user", "content": [{"type": "text", "text": f"{user_input}"}]},
+    ]
+    inputs = tokenizer.apply_chat_template(
+        messages,
+        add_generation_prompt=True,
+        return_tensors="pt",
+        tokenize=True,
+        return_dict=True,
+    ).to("cuda")
+
+    _ = model.generate(
+        **inputs,
+        max_new_tokens=max_new_tokens,
+        temperature=temperature,
+        top_p=top_p,
+        top_k=top_k,
+        repetition_penalty=1.15,
+        streamer=TextStreamer(tokenizer, skip_prompt=True),
+    )
+
+
+# ── Main ─────────────────────────────────────────────────────────────────
+
+def main():
+    if not torch.cuda.is_available():
+        print("ERROR: CUDA not available. This script requires a GPU.")
+        return
+
+    # ── Load data ──
+    raw_data = load_dataset(DATA_PATH)
+
+    # ── Load model ──
+    model, tokenizer = FastModel.from_pretrained(
+        model_name="unsloth/gemma-4-E2B-it",
+        dtype=None,
+        max_seq_length=1024,
+        load_in_4bit=True,
+        full_finetuning=False,
+    )
+
+    # ── LoRA adapters ──
+    model = FastModel.get_peft_model(
+        model,
+        finetune_vision_layers=False,
+        finetune_language_layers=True,
+        finetune_attention_modules=True,
+        finetune_mlp_modules=True,
+        r=16,
+        lora_alpha=16,
+        lora_dropout=0.05,
+        bias="none",
+        random_state=3407,
+    )
+    model = model.to(torch.float16)
+
+    # ── Chat template ──
+    tokenizer = get_chat_template(tokenizer, chat_template="gemma-4")
+
+    # ── Build dataset ──
+    _rng = random.Random(42)
+    dataset = Dataset.from_list(
+        [build_conversation(ex, drop_system_prob=0.2, rng=_rng) for ex in raw_data]
+    )
+    print(dataset)
+
+    dataset = dataset.map(make_formatting_fn(tokenizer), batched=True)
+    print(dataset[1]["text"])
+
+    # ── Identity augmentation ──
+    identity_raw = []
+    for q in IDENTITY_QUESTIONS:
+        for a in IDENTITY_ANSWERS:
+            identity_raw.append({
+                "input": q,
+                "output": a,
+                "type": "identity",
+                "metadata": {"episode_id": "IDENTITY_AUGMENTATION"},
+            })
+
+    print(f"Built {len(identity_raw)} identity examples "
+          f"({len(IDENTITY_QUESTIONS)} questions x {len(IDENTITY_ANSWERS)} answer styles)")
+
+    _identity_rng = random.Random(7)
+    identity_dataset = Dataset.from_list(
+        [build_conversation(ex, drop_system_prob=0.5, rng=_identity_rng)
+         for ex in identity_raw]
+    )
+    identity_dataset = identity_dataset.map(make_formatting_fn(tokenizer), batched=True)
+
+    # ── Train/eval split (90/10, grouped by episode) ──
+    episode_ids = sorted(set(dataset["episode_id"]))
+    rng = random.Random(42)
+    rng.shuffle(episode_ids)
+
+    target_eval_count = int(len(dataset) * 0.1)
+    episode_sizes = Counter(dataset["episode_id"])
+
+    eval_episodes = set()
+    running_total = 0
+    for ep in episode_ids:
+        if running_total >= target_eval_count:
+            break
+        eval_episodes.add(ep)
+        running_total += episode_sizes[ep]
+
+    train_ds = dataset.filter(lambda ex: ex["episode_id"] not in eval_episodes)
+    eval_ds = dataset.filter(lambda ex: ex["episode_id"] in eval_episodes)
+
+    print(f"Train: {len(train_ds)}, Eval: {len(eval_ds)} "
+          f"({len(eval_episodes)} held-out episodes)")
+
+    train_ds = concatenate_datasets([train_ds, identity_dataset]).shuffle(seed=42)
+    print(f"Train after identity augmentation: {len(train_ds)} "
+          f"(+{len(identity_dataset)} identity examples)")
+
+    # ── Trainer ──
+    trainer = SFTTrainer(
+        model=model,
+        tokenizer=tokenizer,
+        train_dataset=train_ds,
+        eval_dataset=eval_ds,
+        args=SFTConfig(
+            dataset_text_field="text",
+            output_dir=OUTPUT_DIR,
+            num_train_epochs=4,
+            per_device_train_batch_size=2,
+            gradient_accumulation_steps=8,
+            warmup_steps=60,
+            learning_rate=5e-5,
+            lr_scheduler_type="cosine",
+            logging_steps=50,
+            eval_strategy="steps",
+            eval_steps=200,
+            save_steps=500,
+            save_total_limit=3,
+            optim="adamw_8bit",
+            weight_decay=0.001,
+            seed=3407,
+            report_to="none",
+            bf16=False,
+            fp16=True,
+        ),
+    )
+
+    # ── Mask loss to Dwight's lines only ──
+    trainer = train_on_responses_only(
+        trainer,
+        instruction_part="<|turn>user\n",
+        response_part="<|turn>model\n",
+    )
+
+    print(
+        tokenizer.decode(
+            [tokenizer.pad_token_id if x == -100 else x
+             for x in trainer.train_dataset[1]["labels"]]
+        ).replace(tokenizer.pad_token, " ")
+    )
+
+    # ── Memory stats (pre-train) ──
+    gpu_stats = torch.cuda.get_device_properties(0)
+    start_gpu_memory = round(torch.cuda.max_memory_reserved() / 1024 / 1024 / 1024, 3)
+    max_memory = round(gpu_stats.total_memory / 1024 / 1024 / 1024, 3)
+    print(f"GPU = {gpu_stats.name}. Max memory = {max_memory} GB.")
+    print(f"{start_gpu_memory} GB of memory reserved.")
+
+    # ── Train ──
+    trainer_stats = trainer.train()
+
+    # ── Memory stats (post-train) ──
+    used_memory = round(torch.cuda.max_memory_reserved() / 1024 / 1024 / 1024, 3)
+    used_memory_for_lora = round(used_memory - start_gpu_memory, 3)
+    used_percentage = round(used_memory / max_memory * 100, 3)
+    lora_percentage = round(used_memory_for_lora / max_memory * 100, 3)
+    print(f"{trainer_stats.metrics['train_runtime']} seconds used for training.")
+    print(f"{round(trainer_stats.metrics['train_runtime'] / 60, 2)} minutes used for training.")
+    print(f"Peak reserved memory = {used_memory} GB.")
+    print(f"Peak reserved memory for training = {used_memory_for_lora} GB.")
+    print(f"Peak reserved memory % of max memory = {used_percentage} %.")
+    print(f"Peak reserved memory for training % of max memory = {lora_percentage} %.")
+
+    # ── Save LoRA adapter ──
+    model.save_pretrained(OUTPUT_DIR)
+    tokenizer.save_pretrained(OUTPUT_DIR)
+    print(f"Adapter saved to {OUTPUT_DIR}")
+
+    # ── Save merged 16-bit model ──
+    merged_path = os.path.join(OUTPUT_DIR, "merged_16bit")
+    model.save_pretrained_merged(merged_path, tokenizer)
+    print(f"Merged 16-bit model saved to {merged_path}")
+
+    # ── Save GGUF (q4_k_m, q8_0, f16) ──
+    gguf_base = os.path.join(OUTPUT_DIR, "gguf")
+    for quant in ["q4_k_m", "q8_0", "f16"]:
+        model.save_pretrained_gguf(
+            os.path.join(gguf_base, quant), tokenizer, quantization_method=quant
+        )
+    print(f"GGUF models saved to {gguf_base}")
+
+    # ── Test inference ──
+    print("\n── Test inference ──")
+    ask_dwight(model, tokenizer, "what kind of bear is best?")
+
+
+if __name__ == "__main__":
+    main()
