@@ -1,0 +1,19 @@
+# Install order note: the original setup installs transformers with --no-deps
+# to prevent pip from downgrading tokenizers. If `pip install -r requirements.txt`
+# resolves to a conflicting tokenizers version, run instead:
+#
+#   pip install unsloth
+#   pip install --no-deps transformers==5.5.0 "tokenizers>=0.22.0,<=0.23.0"
+#   pip install datasets "huggingface_hub>=0.34.0" trl bitsandbytes
+
+unsloth
+transformers==5.5.0
+tokenizers>=0.22.0,<=0.23.0
+datasets
+huggingface_hub>=0.34.0
+trl
+bitsandbytes
+
+# PyTorch is pulled in by unsloth, but for GPU training install the correct
+# CUDA build for your platform first, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
