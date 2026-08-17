@@ -16,6 +16,7 @@ Requires: dwight_finetuning.json in the working directory.
 import json
 import os
 import random
+import re
 import warnings
 from collections import Counter
 
@@ -111,12 +112,56 @@ def make_formatting_fn(tokenizer):
     return _format
 
 
+_SYSTEM_BLOCK_START = re.compile(
+    r"\{%-\s*if\s+messages\[0\](?:\['role'\]|\.role)\s+in\s+\["
+    r"\s*'system'\s*,\s*'developer'\s*\]\s+or\s+thinking\s*-%\}"
+)
+_SYSTEM_BLOCK_END = re.compile(r"\{%-\s*for\s+message\s+in\s+loop_messages\s*-%\}")
+
+
+def make_dwight_chat_template(base_template, persona):
+    """Bake the Dwight persona into the Gemma-4 chat template as a default
+    system message. With the modified template, `apply_chat_template` emits a
+    `<|turn>system` turn even when the caller passes no system message, so the
+    model is "Dwight by default" with no system prompt required at inference.
+
+    Applied at save time only -- during training the raw template is used so
+    that `drop_system_prob` dropout still works (a dropped example must render
+    as a bare user/assistant exchange, not silently re-inject the persona).
+    """
+    start = _SYSTEM_BLOCK_START.search(base_template)
+    if start is None:
+        raise ValueError("Could not locate the system-turn block in the chat template")
+    end = _SYSTEM_BLOCK_END.search(base_template, start.end())
+    if end is None:
+        raise ValueError("Could not locate the end of the system-turn block in the chat template")
+
+    escaped_persona = persona.replace("\\", "\\\\").replace('"', '\\"')
+    new_block = (
+        "{%- if messages[0]['role'] in ['system', 'developer'] or thinking -%}\n"
+        "    {{ '<|turn>system\\n' }}\n"
+        "    {%- if thinking -%}\n"
+        "        {{ '<|think|>\\n' }}\n"
+        "    {%- endif -%}\n"
+        "    {%- if messages[0]['role'] in ['system', 'developer'] -%}\n"
+        "        {{ messages[0]['content'] | trim }}\n"
+        "        {%- set loop_messages = messages[1:] -%}\n"
+        "    {%- endif -%}\n"
+        "    {{ '<turn|>\\n' }}\n"
+        "{%- else -%}\n"
+        '    {{ \'<|turn>system\\n\' + "' + escaped_persona + '" + \'<turn|>\\n\' }}\n'
+        "{%- endif -%}\n"
+    )
+    return base_template[:start.start()] + new_block + base_template[end.start():]
+
+
 def ask_dwight(model, tokenizer, user_input,
                max_new_tokens=150, temperature=0.5, top_p=0.9, top_k=64):
     from transformers import TextStreamer
 
+    # No system message: the persona is baked into the chat template, so a
+    # bare user turn renders the Dwight persona automatically.
     messages = [
-        {"role": "system", "content": [{"type": "text", "text": SYSTEM_PROMPT}]},
         {"role": "user", "content": [{"type": "text", "text": f"{user_input}"}]},
     ]
     inputs = tokenizer.apply_chat_template(
@@ -170,7 +215,7 @@ def main():
         bias="none",
         random_state=3407,
     )
-    model = model.to(torch.float16)
+    model = model.to(torch.bfloat16)
 
     # ── Chat template ──
     tokenizer = get_chat_template(tokenizer, chat_template="gemma-4")
@@ -256,8 +301,8 @@ def main():
             weight_decay=0.001,
             seed=3407,
             report_to="none",
-            bf16=False,
-            fp16=True,
+            bf16=True,
+            fp16=False,
         ),
     )
 
@@ -296,6 +341,20 @@ def main():
     print(f"Peak reserved memory for training = {used_memory_for_lora} GB.")
     print(f"Peak reserved memory % of max memory = {used_percentage} %.")
     print(f"Peak reserved memory for training % of max memory = {lora_percentage} %.")
+
+    # ── Bake persona into chat template (save-time only) ──
+    # From here on, `apply_chat_template` injects the Dwight persona even when
+    # the caller sends no system message. This is what ships in the adapter,
+    # merged model, and GGUF, so consumers get "Dwight by default".
+    tokenizer.chat_template = make_dwight_chat_template(tokenizer.chat_template, SYSTEM_PROMPT)
+
+    probe = tokenizer.apply_chat_template(
+        [{"role": "user", "content": [{"type": "text", "text": "hi"}]}],
+        add_generation_prompt=True,
+        tokenize=False,
+    )
+    print("--- Baked persona probe ---")
+    print(probe)
 
     # ── Save LoRA adapter ──
     model.save_pretrained(OUTPUT_DIR)
