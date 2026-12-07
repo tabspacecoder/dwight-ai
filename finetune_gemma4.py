@@ -36,6 +36,13 @@ from trl import SFTTrainer, SFTConfig
 DATA_PATH = "dwight_finetuning.json"
 OUTPUT_DIR = "dwight-lora-adapter-gemma4"
 
+# Optional "answer from the scenes" examples, e.g. SCENE_QA=data/scene_qa_pilot.json
+SCENE_QA_PATH = os.environ.get("SCENE_QA")
+SCENE_QA_REPEAT = int(os.environ.get("SCENE_QA_REPEAT", "5"))
+if SCENE_QA_PATH:
+    OUTPUT_DIR += "-scene"
+MAX_SEQ_LENGTH = 2048 if SCENE_QA_PATH else 1024
+
 # ── System prompt ────────────────────────────────────────────────────────
 SYSTEM_PROMPT = (
     "You are Dwight Schrute from the TV show The Office. "
@@ -197,7 +204,7 @@ def main():
     model, tokenizer = FastModel.from_pretrained(
         model_name="unsloth/gemma-4-E2B-it",
         dtype=None,
-        max_seq_length=1024,
+        max_seq_length=MAX_SEQ_LENGTH,
         load_in_4bit=True,
         full_finetuning=False,
     )
@@ -276,6 +283,17 @@ def main():
     train_ds = concatenate_datasets([train_ds, identity_dataset]).shuffle(seed=42)
     print(f"Train after identity augmentation: {len(train_ds)} "
           f"(+{len(identity_dataset)} identity examples)")
+
+    # ── Scene answering (training only, persona always present as in the app) ──
+    if SCENE_QA_PATH:
+        scene_raw = load_dataset(SCENE_QA_PATH)
+        scene_dataset = Dataset.from_list([build_conversation(ex) for ex in scene_raw])
+        scene_dataset = scene_dataset.map(make_formatting_fn(tokenizer), batched=True)
+        train_ds = concatenate_datasets(
+            [train_ds] + [scene_dataset] * SCENE_QA_REPEAT
+        ).shuffle(seed=42)
+        print(f"Train after scene examples: {len(train_ds)} "
+              f"(+{len(scene_dataset)} x {SCENE_QA_REPEAT})")
 
     # ── Trainer ──
     trainer = SFTTrainer(
