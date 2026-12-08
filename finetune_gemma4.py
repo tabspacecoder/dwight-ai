@@ -119,47 +119,16 @@ def make_formatting_fn(tokenizer):
     return _format
 
 
-_SYSTEM_BLOCK_START = re.compile(
-    r"\{%-\s*if\s+messages\[0\](?:\['role'\]|\.role)\s+in\s+\["
-    r"\s*'system'\s*,\s*'developer'\s*\]\s+or\s+thinking\s*-%\}"
-)
-_SYSTEM_BLOCK_END = re.compile(r"\{%-\s*for\s+message\s+in\s+loop_messages\s*-%\}")
-
-
 def make_dwight_chat_template(base_template, persona):
-    """Bake the Dwight persona into the Gemma-4 chat template as a default
-    system message. With the modified template, `apply_chat_template` emits a
-    `<|turn>system` turn even when the caller passes no system message, so the
-    model is "Dwight by default" with no system prompt required at inference.
-
-    Applied at save time only -- during training the raw template is used so
-    that `drop_system_prob` dropout still works (a dropped example must render
-    as a bare user/assistant exchange, not silently re-inject the persona).
+    """Add the persona as the system message whenever the caller sends none.
+    Prepended to the template, so it does not depend on the template's wording.
+    Apply at save time only, or system-prompt dropout stops working.
     """
-    start = _SYSTEM_BLOCK_START.search(base_template)
-    if start is None:
-        raise ValueError("Could not locate the system-turn block in the chat template")
-    end = _SYSTEM_BLOCK_END.search(base_template, start.end())
-    if end is None:
-        raise ValueError("Could not locate the end of the system-turn block in the chat template")
-
-    escaped_persona = persona.replace("\\", "\\\\").replace('"', '\\"')
-    new_block = (
-        "{%- if messages[0]['role'] in ['system', 'developer'] or thinking -%}\n"
-        "    {{ '<|turn>system\\n' }}\n"
-        "    {%- if thinking -%}\n"
-        "        {{ '<|think|>\\n' }}\n"
-        "    {%- endif -%}\n"
-        "    {%- if messages[0]['role'] in ['system', 'developer'] -%}\n"
-        "        {{ messages[0]['content'] | trim }}\n"
-        "        {%- set loop_messages = messages[1:] -%}\n"
-        "    {%- endif -%}\n"
-        "    {{ '<turn|>\\n' }}\n"
-        "{%- else -%}\n"
-        '    {{ \'<|turn>system\\n\' + "' + escaped_persona + '" + \'<turn|>\\n\' }}\n'
-        "{%- endif -%}\n"
-    )
-    return base_template[:start.start()] + new_block + base_template[end.start():]
+    return (
+        "{%- if messages[0]['role'] not in ['system', 'developer'] -%}"
+        "{%- set messages = [{'role': 'system', 'content': " + json.dumps(persona) + "}] + messages -%}"
+        "{%- endif -%}"
+    ) + base_template
 
 
 def ask_dwight(model, tokenizer, user_input,
