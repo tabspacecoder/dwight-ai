@@ -168,18 +168,6 @@
     }
   },
   {
-    "input": "Dwight: Damn it! Jim!\nMichael: OK. Hold on, hold on. The judge is in session. What is the problem here?",
-    "output": "He put my stuff in Jell-O again. That's real professional thanks. That's the third time and it wasn't funny the first two times either Jim.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 1,
-      "episode": 1,
-      "title": "Pilot",
-      "scene_index": 29,
-      "episode_id": "01-01"
-    }
-  },
-  {
     "input": "",
     "output": "It's OK here, but people sometimes take advantage because it's so relaxed. I'm a volunteer Sheriff's Deputy on the weekends. And you cannot screw around there. That's sort of one of the rules.",
     "type": "talking_head",
@@ -1056,9 +1044,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Stanley: Why'd you do this?",
     "output": "I didn't do it. What do you mean? Oh, the water cooler was brought over here for… maintenance. So what do you guys hear? What's the scuttlebutt?",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 1,
       "episode": 4,
@@ -1358,7 +1346,7 @@
   {
     "input": "",
     "output": "This is going to be perfect, OK? Centrally located. Perfect cover. I can hear and see everything.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 1,
       "episode": 4,
@@ -1860,18 +1848,6 @@
     }
   },
   {
-    "input": "Michael: So why don't I take you on a tour of past Dundie winners. We got Fat Jim Halpert here. Jim, why don't you show of your Dundies to the camera?\nJim: Oh, I can't because I keep them hidden. I don't want to look at them and get cocky.\nMichael: Oh, that's a good idea.",
-    "output": "Mine are at home in a display case above my bed.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 1,
-      "title": "The Dundies",
-      "scene_index": 4,
-      "episode_id": "02-01"
-    }
-  },
-  {
     "input": "",
     "output": "So, what's the joke? You're not perfect either.",
     "type": "cold_open",
@@ -2096,42 +2072,6 @@
       "episode": 1,
       "title": "The Dundies",
       "scene_index": 25,
-      "episode_id": "02-01"
-    }
-  },
-  {
-    "input": "Jim: Did you get that? Please tell me you got that. This is all going to be on.",
-    "output": "Quick, quick, the woman is having a seizure. Grab her tongue, grab her tongue! It's okay, I'm a sheriff's deputy.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 1,
-      "title": "The Dundies",
-      "scene_index": 50,
-      "episode_id": "02-01"
-    }
-  },
-  {
-    "input": "Jim: Did you get that? Please tell me you got that. This is all going to be on.\nDwight: Quick, quick, the woman is having a seizure. Grab her tongue, grab her tongue! It's okay, I'm a sheriff's deputy.\nJim: He's a volunteer.",
-    "output": "Don't get into that now. We need something to cushion her head. Throw pillow? A cush-",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 1,
-      "title": "The Dundies",
-      "scene_index": 50,
-      "episode_id": "02-01"
-    }
-  },
-  {
-    "input": "Jim: Did you get that? Please tell me you got that. This is all going to be on.\nDwight: Quick, quick, the woman is having a seizure. Grab her tongue, grab her tongue! It's okay, I'm a sheriff's deputy.\nJim: He's a volunteer.\nDwight: Don't get into that now. We need something to cushion her head. Throw pillow? A cush-\nJim: Dwight come on, come-",
-    "output": "It's okay, I'm going to use my shirt.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 1,
-      "title": "The Dundies",
-      "scene_index": 50,
       "episode_id": "02-01"
     }
   },
@@ -2436,18 +2376,6 @@
     }
   },
   {
-    "input": "",
-    "output": "Actually, I do own property. My grandfather left me a 60 acre working beet farm. I run it with my cousin, Mose. We sell beets to local stores and restaurants. It's a nice little farm. Sometimes teenagers use it for sex.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 3,
-      "title": "Office Olympics",
-      "scene_index": 14,
-      "episode_id": "02-03"
-    }
-  },
-  {
     "input": "Carol: Are we ready to sign some papers?",
     "output": "Actually, no. We have a couple of questions, about the neighborhood.",
     "type": "dialogue",
@@ -2616,9 +2544,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: I made the right decision. I'm glad I signed. I'm a homeowner. Right? Good to be a homeowner. Diversifying. This is good. This is fun. We're having fun.",
     "output": "Totally having fun. Can you imagine those poor saps stuck at the office today?",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 2,
       "episode": 3,
@@ -2816,18 +2744,6 @@
       "episode": 4,
       "title": "The Fire",
       "scene_index": 4,
-      "episode_id": "02-04"
-    }
-  },
-  {
-    "input": "",
-    "output": "Michael and I have a very special connection. He's like Batman, I'm like Robin. He's like the Lone Ranger, and I'm like Tonto. And it's not like there was the Lone Ranger, and Tonto, and Bonto.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 4,
-      "title": "The Fire",
-      "scene_index": 10,
       "episode_id": "02-04"
     }
   },
@@ -3908,18 +3824,6 @@
       "episode": 6,
       "title": "The Fight",
       "scene_index": 1,
-      "episode_id": "02-06"
-    }
-  },
-  {
-    "input": "",
-    "output": "I am a practitioner of Goju Ru Karate, here in Scranton. My Sensei, Ira, recently promoted me to purple belt, and gave me the duties of a Sempai. Not that a lot of people here in America know what a Sempai is, but it is equally as respected as a Sensei.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 6,
-      "title": "The Fight",
-      "scene_index": 2,
       "episode_id": "02-06"
     }
   },
@@ -5029,18 +4933,6 @@
   },
   {
     "input": "",
-    "output": "Okay, everybody listen up! It is time to get your presents, wrap them, and place them under the tree like so. If you do not get your present wrapped and under the tree within the next five minutes you will be disqualified from Secret Santa. All right? No exceptions except Michael.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 10,
-      "title": "Christmas Party",
-      "scene_index": 11,
-      "episode_id": "02-10"
-    }
-  },
-  {
-    "input": "",
     "output": "Gather round. Secret Santa, let's go. Let's go. Come on. Stanley, no, I'm going to handle the cord. Okay, safety reasons.",
     "type": "cold_open",
     "metadata": {
@@ -5473,18 +5365,6 @@
   },
   {
     "input": "",
-    "output": "I was the youngest pilot in Pan Am history. When I was four, the pilot let me ride in the cockpit and fly the plane with him. And I was four. And I was great. And I would have landed it, but my dad wanted us to go back to our seats.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 11,
-      "title": "Booze Cruise",
-      "scene_index": 20,
-      "episode_id": "02-11"
-    }
-  },
-  {
-    "input": "",
     "output": "What do you do with a drunken sailor? What do you do with a drunken sailor? What do you do with a drunken sailor early in the morning?",
     "type": "cold_open",
     "metadata": {
@@ -5546,7 +5426,7 @@
   {
     "input": "",
     "output": "Don't worry, Michael. I'm taking us to shore.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 2,
       "episode": 11,
@@ -5996,42 +5876,6 @@
       "episode": 12,
       "title": "The Injury",
       "scene_index": 45,
-      "episode_id": "02-12"
-    }
-  },
-  {
-    "input": "Doctor: We need to get your friend into the CT machine.",
-    "output": "Into a machine?! Ok. Uh, that's bad, will you stay with me?",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 12,
-      "title": "The Injury",
-      "scene_index": 46,
-      "episode_id": "02-12"
-    }
-  },
-  {
-    "input": "Doctor: We need to get your friend into the CT machine.\nDwight: Into a machine?! Ok. Uh, that's bad, will you stay with me?\nMichael: No.",
-    "output": "Ok, will you please call my cousin Mose?",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 12,
-      "title": "The Injury",
-      "scene_index": 46,
-      "episode_id": "02-12"
-    }
-  },
-  {
-    "input": "Doctor: We need to get your friend into the CT machine.\nDwight: Into a machine?! Ok. Uh, that's bad, will you stay with me?\nMichael: No.\nDwight: Ok, will you please call my cousin Mose?\nMichael: No, I'm not calling your weirdo cousin. Twenty-seven years old, never left the beet farm.",
-    "output": "Oh God. Oh God.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 12,
-      "title": "The Injury",
-      "scene_index": 46,
       "episode_id": "02-12"
     }
   },
@@ -6890,7 +6734,7 @@
   {
     "input": "",
     "output": "What if I give a really long, extended Thank You. For instance, \"Thank you, Mr. Blank. Thank you very, very, very…\"",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 2,
       "episode": 17,
@@ -7116,9 +6960,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: Ok, look. I know you are giving this speech on your own",
     "output": "I'll glance at it.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 2,
       "episode": 17,
@@ -7705,18 +7549,6 @@
   },
   {
     "input": "",
-    "output": "Why tip someone for a job I'm capable of doing myself? I can deliver food. I can drive a taxi. I can, and do, cut my own hair. I did, however, tip my urologist, because… I am unable to pulverize my own kidney stones.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 19,
-      "title": "Michael’s Birthday",
-      "scene_index": 20,
-      "episode_id": "02-19"
-    }
-  },
-  {
-    "input": "",
     "output": "Here they come.",
     "type": "cold_open",
     "metadata": {
@@ -7886,7 +7718,7 @@
   {
     "input": "",
     "output": "Let's go over some of the symptoms of marijuana use, shall we? You tell me who this sounds like: slow moving, inattentive, dull, constantly snacking, shows a lack of motivation.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 2,
       "episode": 20,
@@ -8148,9 +7980,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Creed: That is Northern Lights Cannabis Indica.",
     "output": "No, it's marijuana.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 2,
       "episode": 20,
@@ -8496,30 +8328,6 @@
     }
   },
   {
-    "input": "Michael: Dwight. Well, I passed the test thanks to you and your untainted pee. Thank you very much.\nDwight: That's great.\nMichael: What's wrong? Where's your costume?",
-    "output": "It's a uniform and I turned it in today when I tendered my resignation.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 20,
-      "title": "Drug Testing",
-      "scene_index": 35,
-      "episode_id": "02-20"
-    }
-  },
-  {
-    "input": "Michael: Dwight. Well, I passed the test thanks to you and your untainted pee. Thank you very much.\nDwight: That's great.\nMichael: What's wrong? Where's your costume?\nDwight: It's a uniform and I turned it in today when I tendered my resignation.\nMichael: Why? Wha…",
-    "output": "I took an oath when I was sworn in and I broke that oath today.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 20,
-      "title": "Drug Testing",
-      "scene_index": 35,
-      "episode_id": "02-20"
-    }
-  },
-  {
     "input": "Michael: Since you did such a good job with the investigation, I decided to pull a few strings. Call in a few favors. and I've decided to make you official security supervisor of the branch.\nDwight: Really?\nMichael: Yes, sir.",
     "output": "That's fantastic because I've always felt that the security here sucked .",
     "type": "dialogue",
@@ -8616,9 +8424,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Photographer: Are you sure?",
     "output": "Oh, he's sure. Just shoot.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 2,
       "episode": 21,
@@ -8672,18 +8480,6 @@
       "episode": 21,
       "title": "Conflict Resolution",
       "scene_index": 32,
-      "episode_id": "02-21"
-    }
-  },
-  {
-    "input": "",
-    "output": "I never smile if I can help it. Showing one's teeth is a submission signal in primates. When someone smiles at me, all I see is a chimpanzee begging for its life.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 21,
-      "title": "Conflict Resolution",
-      "scene_index": 33,
       "episode_id": "02-21"
     }
   },
@@ -8834,7 +8630,7 @@
   {
     "input": "",
     "output": "Oh, look, Jim. There's a sales manager position open in Stamford. Want me to call Jan and tell her you're interested? I could put in a good word for you, 'cause I'll still be working here. Transfer! Transfer! Everybody! Transfer! Transfer! Transfer! Transfer!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 2,
       "episode": 21,
@@ -8901,30 +8697,6 @@
       "title": "Conflict Resolution",
       "scene_index": 52,
       "episode_id": "02-21"
-    }
-  },
-  {
-    "input": "Jim: Excuse me. How long is the wait for a table for two?",
-    "output": "I would never, ever serve you. Not in a million, billion years.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 22,
-      "title": "Casino Night",
-      "scene_index": 1,
-      "episode_id": "02-22"
-    }
-  },
-  {
-    "input": "Jim: Excuse me. How long is the wait for a table for two?\nDwight: I would never, ever serve you. Not in a million, billion years.\nPam: It's a nice tux.",
-    "output": "I know. It belonged to my grandfather. He was buried in it, so family heirloom.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 2,
-      "episode": 22,
-      "title": "Casino Night",
-      "scene_index": 1,
-      "episode_id": "02-22"
     }
   },
   {
@@ -9056,18 +8828,6 @@
       "episode": 22,
       "title": "Casino Night",
       "scene_index": 27,
-      "episode_id": "02-22"
-    }
-  },
-  {
-    "input": "",
-    "output": "I expect to do very well tonight. I have an acute ability to read people. Jim, for instance, has a huge tell. When he gets a good hand, he coughs.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 2,
-      "episode": 22,
-      "title": "Casino Night",
-      "scene_index": 35,
       "episode_id": "02-22"
     }
   },
@@ -9264,9 +9024,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: Well, they're sold out.",
     "output": "Damn. I'll try Brookstone.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 1,
@@ -9276,9 +9036,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Pam: Michael, Dwight's looking at gay pornography on his computer.",
     "output": "Uh, Michael knows Pam. He asked me to do this just for him. He has his own reasons.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 1,
@@ -9348,9 +9108,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Oscar: What are you doing?!",
     "output": "Shhh. Don't be scared. It works. …oh no.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 1,
@@ -9636,54 +9396,6 @@
     }
   },
   {
-    "input": "Michael: See that factory?\nDwight: Mm-hm.\nMichael: I almost worked there.\nDwight: No!\nMichael: Yup. Yeah, I applied for a job there.",
-    "output": "What would you have done? Been manager?",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 2,
-      "title": "The Convention",
-      "scene_index": 46,
-      "episode_id": "03-02"
-    }
-  },
-  {
-    "input": "Michael: See that factory?\nDwight: Mm-hm.\nMichael: I almost worked there.\nDwight: No!\nMichael: Yup. Yeah, I applied for a job there.\nDwight: What would you have done? Been manager?\nMichael: I was going to be a bottle capper.",
-    "output": "You? A bottle capper?!",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 2,
-      "title": "The Convention",
-      "scene_index": 46,
-      "episode_id": "03-02"
-    }
-  },
-  {
-    "input": "",
-    "output": "So, you ever been convicted of a felony?",
-    "type": "cold_open",
-    "metadata": {
-      "season": 3,
-      "episode": 2,
-      "title": "The Convention",
-      "scene_index": 49,
-      "episode_id": "03-02"
-    }
-  },
-  {
-    "input": "Dwight: So, you ever been convicted of a felony?\nJosh: What? Uh, no. Uh, I want you to make sure you call Karen and get her to fax that vendor list over.\nDwight: Misdemeanor?\nJosh: Um… When I was in the Coast Guard, a couple of us broke into the women's barracks and we got arrested for trespassing.",
-    "output": "Coast Guard? So you know how to fight underwater?",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 2,
-      "title": "The Convention",
-      "scene_index": 49,
-      "episode_id": "03-02"
-    }
-  },
-  {
     "input": "Michael: Let's gooooo! Let's go, let's go, let's go!",
     "output": "Take a seat down there. Second from the end.",
     "type": "dialogue",
@@ -9853,42 +9565,6 @@
   },
   {
     "input": "",
-    "output": "I'm going… to the dentist.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 3,
-      "episode": 3,
-      "title": "The Coup",
-      "scene_index": 25,
-      "episode_id": "03-03"
-    }
-  },
-  {
-    "input": "Dwight: I'm going… to the dentist.\nMichael: Ok.",
-    "output": "I have to have an emergency crown put in.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 3,
-      "title": "The Coup",
-      "scene_index": 25,
-      "episode_id": "03-03"
-    }
-  },
-  {
-    "input": "Dwight: I'm going… to the dentist.\nMichael: Ok.\nDwight: I have to have an emergency crown put in.\nMichael: Ouchy.",
-    "output": "Yes. It's a new dentist. He's far. I might be gone… three hours.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 3,
-      "title": "The Coup",
-      "scene_index": 25,
-      "episode_id": "03-03"
-    }
-  },
-  {
-    "input": "",
     "output": "Did you get anything good?",
     "type": "cold_open",
     "metadata": {
@@ -9974,7 +9650,7 @@
   {
     "input": "",
     "output": "Oh, by the way. There's a new Ann Taylor outlet store near here. I know you like their earrings.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 3,
@@ -10068,9 +9744,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: Well… I guess we should go tell the troops.",
     "output": "Yeah, when I'm ready, Mike. Ok let's do it.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 3,
@@ -10092,9 +9768,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: Ok, Dwight, would you like to say a few words to everybody… about loyalty?",
     "output": "Thank you Michael. I just want to say, to the few of you who will remain under my employ, that I intend to lead you into the black! With ferocity!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 3,
@@ -10476,18 +10152,6 @@
     }
   },
   {
-    "input": "",
-    "output": "I need a box. I need a box. A small box… not too confining.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 3,
-      "episode": 4,
-      "title": "Grief Counseling",
-      "scene_index": 27,
-      "episode_id": "03-04"
-    }
-  },
-  {
     "input": "Pam: I'd also like to say a few words if that's okay.\nMichael: Yes.\nPam: What do we know about this bird? You might think, \"Not much. It's just a bird.\" But we do know some things. We know it was a local bird. Maybe it's that same bird that surprised Oscar that one morning with a special present from above.\nKevin: Oh, I remember that. That was SO funny.\nPam: And we know how he died. Flying into the glass doors. But you know what? I don't think he was being stupid. I think he just really, really wanted to come inside our building to spread his cheer and lift our spirits with a song.",
     "output": "He's not a songbird.",
     "type": "dialogue",
@@ -10632,9 +10296,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Ryan: So what if they're not talking much, then does it makes sense to kind of lead the conversation? You know, just 'till it gets to a point where they are asking questions? So where's the sales office?",
     "output": "When you are ready to see the sales office, the sales office will present itself to you. Your journey begins now.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 5,
@@ -10716,9 +10380,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Ryan: Hey Dwight, you're a great salesman. Can you teach me? Sure, Ryan. I'll make you the ole commodor. I'll abandon you in a beet field. Huh. That sounds great, Dwight, I'll really appreciate that. Thank you so much for your mentorship.",
     "output": "Congratulations resourceful salesman. You have passed the second challenge. Welcome to Schrute Farm.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 5,
@@ -10970,7 +10634,7 @@
   {
     "input": "",
     "output": "Temp! Temp! Temp! Temp! Ryan! Ryan! Ryan! Ryan! Yes! Just think, that temp agency could have sent you anywhere.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 5,
@@ -11017,18 +10681,6 @@
   },
   {
     "input": "",
-    "output": "I once saw a movie called \"Training Day\". It starred an African-American and Ethan Hawke. In it, the African-American trains Ethan Hawke with various tests and trials. Today, Ryan is Ethan Hawke, and I am the African-American.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 3,
-      "episode": 5,
-      "title": "Initiation",
-      "scene_index": 47,
-      "episode_id": "03-05"
-    }
-  },
-  {
-    "input": "",
     "output": "Get in the car.",
     "type": "cold_open",
     "metadata": {
@@ -11048,30 +10700,6 @@
       "episode": 5,
       "title": "Initiation",
       "scene_index": 48,
-      "episode_id": "03-05"
-    }
-  },
-  {
-    "input": "",
-    "output": "No, but seriously, your ears are the key. 90% of a good sales call is listening, only 10% is talking.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 3,
-      "episode": 5,
-      "title": "Initiation",
-      "scene_index": 50,
-      "episode_id": "03-05"
-    }
-  },
-  {
-    "input": "Dwight: No, but seriously, your ears are the key. 90% of a good sales call is listening, only 10% is talking.\nRyan: Huh.",
-    "output": "Get in the car. Get… get in the car.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 5,
-      "title": "Initiation",
-      "scene_index": 50,
       "episode_id": "03-05"
     }
   },
@@ -12890,7 +12518,7 @@
   {
     "input": "",
     "output": "Monkey, this is Possum. Do you copy?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 10,
@@ -13248,18 +12876,6 @@
     }
   },
   {
-    "input": "",
-    "output": "Attention everyone! May I have your attention, please? Listen up. If we all work really hard and focus, we should be out of here in seven hours. Now, somewhere in these stacks, I have hidden a deck of cards. That should motivate you to keep your eyes open. If you find the deck of cards, you can redeem it with me in exchange for a free soft drink. Get back… Back to work!",
-    "type": "talking_head",
-    "metadata": {
-      "season": 3,
-      "episode": 11,
-      "title": "Back From Vacation",
-      "scene_index": 58,
-      "episode_id": "03-11"
-    }
-  },
-  {
     "input": "Andy: Hey Dwight, I bet I can stack faster than you can.",
     "output": "Please, I can double your pace.",
     "type": "dialogue",
@@ -13274,7 +12890,7 @@
   {
     "input": "",
     "output": "You're a box short on the black, medium-line ballpoints.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 11,
@@ -13320,9 +12936,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: Seriously? You're going to sit in the back?",
     "output": "Uh, yeah. It's the safest part of the car. In the event of a crash, the driver always protects his side of the car first.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 12,
@@ -13562,7 +13178,7 @@
   {
     "input": "",
     "output": "I would like to give the rest of my belongings to Michael Scott. Just take them. Except this.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 12,
@@ -13656,9 +13272,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Staples Guy: You sell those two printers this morning? Nice work.",
     "output": "Child's play. Give me something hard to sell.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 13,
@@ -13800,9 +13416,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: And now, ladies and gentlemen, the big finale! Sir, would you do the honor?",
     "output": "Oh, man. No, no, no. I don't need it. Get out!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 13,
@@ -14076,9 +13692,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: Damn, lost another file. Going to have to reboot. Again. Hey, Dwight, do you want an Altoid?",
     "output": "What do you think?",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 15,
@@ -14160,9 +13776,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: You know I just wish, I wish, I had the investigative powers to smoke some of these guys out.",
     "output": "Once again, Jim, I will take care of this. I will locate the wedding crashers and report them to Phyllis. That way I won't have to get her a gift.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 15,
@@ -14292,9 +13908,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: Here we go. College Roadshow. Gotta bring our… A game. What was the most inspiring thing I've ever said to you?",
     "output": "\"Don't be an idiot.\" Changed my life.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 16,
@@ -14568,9 +14184,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Meredith: I really want to come out.",
     "output": "You want rabies? Be my guest.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 16,
@@ -14952,18 +14568,6 @@
     }
   },
   {
-    "input": "",
-    "output": "Everyday, for eight years, I have brought pepper spray into this office to protect myself and my fellow employees. And everyday, for eight years, people have laughed at me. Well, who's laughing now?",
-    "type": "talking_head",
-    "metadata": {
-      "season": 3,
-      "episode": 18,
-      "title": "The Negotiation",
-      "scene_index": 1,
-      "episode_id": "03-18"
-    }
-  },
-  {
     "input": "Jim: Hey man, I never got a chance to thank you… for stopping Roy. Thank you.",
     "output": "Thank you not necessary and thus, not accepted. I saw someone breaking the law and I interceded.",
     "type": "dialogue",
@@ -15084,9 +14688,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Andy: Hey guys! Guess who's back! AHHH! OH, GOD!",
     "output": "No need to thank me.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 18,
@@ -15721,54 +15325,6 @@
   },
   {
     "input": "",
-    "output": "It's only leased, and it's got rust damage, he'll never get his deposit back.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 3,
-      "episode": 19,
-      "title": "Safety Training",
-      "scene_index": 56,
-      "episode_id": "03-19"
-    }
-  },
-  {
-    "input": "Jim: It's kind of blurry. That's better. Question. What kind of bear is best?",
-    "output": "That's a ridiculous question.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 20,
-      "title": "Product Recall",
-      "scene_index": 0,
-      "episode_id": "03-20"
-    }
-  },
-  {
-    "input": "Jim: It's kind of blurry. That's better. Question. What kind of bear is best?\nDwight: That's a ridiculous question.\nJim: False. Black bear.",
-    "output": "Well that's debatable. There are basically two schools of thought—",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 20,
-      "title": "Product Recall",
-      "scene_index": 0,
-      "episode_id": "03-20"
-    }
-  },
-  {
-    "input": "Jim: It's kind of blurry. That's better. Question. What kind of bear is best?\nDwight: That's a ridiculous question.\nJim: False. Black bear.\nDwight: Well that's debatable. There are basically two schools of thought—\nJim: Fact. Bears eat beets. Bears. Beets. Battlestar Galactica.",
-    "output": "Bears do not— What is going on— What are you doing?!",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 20,
-      "title": "Product Recall",
-      "scene_index": 0,
-      "episode_id": "03-20"
-    }
-  },
-  {
-    "input": "",
     "output": "You know what? Imitation is the most sincere form of flattery, so I thank you. Identity theft is not a joke, Jim! Millions of families suffer every year!",
     "type": "cold_open",
     "metadata": {
@@ -15804,9 +15360,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: OK, press conference in 45. Dwight, make sure this place looks nice.",
     "output": "On it. OK, Karen, Ryan, Pam, center stage. Pam, run a comb through your hair.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 20,
@@ -16130,7 +15686,7 @@
   {
     "input": "",
     "output": "…to the fullest extent of the law . Listen up, everyone! I just got off the phone with the mill. Final responsibility for Watermark-gate has been assigned. Floor manager Debbie Brown has officially been terminated. Lets give a big hand to Creed Bratton, without whose earnest and diligent sleuthing this scandal might never have been resolved .",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 20,
@@ -16596,9 +16152,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Andy: I should make you my vichyssoise.",
     "output": "I will never be your vichyssoise.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 3,
       "episode": 21,
@@ -16814,7 +16370,7 @@
   {
     "input": "",
     "output": "Let's go! Let's go! Come on! Mush! Mush! Come on you bastard! What the? Damn it temp!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 3,
       "episode": 22,
@@ -17468,66 +17024,6 @@
       "episode": 23,
       "title": "The Job",
       "scene_index": 54,
-      "episode_id": "03-23"
-    }
-  },
-  {
-    "input": "",
-    "output": "Listen up! Come to the center of the room, please. This… is a Schrute Buck. When you have done something good, you will receive one Schrute Buck. One thousand Schrute Bucks… equals an extra five minutes for lunch.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 3,
-      "episode": 23,
-      "title": "The Job",
-      "scene_index": 58,
-      "episode_id": "03-23"
-    }
-  },
-  {
-    "input": "Dwight: Listen up! Come to the center of the room, please. This… is a Schrute Buck. When you have done something good, you will receive one Schrute Buck. One thousand Schrute Bucks… equals an extra five minutes for lunch.\nPam: What is the cash value of a Schrute Buck?",
-    "output": "Excellent question, Pam. 1/100th of a cent.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 23,
-      "title": "The Job",
-      "scene_index": 58,
-      "episode_id": "03-23"
-    }
-  },
-  {
-    "input": "Dwight: Listen up! Come to the center of the room, please. This… is a Schrute Buck. When you have done something good, you will receive one Schrute Buck. One thousand Schrute Bucks… equals an extra five minutes for lunch.\nPam: What is the cash value of a Schrute Buck?\nDwight: Excellent question, Pam. 1/100th of a cent.\nOscar: So ten",
-    "output": "Just… zip your lid! Another announcement. Michael wasted an enormous amount of the group's time and patience with non-work related ethnic celebrations and parades of soft-minded dogoodedness. No longer. No more meetings!",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 23,
-      "title": "The Job",
-      "scene_index": 58,
-      "episode_id": "03-23"
-    }
-  },
-  {
-    "input": "Dwight: Listen up! Come to the center of the room, please. This… is a Schrute Buck. When you have done something good, you will receive one Schrute Buck. One thousand Schrute Bucks… equals an extra five minutes for lunch.\nPam: What is the cash value of a Schrute Buck?\nDwight: Excellent question, Pam. 1/100th of a cent.\nOscar: So ten\nDwight: Just… zip your lid! Another announcement. Michael wasted an enormous amount of the group's time and patience with non-work related ethnic celebrations and parades of soft-minded dogoodedness. No longer. No more meetings!\nStanley: Amen.",
-    "output": "Instead, today I will begin my first lecture in a long series of lectures designed to increase your knowledge on the world of paper.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 23,
-      "title": "The Job",
-      "scene_index": 58,
-      "episode_id": "03-23"
-    }
-  },
-  {
-    "input": "Dwight: Listen up! Come to the center of the room, please. This… is a Schrute Buck. When you have done something good, you will receive one Schrute Buck. One thousand Schrute Bucks… equals an extra five minutes for lunch.\nPam: What is the cash value of a Schrute Buck?\nDwight: Excellent question, Pam. 1/100th of a cent.\nOscar: So ten\nDwight: Just… zip your lid! Another announcement. Michael wasted an enormous amount of the group's time and patience with non-work related ethnic celebrations and parades of soft-minded dogoodedness. No longer. No more meetings!\nStanley: Amen.\nDwight: Instead, today I will begin my first lecture in a long series of lectures designed to increase your knowledge on the world of paper.\nKevin: Do we have to?",
-    "output": "Yes! Michael is gone. There's a new sheriff here in these offices, and his name is \"me.\" Conference room! Ten seconds! All of you!",
-    "type": "dialogue",
-    "metadata": {
-      "season": 3,
-      "episode": 23,
-      "title": "The Job",
-      "scene_index": 58,
       "episode_id": "03-23"
     }
   },
@@ -19321,20 +18817,8 @@
   },
   {
     "input": "",
-    "output": "I stopped shaving because my girlfriend broke up with me. Am I in pain? Hell, yeah. But I'll tell you something, I thrive in pain. I love pain. To me, pain is not pain at all. No. It is pure pleasure. And I hate pleasure. Almost as much as I love pain. So, yeah, I'm in pain.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 4,
-      "episode": 3,
-      "title": "Launch Party",
-      "scene_index": 74,
-      "episode_id": "04-03"
-    }
-  },
-  {
-    "input": "",
     "output": "Hey. The way I see it, it's getting late, and the only thing standing between you and a warm bed is my friend's pizza discount. So whattaya say? Oh, so that's how it's gonna be. Well, I can stay here all night if I have to. I've done it before.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 4,
       "episode": 3,
@@ -19501,18 +18985,6 @@
   },
   {
     "input": "",
-    "output": "My girlfriend and I broke up recently. And I must say, I am relieved. Gives me a chance to sow my wild oats. In the Schrute family, we have a tradition, where when the male has sex with another woman, he is rewarded with a bag of wild oats left on his door step by his parents. You can use these oats to make oatmeal, bread, whatever you want. I don't care, they're your oats.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 4,
-      "episode": 4,
-      "title": "Money",
-      "scene_index": 18,
-      "episode_id": "04-04"
-    }
-  },
-  {
-    "input": "",
     "output": "We have three rooms, each with a different theme.",
     "type": "cold_open",
     "metadata": {
@@ -19584,9 +19056,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: You know, I've just realized, this is Pam's and my first night away together. I use to play it over my head, and it was just a little bit different. Maybe a uh, nice hotel. Or a romantic dinner. Wine… uh but, wine that wasn't made out of beets. Didn't think Dwight would be involved at all. And uh, I always imagined less manure. I mean, some manure, just… less.",
     "output": "Mose, what are you doing? No Mose! Put the— Put the manure down! Put it down! Do not throw it! DO NOT THROW IT! Ow!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 4,
       "episode": 4,
@@ -19682,7 +19154,7 @@
   {
     "input": "",
     "output": "I'm glad you enjoyed your stay.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 4,
       "episode": 4,
@@ -19832,18 +19304,6 @@
       "episode": 5,
       "title": "Local Ad",
       "scene_index": 6,
-      "episode_id": "04-05"
-    }
-  },
-  {
-    "input": "",
-    "output": "I signed up for Second Life about a year ago. Back then my life was so great that I literally wanted a second one. In my Second Life I was also a paper salesman and I was also named Dwight. Absolutely everything was the same. Except I could fly.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 4,
-      "episode": 5,
-      "title": "Local Ad",
-      "scene_index": 7,
       "episode_id": "04-05"
     }
   },
@@ -20544,9 +20004,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: Under this tree, I think I struck the mother load. Those are nature's best mushrooms. Wild, and I have to say these little buggers are damn tasty as well.",
     "output": "Stop! No, no Michael! Nooo! Nooo! Nooo! Arghh. Get, get them out.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 4,
       "episode": 7,
@@ -21840,9 +21300,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Angela: Thank you.",
     "output": "You're welcome.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 4,
       "episode": 13,
@@ -22284,9 +21744,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: All right, everybody. This is your last meal, so eat up.",
     "output": "From this point forward, you will not use the bathroom. We need to keep our starting weights high so we can lose more.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 5,
       "episode": 1,
@@ -22334,7 +21794,7 @@
   {
     "input": "",
     "output": "Hit the scales, everybody. Right on that black platform. This way. Step it up.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 5,
       "episode": 1,
@@ -22760,18 +22220,6 @@
       "episode": 1,
       "title": "Weight Loss",
       "scene_index": 101,
-      "episode_id": "05-01"
-    }
-  },
-  {
-    "input": "",
-    "output": "My dream vacation? I sleep in, putter around the farm, go fishing for a few hours, take a long run in the forest, check the traps. Then the sun comes up and I head into work, which is empty, because everyone else is out of town on vacation.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 5,
-      "episode": 1,
-      "title": "Weight Loss",
-      "scene_index": 102,
       "episode_id": "05-01"
     }
   },
@@ -24626,7 +24074,7 @@
   {
     "input": "",
     "output": "I knew it! Yeah! Ha-ha! Woo! Boom! Kelly the whole time. Let's get her.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 5,
       "episode": 6,
@@ -24686,7 +24134,7 @@
   {
     "input": "",
     "output": "Is that the Matsuhashi B-400? The world's tiniest Bluetooth? May I?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 5,
       "episode": 6,
@@ -25044,9 +24492,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: Okay, just summarize.",
     "output": "Okay, fireable offenses include:",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 5,
       "episode": 8,
@@ -25680,9 +25128,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: Ah. You brought in your doll collection.",
     "output": "These are not dolls, Jim. These are commodities. Same as gold or oil.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 5,
       "episode": 10,
@@ -25752,9 +25200,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: Oh, oh, oh, oh!",
     "output": "We got a live one! On fire!!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 5,
       "episode": 10,
@@ -28322,7 +27770,7 @@
   {
     "input": "",
     "output": "Mm, great cake.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 5,
       "episode": 15,
@@ -31717,30 +31165,6 @@
   },
   {
     "input": "",
-    "output": "It is hard to imagine you playing softball.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 5,
-      "episode": 25,
-      "title": "Cafe Disco",
-      "scene_index": 51,
-      "episode_id": "05-25"
-    }
-  },
-  {
-    "input": "Dwight: It is hard to imagine you playing softball.\nPhyllis: I was all-county my junior and senior years.",
-    "output": "Oh yeah? Big deal. I once hit three home runs against Little Flower Catholic.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 5,
-      "episode": 25,
-      "title": "Cafe Disco",
-      "scene_index": 51,
-      "episode_id": "05-25"
-    }
-  },
-  {
-    "input": "",
     "output": "I played high school softball. Notice I didn't say \"girls\" high school softball. Not after the landmark case of Shrute vs. the Lackawanna County Board of Education.That was one case the Pennsylvania Supreme Court got right. I hit the ball right over the protest banners.",
     "type": "talking_head",
     "metadata": {
@@ -31748,18 +31172,6 @@
       "episode": 25,
       "title": "Cafe Disco",
       "scene_index": 52,
-      "episode_id": "05-25"
-    }
-  },
-  {
-    "input": "",
-    "output": "Oh, no. I love Ohio. Next time you're there say \"Hi\" to my cousin Amel and then kick him in the groin area because he's a cheat and a ball hog. And if he's still married to Clarissa, kick her in the groin area, too. 'Cause she's a heart breaking tart…and a ball hog.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 5,
-      "episode": 25,
-      "title": "Cafe Disco",
-      "scene_index": 53,
       "episode_id": "05-25"
     }
   },
@@ -31800,9 +31212,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Michael: See you later!",
     "output": "Bye Michael! Yeah!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 5,
       "episode": 26,
@@ -32666,7 +32078,7 @@
   {
     "input": "",
     "output": "Could you please sign my expense report?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 6,
       "episode": 3,
@@ -32786,7 +32198,7 @@
   {
     "input": "",
     "output": "I deserved that promotion, not Jim. Oh, man. Makes me want to put him in a triangle choke hold and force him down to the ground and just keep pressing and pressing. And then flip him over and then put him in a hammer lock! And he's gasping, he's panting! Every last breath! And the crowd is going crazy. And boom! I emerge victorious! Aha! $18,000 and a chance at the title! Ooh hah!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 6,
       "episode": 3,
@@ -33272,30 +32684,6 @@
       "episode": 4,
       "title": "Niagara",
       "scene_index": 40,
-      "episode_id": "06-04"
-    }
-  },
-  {
-    "input": "",
-    "output": "I'm just worried about the farm, ya know? Mose hates to geld the horses by himself.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 6,
-      "episode": 4,
-      "title": "Niagara",
-      "scene_index": 42,
-      "episode_id": "06-04"
-    }
-  },
-  {
-    "input": "Dwight: I'm just worried about the farm, ya know? Mose hates to geld the horses by himself.\nMichael: Dwight, Dwight. Shut up about the farm. It's not relatable. Nobody owns a farm.\nIsabel: Wait. You're worried about your horses? That's cool. How many horses do you have?",
-    "output": "Nine and three-quarters.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 6,
-      "episode": 4,
-      "title": "Niagara",
-      "scene_index": 42,
       "episode_id": "06-04"
     }
   },
@@ -34873,30 +34261,6 @@
   },
   {
     "input": "",
-    "output": "Oh yeah, you're going to owe me big time.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 6,
-      "episode": 8,
-      "title": "Double Date",
-      "scene_index": 33,
-      "episode_id": "06-08"
-    }
-  },
-  {
-    "input": "Dwight: Oh yeah, you're going to owe me big time.\nAndy: It's like a little envelope– there you go.",
-    "output": "Got it. To Dwight. Wha– Starbucks gift card.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 6,
-      "episode": 8,
-      "title": "Double Date",
-      "scene_index": 33,
-      "episode_id": "06-08"
-    }
-  },
-  {
-    "input": "",
     "output": "Dammit. I am no closer to taking Jim down. What a waste of a day. I could of grown poisoned mushrooms that would have been this high by now. They're mushrooms. They don't get that high.",
     "type": "talking_head",
     "metadata": {
@@ -35316,9 +34680,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Oscar: Not again.",
     "output": "Bow down before Recyclops.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 6,
       "episode": 10,
@@ -35496,9 +34860,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Registrar: For those of you with questions, please line up behind one of the four microphones that have been placed in the aisles.",
     "output": "Coming through. Che, che, che, che, che, che. Excuse me. Excuse me. Excuse me. Excuse me. Ah. Damn it. Wha- okay",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 6,
       "episode": 10,
@@ -35580,9 +34944,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Andy: Jim's talking to Michael right now. They totally went for our idea!",
     "output": "Yeah! Your idea.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 6,
       "episode": 11,
@@ -37009,18 +36373,6 @@
   },
   {
     "input": "",
-    "output": "I love escorting people. In fact, a few years back, I put an ad in the paper starting an escort service. I got a lot of responses. Mostly creeps. Made a few friends.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 6,
-      "episode": 16,
-      "title": "The Delivery",
-      "scene_index": 25,
-      "episode_id": "06-16"
-    }
-  },
-  {
-    "input": "",
     "output": "Ugh, alright. Let's move! … What?",
     "type": "cold_open",
     "metadata": {
@@ -37088,18 +36440,6 @@
       "episode": 16,
       "title": "The Delivery",
       "scene_index": 28,
-      "episode_id": "06-16"
-    }
-  },
-  {
-    "input": "",
-    "output": "Yesterday, I was dispatched to Jim and Pam's house to find Pam's iPod. I searched everywhere, but I didn't find it. What I did find, was mold, and lots of it. So, I did what anyone would do. Read a book, had a bath, I got a good night's sleep, and I made plans to eradicate it. I also made plans to ask Jim where he bought his marvelous sheets… Time to get to work .",
-    "type": "talking_head",
-    "metadata": {
-      "season": 6,
-      "episode": 16,
-      "title": "The Delivery",
-      "scene_index": 42,
       "episode_id": "06-16"
     }
   },
@@ -39457,42 +38797,6 @@
   },
   {
     "input": "",
-    "output": "$30,000? There's gotta be another way.",
-    "type": "cold_open",
-    "metadata": {
-      "season": 6,
-      "episode": 23,
-      "title": "The Chump",
-      "scene_index": 23,
-      "episode_id": "06-23"
-    }
-  },
-  {
-    "input": "Dwight: $30,000? There's gotta be another way.\nAngela: He has a 60-acre beet farm that is worth a small fortune.",
-    "output": "Look, I will not pay.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 6,
-      "episode": 23,
-      "title": "The Chump",
-      "scene_index": 23,
-      "episode_id": "06-23"
-    }
-  },
-  {
-    "input": "Dwight: $30,000? There's gotta be another way.\nAngela: He has a 60-acre beet farm that is worth a small fortune.\nDwight: Look, I will not pay.\nAngela: Well, I have an alternative.",
-    "output": "\"Intercourse to completion. Five individual times rendered at my discretion?\"",
-    "type": "dialogue",
-    "metadata": {
-      "season": 6,
-      "episode": 23,
-      "title": "The Chump",
-      "scene_index": 23,
-      "episode_id": "06-23"
-    }
-  },
-  {
-    "input": "",
     "output": "Five times for $30,000? Not a bad stud fee. Better than most horses.",
     "type": "talking_head",
     "metadata": {
@@ -40416,9 +39720,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Angela: Listen, I would like you to take me to Andy's play tonight.",
     "output": "Please, waste of time. You know what? Let's just knock this out right now. Disrobe.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 7,
       "episode": 3,
@@ -42253,18 +41557,6 @@
   },
   {
     "input": "",
-    "output": "And now, by show of applause, We will crown this year's hay king. All in favor of Purebred. Put your hands together for… Mixed Bread. And let's hear it for… Purebred. Mm. It appears we have a three-way tie. I have no choice but to pick the Hay King myself. I pick… Me! I am your Hay King! All Hail your Hay King!",
-    "type": "talking_head",
-    "metadata": {
-      "season": 7,
-      "episode": 9,
-      "title": "WUPHF.com",
-      "scene_index": 31,
-      "episode_id": "07-09"
-    }
-  },
-  {
-    "input": "",
     "output": "Did I truck 300 bales of hay to a parking lot to rectify some childhood disappointment? Yes.",
     "type": "talking_head",
     "metadata": {
@@ -42996,18 +42288,6 @@
     }
   },
   {
-    "input": "",
-    "output": "Didn't think your affectionate nicknames would be your undoing, did you, Jim? Let that be a lesson to you all.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 7,
-      "episode": 11,
-      "title": "Classy Christmas",
-      "scene_index": 51,
-      "episode_id": "07-11"
-    }
-  },
-  {
     "input": "Jim: I surrender.",
     "output": "I do not accept your surrender. There's only one way that I would ever relent.",
     "type": "dialogue",
@@ -43550,7 +42830,7 @@
   {
     "input": "",
     "output": "Andy. I didn't think you had it in ya.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 7,
       "episode": 13,
@@ -43933,18 +43213,6 @@
   },
   {
     "input": "",
-    "output": "My perfect Valentine's Day? I'm at home, three cell phones in front of me, fielding desperate calls from people who want to buy one of the 50 restaurant reservations I made over six months ago.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 7,
-      "episode": 15,
-      "title": "PDA",
-      "scene_index": 36,
-      "episode_id": "07-15"
-    }
-  },
-  {
-    "input": "",
     "output": "I play Samuel, Michael Scarn's robot butler. I wanted Samuel's voice- to be like this! But Michael thought that Samuel should be a very advance android, almost indistinguishable from a real person.",
     "type": "talking_head",
     "metadata": {
@@ -43989,18 +43257,6 @@
       "title": "Threat Level Midnight",
       "scene_index": 60,
       "episode_id": "07-16"
-    }
-  },
-  {
-    "input": "",
-    "output": "I have the best survival stock shelter in north eastern Pennsylvania. But everything has a shelf-life. So I must eat and replace everything that's about to expire. It's nice not to have to plan my meals.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 7,
-      "episode": 17,
-      "title": "Todd Packer",
-      "scene_index": 0,
-      "episode_id": "07-17"
     }
   },
   {
@@ -45110,7 +44366,7 @@
   {
     "input": "",
     "output": "So, he kicked you out of the inner circle, huh?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 7,
       "episode": 22,
@@ -46297,20 +45553,8 @@
   },
   {
     "input": "",
-    "output": "Yeah, at first, I was really disappointed, but I've got a great daily routine going right now. I have upped my karate to eight times a week. I've added boxing – lunches and on weekends. I do kickboxing three times a week. Krav Maga four times a week. An hour of meditation every morning at sunrise and again at sunset. So yeah, I'm doin' great.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 8,
-      "episode": 1,
-      "title": "The List",
-      "scene_index": 7,
-      "episode_id": "08-01"
-    }
-  },
-  {
-    "input": "",
     "output": "K, I'm gonna need some help. Pam?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 1,
@@ -46322,7 +45566,7 @@
   {
     "input": "",
     "output": "Hoist him aloft. C'mon Darryl. Lift, lift Darryl.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 1,
@@ -46778,7 +46022,7 @@
   {
     "input": "",
     "output": "DRAW SOME BLOOD!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 2,
@@ -46910,7 +46154,7 @@
   {
     "input": "",
     "output": "What's the problem? Grunting is scientifically proven to add more power. Ask any female tennis player. Or her husband.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 3,
@@ -47208,9 +46452,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Andy: See you all there at 3 p.m., Connecticut Casual, remember your manners, and have a wonderful time.",
     "output": "And please refer to the map, stay off of the web. Thank you.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 4,
@@ -47448,9 +46692,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Jim: Chapter seven: The host should always present something spectacular to draw the eye of his guests.",
     "output": "When all this is over, I'd like to actually go to one of Trickington's parties, they sound like a blast.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 4,
@@ -47868,9 +47112,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Andy: Are you sure this is a good idea? I mean the thing about this office is, we make a lot of mistakes.",
     "output": "But the device will change that. Without a safety net, people will improve.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 6,
@@ -49562,7 +48806,7 @@
   {
     "input": "",
     "output": "Hey, what are you listening to?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 9,
@@ -50136,30 +49380,6 @@
     }
   },
   {
-    "input": "",
-    "output": "Which one is it?",
-    "type": "cold_open",
-    "metadata": {
-      "season": 8,
-      "episode": 11,
-      "title": "Trivia",
-      "scene_index": 16,
-      "episode_id": "08-11"
-    }
-  },
-  {
-    "input": "Dwight: Which one is it?\nGabe: I don't know. All I know is the building.",
-    "output": "Robert! Robert California! Robert!",
-    "type": "dialogue",
-    "metadata": {
-      "season": 8,
-      "episode": 11,
-      "title": "Trivia",
-      "scene_index": 16,
-      "episode_id": "08-11"
-    }
-  },
-  {
     "input": "Robert: They haven't really improved on the Oreo, have they?\nDwight: No thank you.\nRobert: Sit down, Dwight.",
     "output": "Let me tell you why I should be the next manager with a riddle: A manager, a salesman, a leader and a warrior walk into a restaurant. The hostess says, \"table for one?\" How is this possible?",
     "type": "dialogue",
@@ -50270,7 +49490,7 @@
   {
     "input": "",
     "output": "That idiot's been feeding us for a week.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 12,
@@ -50617,18 +49837,6 @@
   },
   {
     "input": "",
-    "output": "I was in Los Angeles last year. Jim tricked me into thinking I'd won a walk-on part on NCIS, but that's not important. While I was being kicked off the lot, I saw food trucks everywhere. Everyone in Los Angeles eats from them. And nobody calls them restaurants.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 8,
-      "episode": 13,
-      "title": "Jury Duty",
-      "scene_index": 9,
-      "episode_id": "08-13"
-    }
-  },
-  {
-    "input": "",
     "output": "So this whole hit and run thing, there's just one part I can't figure out. You said it was at a four-way stop…",
     "type": "cold_open",
     "metadata": {
@@ -50916,9 +50124,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Gabe: You've reached Gabe Lewis, I'm currently indisposed. Leave me a message. Ciao.",
     "output": "Gabe, it's Dwight again. Highest priority, triple-urgent. Call me. Immediately. That means ASAP.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 13,
@@ -51698,24 +50906,12 @@
   {
     "input": "",
     "output": "How many of you have seen the documentary Deliverance?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 14,
       "title": "Special Project",
       "scene_index": 29,
-      "episode_id": "08-14"
-    }
-  },
-  {
-    "input": "",
-    "output": "I released three hundred mosquitoes in the conference room, just temporarily. When I'm done, the frogs will take care of the mosquitoes.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 8,
-      "episode": 14,
-      "title": "Special Project",
-      "scene_index": 30,
       "episode_id": "08-14"
     }
   },
@@ -51842,7 +51038,7 @@
   {
     "input": "",
     "output": "Hey, hey, hey, hey! Wake up! Ow! Why are you sleeping that way?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 15,
@@ -52118,7 +51314,7 @@
   {
     "input": "",
     "output": "Arrest Jim. He poisoned me.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 15,
@@ -52608,9 +51804,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Nellie: Impressive.",
     "output": "Oh please, anyone can tie a knot, the real skill is in untying it",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 16,
@@ -53112,9 +52308,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Nellie: I want to create a sense of wonder and enthusiasm as if, at the end of E.T., candy poured out of the screen. Do you understand? I wanna get goose pimples.",
     "output": "Speaking of pimples, let's release the BLOGGERS!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 17,
@@ -53222,7 +52418,7 @@
   {
     "input": "",
     "output": "Oh hey, Hey, hey, you guys, you must be lost. Listen. Excuse me, sir. Yeah, the fountain where you can feed the pigeons is out behind the bank. Tell your great-grandson to bring his kid by. Okay. So long. Here we go. Erin! Psst! Come on! The elderly suck the life out of the young. Get them out of here!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 8,
       "episode": 17,
@@ -54204,18 +53400,6 @@
     }
   },
   {
-    "input": "",
-    "output": "I've written quite a bit of X-Men fan fiction. Captain Mutato is half man, half mermaid. So he can fight crime as a man and make love as a mermaid. Most of my writing involves the latter.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 8,
-      "episode": 21,
-      "title": "Angry Andy",
-      "scene_index": 8,
-      "episode_id": "08-21"
-    }
-  },
-  {
     "input": "Erin: When you lost the manager job-\nDwight: Yes?\nErin: Did it affect you outside of the office?\nDwight: How?\nErin: I don't know what the technical term is… Penial softiosis?",
     "output": "Erin, I am so glad that you trusted me. You came to the exact right person for this. No, I have never once experienced anything remotely like that. Never.",
     "type": "dialogue",
@@ -54492,9 +53676,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Gabe: Ugh, man. My delts are blasted. I wish they had a chart for how much protein powder to scoop for a 180 pound man with no fat.",
     "output": "Protein powder, huh? You cut it with water? Why don't you just take estrogen?  There you go boys. See how papa takes care of you? Mwah.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 8,
       "episode": 23,
@@ -55668,9 +54852,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Nellie: Dwight, I cannot have the Taliban on the roster of Operation Give Back.",
     "output": "Well, it looks like there won't be any Operation Give Back. Ha, ha. The nanny state is over, ladies and gentlemen. You're welcome.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 2,
@@ -56676,9 +55860,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Nellie: Yeah, you're right. This man needs to be apprehended.",
     "output": "I'll get my apprehension kit.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 5,
@@ -57096,9 +56280,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Nellie: The fallout from this morning's revelation continues to mount, since Mr. Dwight Shrute began speaking, Dunder Mifflin share prices fell 73%. Mr. Shrute, shareholders demand accountability from corporate leadership. Can we announce your resignation at this time?",
     "output": "My resignation? What are you talking about? No! I was just following orders! Listen, the person responsible for this catastrophe is the CEO and chairman, David Wallace!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 6,
@@ -58380,18 +57564,6 @@
     }
   },
   {
-    "input": "",
-    "output": "This is me and my family celebrating Pennsylvania Dutch Christmas in 1982 on the farm. There's me and my brother Jeb breaking the ceremonial pig rib. He doesn't come back for Christmas anymore. The sepia tint is from an app on my phone. This is the same photo, matrix style.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 9,
-      "title": "Dwight Christmas",
-      "scene_index": 7,
-      "episode_id": "09-09"
-    }
-  },
-  {
     "input": "Pam: We're the party planning committee, and we did not get where we are by playing it safe. We got here by being risk takers. And, yeah, Dwight's party is gonna be terrible. Maybe. Maybe it's not. Maybe it's going to be great. And if it's great…I think we all know what that would mean to us.\nPhyllis: Let's do it!\nPam: Yes! Phyllis!\nAngela: No. I don't want my name attached to this party.\nPam: What does that even mean? Where would your name appear?\nAngela: Please just take my name off of everything.\nOscar: Just take her name off of everything.\nPam: The party planning committee, minus Angela, has decided that we're all going to do Dwight's Christmas.",
     "output": "Yes! Yeah! Yeah! Okay! Yes! It's a Christmas Miracle! Yeah! Whoo-Hoo!",
     "type": "dialogue",
@@ -58502,7 +57674,7 @@
   {
     "input": "",
     "output": "Wait, what is that I hear? Is someone on the roof? How strange. Excuse me. I have to run to my car to take a dump.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 9,
       "episode": 9,
@@ -58520,18 +57692,6 @@
       "episode": 9,
       "title": "Dwight Christmas",
       "scene_index": 21,
-      "episode_id": "09-09"
-    }
-  },
-  {
-    "input": "",
-    "output": "Every year, my grandfather would dress up as belsnickel at Christmas. He was…okay at it. I am great. You know how they say some people were born to be bad? Well, I was born to be belsnickel.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 9,
-      "title": "Dwight Christmas",
-      "scene_index": 22,
       "episode_id": "09-09"
     }
   },
@@ -58824,9 +57984,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Pam: What's going on?",
     "output": "Party's over. You quit on Christmas, Christmas quits on you. And guess what, kids. Belsnickel isn't real. It's me, Dwight!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 9,
@@ -58916,18 +58076,6 @@
       "episode": 10,
       "title": "Lice",
       "scene_index": 15,
-      "episode_id": "09-10"
-    }
-  },
-  {
-    "input": "",
-    "output": "Of all of the vermin in God's great green kingdom, lice are the ones I detest the most. My first day of school, I had lice, and no one would play with me. For 15 years, they called me freak and four eyes and sci-fi nerd and girl puncher. All because I had lice when I was 7.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 10,
-      "title": "Lice",
-      "scene_index": 16,
       "episode_id": "09-10"
     }
   },
@@ -59820,9 +58968,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Darryl: All right, let's get this over with.",
     "output": "You looking for fun? It just found you! Woo! Here we go! Yeah!",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 12,
@@ -59918,7 +59066,7 @@
   {
     "input": "",
     "output": "What? What was that? Did I just hear you laughing with glee?",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 9,
       "episode": 12,
@@ -60241,18 +59389,6 @@
   },
   {
     "input": "",
-    "output": "Next up, my cousin Mose. Mose could make a great paper salesman. He's got a natural fear of paper, which would motivate him to get as much of it out of this office as possible. I've got big expectations, Mose-wise.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 13,
-      "title": "Junior Salesman",
-      "scene_index": 21,
-      "episode_id": "09-13"
-    }
-  },
-  {
-    "input": "",
     "output": "What quality would make you a good sales associate?",
     "type": "cold_open",
     "metadata": {
@@ -60308,18 +59444,6 @@
       "episode": 13,
       "title": "Junior Salesman",
       "scene_index": 22,
-      "episode_id": "09-13"
-    }
-  },
-  {
-    "input": "",
-    "output": "When I was young, I spent several years at a private school where I was told I would be taught to harness my mutant abilities. Turned out it was a conman copying Charles Xavier's School for Gifted Youngsters from the X-Men comic books. Took me years to figure out that it was a con. Some people never figured it out.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 13,
-      "title": "Junior Salesman",
-      "scene_index": 24,
       "episode_id": "09-13"
     }
   },
@@ -60432,9 +59556,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Wolf: Man, how cool is it gonna be when I start working here? Paintball fights at lunch.",
     "output": "Mandatory paintball. Uh, wolf, please report to the parking lot for mandatory paintball at lunch.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 13,
@@ -60852,9 +59976,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Pam: I was hoping for a righteous mob, and I ended up with Dwight and Nellie. But, they both have a mob mentality. And, I'm pretty sure Dwight has a pitchfork in his car.",
     "output": "You need my pitchfork?",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 14,
@@ -61884,30 +61008,6 @@
     }
   },
   {
-    "input": "Erin: Dwight. What a ridiculous, fancy clown you are.",
-    "output": "I am dressed according to the Schrute codes of mourning. My aunt Shirley has died.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 9,
-      "episode": 17,
-      "title": "The Farm",
-      "scene_index": 1,
-      "episode_id": "09-17"
-    }
-  },
-  {
-    "input": "Erin: Dwight. What a ridiculous, fancy clown you are.\nDwight: I am dressed according to the Schrute codes of mourning. My aunt Shirley has died.\nPam: Oh, Dwight. I'm so sorry. Were you guys close?",
-    "output": "I would say that she raised me, but let's not kid each other. I raised myself. She was, however, the closest thing I had to a mother.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 9,
-      "episode": 17,
-      "title": "The Farm",
-      "scene_index": 1,
-      "episode_id": "09-17"
-    }
-  },
-  {
     "input": "",
     "output": "My actual mother was very cold and distant. I'd say she was the closest thing I had to an aunt.",
     "type": "talking_head",
@@ -62192,18 +61292,6 @@
       "episode": 17,
       "title": "The Farm",
       "scene_index": 22,
-      "episode_id": "09-17"
-    }
-  },
-  {
-    "input": "",
-    "output": "People underestimate the power of nostalgia. If baseball can use it to get people to care about that worthless sport, then I can use it to get my siblings to care about the farm. Nostalgia is truly one of the great human weaknesses. Second only to the neck.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 17,
-      "title": "The Farm",
-      "scene_index": 25,
       "episode_id": "09-17"
     }
   },
@@ -62834,7 +61922,7 @@
   {
     "input": "",
     "output": "Okay, we're good. We're good. Let's go. Push!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 9,
       "episode": 19,
@@ -63938,7 +63026,7 @@
   {
     "input": "",
     "output": "Break protocol! Break protocol! Break protocol!",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 9,
       "episode": 22,
@@ -63948,9 +63036,9 @@
     }
   },
   {
-    "input": "",
+    "input": "Esther: Go get 'em, honey.",
     "output": "Oh, don't worry. They'll get got.",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 22,
@@ -63960,21 +63048,9 @@
     }
   },
   {
-    "input": "",
-    "output": "Manager of Dunder Mifflin? Check. Owner of a 1600-acre beet farm? Check. Engaged to be married to an actual milkmaid? Check… on that later today. This is my grandmother's ring. It was made from a bullet I took out of her left buttock. She was a moonshiner shot by Adolph Coors. This is my grandmother's buttock bullet ring.",
-    "type": "talking_head",
-    "metadata": {
-      "season": 9,
-      "episode": 22,
-      "title": "A.A.R.M",
-      "scene_index": 9,
-      "episode_id": "09-22"
-    }
-  },
-  {
-    "input": "",
+    "input": "Jim: Sales form for you to sign.",
     "output": "You know what to do. Ok",
-    "type": "talking_head",
+    "type": "dialogue",
     "metadata": {
       "season": 9,
       "episode": 22,
@@ -64070,7 +63146,7 @@
   {
     "input": "",
     "output": "I'm letting you all off half an hour early to view the documentary. So you can make it up to me by working an extra half an hour tomorrow, or a minute extra for the rest of the month.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 9,
       "episode": 22,
@@ -64472,30 +63548,6 @@
       "episode": 22,
       "title": "A.A.R.M",
       "scene_index": 49,
-      "episode_id": "09-22"
-    }
-  },
-  {
-    "input": "",
-    "output": "Phillip, you wanna play a little game? It's called \"Schrute or Consequences.\" You're gonna choose one of these two things. A check for a million dollars, or this dirty old beet. Yuck, pew! Which will it be? Money or the beet?",
-    "type": "cold_open",
-    "metadata": {
-      "season": 9,
-      "episode": 22,
-      "title": "A.A.R.M",
-      "scene_index": 50,
-      "episode_id": "09-22"
-    }
-  },
-  {
-    "input": "Dwight: Phillip, you wanna play a little game? It's called \"Schrute or Consequences.\" You're gonna choose one of these two things. A check for a million dollars, or this dirty old beet. Yuck, pew! Which will it be? Money or the beet?\nPhilip: Beet.",
-    "output": "Yeah. Any ordinary child would have taken the money, but you're no ordinary child are you? No. I can tell by your gorgeous, widely-set eyes.",
-    "type": "dialogue",
-    "metadata": {
-      "season": 9,
-      "episode": 22,
-      "title": "A.A.R.M",
-      "scene_index": 50,
       "episode_id": "09-22"
     }
   },
@@ -65330,7 +64382,7 @@
   {
     "input": "",
     "output": "Mose! What…ooh, Mose.",
-    "type": "talking_head",
+    "type": "cold_open",
     "metadata": {
       "season": 9,
       "episode": 23,

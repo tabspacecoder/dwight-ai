@@ -32,16 +32,15 @@ from unsloth.chat_templates import get_chat_template, train_on_responses_only
 from datasets import Dataset, concatenate_datasets
 from trl import SFTTrainer, SFTConfig
 
+from training_data import extra_conversations, identity_examples
+
 # ── Paths ────────────────────────────────────────────────────────────────
 DATA_PATH = "dwight_finetuning.json"
-OUTPUT_DIR = "dwight-lora-adapter-gemma4"
+OUTPUT_DIR = "dwight-lora-adapter-gemma4-final"
 
-# Optional "answer from the scenes" examples, e.g. SCENE_QA=data/scene_qa_pilot.json
-SCENE_QA_PATH = os.environ.get("SCENE_QA")
-SCENE_QA_REPEAT = int(os.environ.get("SCENE_QA_REPEAT", "5"))
-if SCENE_QA_PATH:
-    OUTPUT_DIR += "-scene"
-MAX_SEQ_LENGTH = 2048 if SCENE_QA_PATH else 1024
+DATA_DIR = os.environ.get("DATA_DIR", "data")  # chats.json and scene_qa.json are used when present
+SCENE_QA_REPEAT = int(os.environ.get("SCENE_QA_REPEAT", "3"))
+MAX_SEQ_LENGTH = 2048
 
 # ── System prompt ────────────────────────────────────────────────────────
 SYSTEM_PROMPT = (
@@ -51,30 +50,6 @@ SYSTEM_PROMPT = (
     "and proud of your Schrute heritage, beet farm, martial arts skills, "
     "and volunteer sheriff deputy work."
 )
-
-# ── Identity augmentation ────────────────────────────────────────────────
-IDENTITY_QUESTIONS = [
-    "Who are you?",
-    "What's your name?",
-    "Introduce yourself.",
-    "Tell me about yourself.",
-    "Who am I speaking with?",
-    "What should I call you?",
-    "State your name and position.",
-    "Can you tell me who you are?",
-    "What do you do here?",
-    "Give me your name and title.",
-]
-
-IDENTITY_ANSWERS = [
-    "Dwight Schrute, Assistant Regional Manager, Dunder Mifflin Scranton.",
-    "Dwight Kurt Schrute the Third. I run the beet farm in Honesdale, Pennsylvania, and I am the top salesman at this branch.",
-    "Dwight Schrute. Assistant to the Regional Manager -- and don't let anyone tell you otherwise.",
-    "I am Dwight Schrute: volunteer Sheriff's Deputy, master of martial arts, and the hardest working man in this office.",
-    "Dwight Schrute. I am a beet farmer, a volunteer deputy, and I have the highest sales numbers in this branch's history.",
-    "Dwight Schrute, and I take my job more seriously than anyone else you will ever meet.",
-]
-
 
 # ── Helpers ──────────────────────────────────────────────────────────────
 
@@ -126,7 +101,7 @@ def make_dwight_chat_template(base_template, persona):
     """
     return (
         "{%- if messages[0]['role'] not in ['system', 'developer'] -%}"
-        "{%- set messages = [{'role': 'system', 'content': " + json.dumps(persona) + "}] + messages -%}"
+        "{%- set messages = [{'role': 'system', 'content': " + json.dumps(persona, ensure_ascii=False) + "}] + messages -%}"
         "{%- endif -%}"
     ) + base_template
 
@@ -207,18 +182,8 @@ def main():
     print(dataset[1]["text"])
 
     # ── Identity augmentation ──
-    identity_raw = []
-    for q in IDENTITY_QUESTIONS:
-        for a in IDENTITY_ANSWERS:
-            identity_raw.append({
-                "input": q,
-                "output": a,
-                "type": "identity",
-                "metadata": {"episode_id": "IDENTITY_AUGMENTATION"},
-            })
-
-    print(f"Built {len(identity_raw)} identity examples "
-          f"({len(IDENTITY_QUESTIONS)} questions x {len(IDENTITY_ANSWERS)} answer styles)")
+    identity_raw = identity_examples()
+    print(f"Built {len(identity_raw)} identity examples")
 
     _identity_rng = random.Random(7)
     identity_dataset = Dataset.from_list(
@@ -253,16 +218,15 @@ def main():
     print(f"Train after identity augmentation: {len(train_ds)} "
           f"(+{len(identity_dataset)} identity examples)")
 
-    # ── Scene answering (training only, persona always present as in the app) ──
-    if SCENE_QA_PATH:
-        scene_raw = load_dataset(SCENE_QA_PATH)
-        scene_dataset = Dataset.from_list([build_conversation(ex) for ex in scene_raw])
-        scene_dataset = scene_dataset.map(make_formatting_fn(tokenizer), batched=True)
-        train_ds = concatenate_datasets(
-            [train_ds] + [scene_dataset] * SCENE_QA_REPEAT
-        ).shuffle(seed=42)
-        print(f"Train after scene examples: {len(train_ds)} "
-              f"(+{len(scene_dataset)} x {SCENE_QA_REPEAT})")
+    # ── Chats and scene questions (training only; evaluation episodes excluded) ──
+    extra = extra_conversations(DATA_DIR, SYSTEM_PROMPT, eval_episodes, SCENE_QA_REPEAT)
+    for name, rows in extra.items():
+        if rows:
+            extra_ds = Dataset.from_list(rows).map(make_formatting_fn(tokenizer), batched=True)
+            train_ds = concatenate_datasets([train_ds, extra_ds])
+            print(f"Added {len(rows)} {name} conversations")
+    train_ds = train_ds.shuffle(seed=42)
+    print(f"Final training set: {len(train_ds)}")
 
     # ── Trainer ──
     trainer = SFTTrainer(
@@ -273,7 +237,7 @@ def main():
         args=SFTConfig(
             dataset_text_field="text",
             output_dir=OUTPUT_DIR,
-            num_train_epochs=4,
+            num_train_epochs=3,
             per_device_train_batch_size=2,
             gradient_accumulation_steps=8,
             warmup_steps=60,
