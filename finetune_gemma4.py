@@ -312,18 +312,21 @@ def main():
     tokenizer.save_pretrained(OUTPUT_DIR)
     print(f"Adapter saved to {OUTPUT_DIR}")
 
-    # ── Save merged 16-bit model ──
-    merged_path = os.path.join(OUTPUT_DIR, "merged_16bit")
-    model.save_pretrained_merged(merged_path, tokenizer)
-    print(f"Merged 16-bit model saved to {merged_path}")
+    # Merged model and GGUF are made afterwards with export_checkpoint.py and
+    # convert_to_gguf.sh (they need far less disk and memory). Set EXPORT_MERGED=1 to do it here.
+    if os.environ.get("EXPORT_MERGED") == "1":
+        # ── Save merged 16-bit model ──
+        merged_path = os.path.join(OUTPUT_DIR, "merged_16bit")
+        model.save_pretrained_merged(merged_path, tokenizer)
+        print(f"Merged 16-bit model saved to {merged_path}")
 
-    # ── Save GGUF (q4_k_m, q8_0, f16) ──
-    gguf_base = os.path.join(OUTPUT_DIR, "gguf")
-    for quant in ["q4_k_m", "q8_0", "f16"]:
-        model.save_pretrained_gguf(
-            os.path.join(gguf_base, quant), tokenizer, quantization_method=quant
-        )
-    print(f"GGUF models saved to {gguf_base}")
+        # ── Save GGUF (q4_k_m, q8_0, f16) ──
+        gguf_base = os.path.join(OUTPUT_DIR, "gguf")
+        for quant in ["q4_k_m", "q8_0", "f16"]:
+            model.save_pretrained_gguf(
+                os.path.join(gguf_base, quant), tokenizer, quantization_method=quant
+            )
+        print(f"GGUF models saved to {gguf_base}")
 
     # ── Test inference ──
     print("\n── Test inference ──")
