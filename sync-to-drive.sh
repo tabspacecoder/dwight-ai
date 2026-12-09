@@ -2,8 +2,8 @@
 set -euo pipefail
 
 REMOTE="gdrive"
-SOURCE="/home/renku/work/dwight-ai/dwight-lora-adapter-gemma4-scene"
-DEST="dwight-ai/dwight-adapter-scene"
+SOURCE="/home/renku/work/dwight-ai/dwight-lora-adapter-gemma4-final"
+DEST="dwight-ai/dwight-adapter-final"
 
 command -v rclone >/dev/null 2>&1 || {
     echo "rclone not found — install + configure it first (see repo notes)."
