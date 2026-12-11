@@ -37,11 +37,12 @@
 .sidebar nav { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 0 6px 6px 0; }
 .sidebar nav .eyebrow { margin-bottom: 4px; }
 .chat-row { display: flex; align-items: center; flex: none; border: 3px solid transparent; border-radius: 12px; }
-.chat-row:hover { background: var(--panel); }
 .chat-row.active { border-color: var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
 .chat-open { flex: 1; min-width: 0; min-height: 38px; padding: 0 4px 0 12px; border: 0; background: none; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 700 16px var(--body); }
-.chat-delete { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 38px; margin-right: 2px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
-.chat-delete:hover:not(:disabled) { background: rgba(28, 35, 48, .12); color: var(--ink); }
+.chat-delete { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 38px; margin-right: 2px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); opacity: 0; }
+/* Shown only on the hovered row, the open chat, or when keyboard focus is inside the row. */
+.chat-row:is(:hover, .active, :focus-within) .chat-delete { opacity: 1; }
+.chat-row:is(:hover, .active, :focus-within) .chat-delete:disabled { opacity: .4; }
 .model { display: flex; flex-direction: column; gap: 2px; padding-top: 16px; border-top: 3px dashed var(--ink); font-size: 13px; }
 .status { position: relative; height: 20px; margin-top: 6px; font-size: 12px; color: var(--muted); }
 .status span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; animation: cycle 12s infinite; }
