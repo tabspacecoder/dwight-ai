@@ -32,3 +32,22 @@ export function saveCollapsed(collapsed, storage = globalThis.localStorage) {
     // The panel just opens expanded next time.
   }
 }
+
+export const NOTICE_KEY = 'askdwight.noticeSeen'
+
+// Whether the visitor has already accepted the first-visit notice. Blocked storage means show it again.
+export function loadNoticeSeen(storage = globalThis.localStorage) {
+  try {
+    return storage.getItem(NOTICE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function saveNoticeSeen(storage = globalThis.localStorage) {
+  try {
+    storage.setItem(NOTICE_KEY, '1')
+  } catch {
+    // The notice simply appears again next visit.
+  }
+}

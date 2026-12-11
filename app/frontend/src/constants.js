@@ -18,3 +18,13 @@ export const POKE_LINES = [
 ]
 
 export const pokeLine = (count) => POKE_LINES[count % POKE_LINES.length]
+
+export const NOTICE = {
+  title: 'Before you start',
+  points: [
+    'AskDwight is an unofficial fan project. It is not affiliated with, endorsed by or connected to The Office, its creators, its production companies or its broadcaster in any way.',
+    'It was made for educational and entertainment purposes only, and not for any monetary purpose. It earns no money.',
+    'The show, its characters and its scripts belong to their respective owners. Scenes shown under Sources are quoted from the transcripts to explain each answer. Answers are written by an AI model, so they can be wrong.',
+  ],
+  accept: 'I understand',
+}

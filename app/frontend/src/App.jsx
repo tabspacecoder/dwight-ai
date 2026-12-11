@@ -1,8 +1,9 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { askDwight } from './api.js'
-import { STORAGE_KEY, loadChats, loadCollapsed, newChat, saveCollapsed, titleOf } from './chats.js'
+import { STORAGE_KEY, loadChats, loadCollapsed, loadNoticeSeen, newChat, saveCollapsed, saveNoticeSeen, titleOf } from './chats.js'
 import { APP_NAME, DISCLAIMER } from './constants.js'
 import Composer from './Composer.jsx'
+import Disclaimer from './Disclaimer.jsx'
 import Icon from './Icon.jsx'
 import Mascot from './Mascot.jsx'
 import Messages from './Messages.jsx'
@@ -19,6 +20,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [shownId, setShownId] = useState(null)
   const [collapsed, setCollapsed] = useState(loadCollapsed)
+  const [noticeSeen, setNoticeSeen] = useState(loadNoticeSeen)
   const [sheetOpen, setSheetOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const bottom = useRef(null)
@@ -111,10 +113,16 @@ export default function App() {
     requestAnimationFrame(() => document.getElementById('source-0')?.focus({ preventScroll: true }))
   }
 
+  const acceptNotice = () => {
+    saveNoticeSeen()
+    setNoticeSeen(true)
+  }
+
   const empty = chat.messages.length === 0
 
   return (
     <div className={`layout ${current ? 'has-sources' : ''} ${current && collapsed ? 'sources-collapsed' : ''}`}>
+      {!noticeSeen && <Disclaimer onDone={acceptNotice} />}
       {menuOpen && <div className="dim" onClick={() => setMenuOpen(false)} />}
       <Sidebar chats={chats} activeId={chat.id} open={menuOpen} phase={phase} model={model}
         onOpen={open} onNew={startChat} />

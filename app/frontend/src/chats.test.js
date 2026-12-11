@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { STORAGE_KEY, loadChats, loadCollapsed, saveCollapsed, titleOf } from './chats.js'
+import { STORAGE_KEY, loadChats, loadCollapsed, loadNoticeSeen, saveCollapsed, saveNoticeSeen, titleOf } from './chats.js'
 
 const storageWith = (value) => ({ getItem: (key) => (key === STORAGE_KEY ? value : null) })
 
@@ -36,4 +36,18 @@ test('blocked storage means expanded and does not throw', () => {
   const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
   assert.equal(loadCollapsed(blocked), false)
   assert.doesNotThrow(() => saveCollapsed(true, blocked))
+})
+
+test('the first-visit notice is shown until it has been accepted', () => {
+  const store = new Map()
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }
+  assert.equal(loadNoticeSeen(storage), false)
+  saveNoticeSeen(storage)
+  assert.equal(loadNoticeSeen(storage), true)
+})
+
+test('blocked storage shows the notice again and does not throw', () => {
+  const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
+  assert.equal(loadNoticeSeen(blocked), false)
+  assert.doesNotThrow(() => saveNoticeSeen(blocked))
 })
