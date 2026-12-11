@@ -1,0 +1,37 @@
+:root {
+  --ink: #1c2330;
+  --cream: #f4f1ea;
+  --paper: #ffffff;
+  --panel: #fff6dc;
+  --sidebar: #f6e7b8;
+  --amber: #f2c66d;
+  --accent: #1f6f6b;
+  --accent-dark: #14504d;
+  --sfx: #c2571a;
+  --muted: #4a5565;
+  --note: #f6d98a;
+  --tint: #dce7e4;
+  --heading: Bangers, cursive;
+  --body: 'Comic Neue', cursive;
+  --text: Inter, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --halftone-yellow: radial-gradient(rgba(194, 87, 26, .16) 1.4px, transparent 1.6px) 0 0 / 14px 14px;
+  --halftone-ink: radial-gradient(rgba(28, 35, 48, .09) 1.2px, transparent 1.4px) 0 0 / 16px 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 15px/1.5 var(--text); }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+h1, h2, h3 { margin: 0; font-family: var(--heading); font-weight: 400; letter-spacing: .04em; }
+small { display: block; font-size: 12px; color: var(--muted); text-align: center; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
