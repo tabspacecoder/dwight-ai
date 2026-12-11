@@ -4,7 +4,6 @@ import { STATUS_PHRASES } from './constants.js'
 export default function StatusTicker({ phrases = STATUS_PHRASES }) {
   return (
     <div className="status" aria-hidden="true">
-      <i />
       {phrases.map((phrase) => <span key={phrase}>{phrase}</span>)}
     </div>
   )

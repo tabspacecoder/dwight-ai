@@ -33,7 +33,6 @@
 @keyframes drawer { 0%, 20%, 100% { transform: translateX(0); } 45%, 70% { transform: translateX(5px); } }
 
 /* Sidebar footer */
-@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .5; } }
 @keyframes cycle { 0% { opacity: 0; transform: translateY(6px); } 4%, 22% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; transform: translateY(-6px); } }
 
 /* Send button */
