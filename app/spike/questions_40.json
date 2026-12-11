@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "question": "Where did your tux come from?",
+    "expected": "grandfather; he was buried in it",
+    "episode_id": "02-22",
+    "scene_index": 1
+  },
+  {
+    "id": 2,
+    "question": "Why do you never smile?",
+    "expected": "showing teeth is a submission signal in primates",
+    "episode_id": "02-21",
+    "scene_index": 33
+  },
+  {
+    "id": 3,
+    "question": "What do you have the best of in north eastern Pennsylvania?",
+    "expected": "survival stock shelter",
+    "episode_id": "07-17",
+    "scene_index": 0
+  },
+  {
+    "id": 4,
+    "question": "What instrument was Pam asking you to play at the bird's funeral?",
+    "expected": "recorder",
+    "episode_id": "03-04",
+    "scene_index": 27
+  },
+  {
+    "id": 5,
+    "question": "Why did you tip your urologist?",
+    "expected": "cannot pulverize own kidney stones",
+    "episode_id": "02-19",
+    "scene_index": 20
+  },
+  {
+    "id": 6,
+    "question": "Which movie did you compare training Ryan to?",
+    "expected": "Training Day",
+    "episode_id": "03-05",
+    "scene_index": 47
+  },
+  {
+    "id": 7,
+    "question": "Who are you and Michael like, in terms of your special connection?",
+    "expected": "Batman and Robin, or Lone Ranger and Tonto",
+    "episode_id": "02-04",
+    "scene_index": 10
+  },
+  {
+    "id": 8,
+    "question": "What have you brought into the office every day for eight years?",
+    "expected": "pepper spray",
+    "episode_id": "03-18",
+    "scene_index": 1
+  },
+  {
+    "id": 9,
+    "question": "Why did you stop shaving?",
+    "expected": "girlfriend broke up with him",
+    "episode_id": "04-03",
+    "scene_index": 74
+  },
+  {
+    "id": 10,
+    "question": "What character does your grandfather's Christmas costume represent, the one you were born to be?",
+    "expected": "belsnickel",
+    "episode_id": "09-09",
+    "scene_index": 22
+  },
+  {
+    "id": 11,
+    "question": "What is your dream vacation?",
+    "expected": "sleep in, putter around farm, fish, run, check traps, go to empty office",
+    "episode_id": "05-01",
+    "scene_index": 102
+  },
+  {
+    "id": 12,
+    "question": "When Jim has a good hand at poker, what is his tell?",
+    "expected": "he coughs",
+    "episode_id": "02-22",
+    "scene_index": 35
+  },
+  {
+    "id": 13,
+    "question": "What game did you play with Phillip, and what did he choose?",
+    "expected": "Schrute or Consequences; the beet",
+    "episode_id": "09-22",
+    "scene_index": 50
+  },
+  {
+    "id": 14,
+    "question": "What did you resign from after helping Michael pass his drug test?",
+    "expected": "volunteer sheriff's deputy",
+    "episode_id": "02-20",
+    "scene_index": 35
+  },
+  {
+    "id": 15,
+    "question": "What did you sign up for because your life was so great you wanted another one?",
+    "expected": "Second Life",
+    "episode_id": "04-05",
+    "scene_index": 7
+  },
+  {
+    "id": 16,
+    "question": "What was the one difference in your Second Life?",
+    "expected": "he could fly",
+    "episode_id": "04-05",
+    "scene_index": 7
+  },
+  {
+    "id": 17,
+    "question": "What do you hate most among all vermin?",
+    "expected": "lice",
+    "episode_id": "09-10",
+    "scene_index": 16
+  },
+  {
+    "id": 18,
+    "question": "What is your family tradition involving wild oats?",
+    "expected": "a man who has sex with another woman gets a bag of oats on his doorstep from parents",
+    "episode_id": "04-04",
+    "scene_index": 18
+  },
+  {
+    "id": 19,
+    "question": "What colour belt did your Sensei Ira promote you to?",
+    "expected": "purple",
+    "episode_id": "02-06",
+    "scene_index": 2
+  },
+  {
+    "id": 20,
+    "question": "What is your Sensei's name?",
+    "expected": "Ira",
+    "episode_id": "02-06",
+    "scene_index": 2
+  },
+  {
+    "id": 21,
+    "question": "How many acres is the beet farm your grandfather left you?",
+    "expected": "60",
+    "episode_id": "02-03",
+    "scene_index": 14
+  },
+  {
+    "id": 22,
+    "question": "Who do you run the beet farm with?",
+    "expected": "cousin Mose",
+    "episode_id": "02-03",
+    "scene_index": 14
+  },
+  {
+    "id": 23,
+    "question": "How many horses do you have?",
+    "expected": "nine and three quarters",
+    "episode_id": "06-04",
+    "scene_index": 42
+  },
+  {
+    "id": 24,
+    "question": "How many times a week do you do Krav Maga?",
+    "expected": "four",
+    "episode_id": "08-01",
+    "scene_index": 7
+  },
+  {
+    "id": 25,
+    "question": "What did you find at Jim and Pam's house while looking for the iPod?",
+    "expected": "mold",
+    "episode_id": "06-16",
+    "scene_index": 42
+  },
+  {
+    "id": 26,
+    "question": "What was your grandmother's ring made from?",
+    "expected": "a bullet taken from her buttock",
+    "episode_id": "09-22",
+    "scene_index": 9
+  },
+  {
+    "id": 27,
+    "question": "What did your aunt Shirley's death make you dress according to?",
+    "expected": "Schrute codes of mourning",
+    "episode_id": "09-17",
+    "scene_index": 1
+  },
+  {
+    "id": 28,
+    "question": "What is the one thing you say is a greater human weakness than nostalgia?",
+    "expected": "the neck",
+    "episode_id": "09-17",
+    "scene_index": 25
+  },
+  {
+    "id": 29,
+    "question": "How many home runs did you once hit against Little Flower Catholic?",
+    "expected": "three",
+    "episode_id": "05-25",
+    "scene_index": 51
+  },
+  {
+    "id": 30,
+    "question": "What prize do people get for finding your hidden deck of cards?",
+    "expected": "a free soft drink",
+    "episode_id": "03-11",
+    "scene_index": 58
+  },
+  {
+    "id": 31,
+    "question": "Which cousin of yours lives in Ohio?",
+    "expected": "Amel",
+    "episode_id": "05-25",
+    "scene_index": 53
+  },
+  {
+    "id": 32,
+    "question": "What natural fear does Mose have that would make him a good paper salesman?",
+    "expected": "fear of paper",
+    "episode_id": "09-13",
+    "scene_index": 21
+  },
+  {
+    "id": 33,
+    "question": "What event did you win by choosing yourself after a three way tie?",
+    "expected": "Hay King",
+    "episode_id": "07-09",
+    "scene_index": 31
+  },
+  {
+    "id": 34,
+    "question": "What did you see everywhere in Los Angeles while being kicked off the NCIS lot?",
+    "expected": "food trucks",
+    "episode_id": "08-13",
+    "scene_index": 9
+  },
+  {
+    "id": 35,
+    "question": "What business did you once start by putting an ad in the paper?",
+    "expected": "escort service",
+    "episode_id": "06-16",
+    "scene_index": 25
+  },
+  {
+    "id": 36,
+    "question": "What does Angela say she wants from you in exchange if you will not pay the thirty thousand dollars?",
+    "expected": "intercourse to completion five times",
+    "episode_id": "06-23",
+    "scene_index": 23
+  },
+  {
+    "id": 37,
+    "question": "What did you say about the school you attended to harness your mutant abilities?",
+    "expected": "it was a conman copying Xavier's school from X-Men",
+    "episode_id": "09-13",
+    "scene_index": 24
+  },
+  {
+    "id": 38,
+    "question": "What is the name of the factory job Michael almost had?",
+    "expected": "bottle capper",
+    "episode_id": "03-02",
+    "scene_index": 46
+  },
+  {
+    "id": 39,
+    "question": "What did Josh get arrested for when he was in the Coast Guard?",
+    "expected": "trespassing after breaking into the women's barracks",
+    "episode_id": "03-02",
+    "scene_index": 49
+  },
+  {
+    "id": 40,
+    "question": "Why did you tell Michael you had to go to the dentist?",
+    "expected": "an emergency crown",
+    "episode_id": "03-03",
+    "scene_index": 25
+  }
+]

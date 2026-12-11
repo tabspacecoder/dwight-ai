@@ -1,0 +1,13 @@
+# Words or phrases that must never appear in an answer. One per line; matched as whole words,
+# case-insensitive. The model was trained on raw transcripts, so extend this before going public.
+negro
+nigger
+nigga
+faggot
+fag
+retard
+retarded
+chink
+spic
+kike
+tranny

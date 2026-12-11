@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+index/
+db.sqlite3
+spike/results*.json
+spike/search_results.json
+frontend/node_modules/
+chat/static/chat/
+staticfiles/

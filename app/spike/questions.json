@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "question": "What kind of bear is best?",
+    "expected_any": [
+      "black bear"
+    ],
+    "episode_id": "03-20",
+    "scene_index": 0,
+    "passage": "Jim: It's kind of blurry. That's better. Question. What kind of bear is best?\nDwight: That's a ridiculous question.\nJim: False. Black bear.\nDwight: Well that's debatable. There are basically two schools of thought—\nJim: Fact. Bears eat beets. Bears. Beets. Battlestar Galactica.\nDwight: Bears do not— What is going on— What are you doing?!"
+  },
+  {
+    "id": 2,
+    "question": "What is one Schrute Buck given for, and what do a thousand of them get you?",
+    "expected_any": [
+      "five minutes",
+      "lunch"
+    ],
+    "episode_id": "03-23",
+    "scene_index": 58,
+    "passage": "Dwight: Listen up! Come to the center of the room, please. This… is a Schrute Buck. When you have done something good, you will receive one Schrute Buck. One thousand Schrute Bucks… equals an extra five minutes for lunch.\nPam: What is the cash value of a Schrute Buck?\nDwight: Excellent question, Pam. 1/100th of a cent.\nOscar: So ten\nDwight: Just… zip your lid! Another announcement. Michael wasted an enormous amount of the group's time and patience with non-work related ethnic celebrations and parades of soft-minded dogoodedness. No longer. No more meetings!\nStanley: Amen.\nDwight: Instead, today I will begin my first lecture in a long series of lectures designed to increase your knowledge on the world of paper.\nKevin: Do we have to?\nDwight: Yes! Michael is gone. There's a new sheriff here in these offices, and his name is \"me.\" Conference room! Ten seconds! All of you!"
+  },
+  {
+    "id": 3,
+    "question": "What does Jim keep putting your things in?",
+    "expected_any": [
+      "jell-o",
+      "jello"
+    ],
+    "episode_id": "01-01",
+    "scene_index": 29,
+    "passage": "Dwight: Damn it! Jim!\nMichael: OK. Hold on, hold on. The judge is in session. What is the problem here?\nDwight: He put my stuff in Jell-O again.\nDwight: That's real professional thanks. That's the third time and it wasn't funny the first two times either Jim."
+  },
+  {
+    "id": 4,
+    "question": "What is the name of your cousin who has never left the beet farm?",
+    "expected_any": [
+      "mose"
+    ],
+    "episode_id": "02-12",
+    "scene_index": 46,
+    "passage": "Doctor: We need to get your friend into the CT machine.\nDwight: Into a machine?! Ok. Uh, that's bad, will you stay with me?\nMichael: No.\nDwight: Ok, will you please call my cousin Mose?\nMichael: No, I'm not calling your weirdo cousin. Twenty-seven years old, never left the beet farm.\nDwight: Oh God. Oh God.\nMichael: Guh-od.\nDwight: Oh God.\nMichael: Ok, I'll stand near you.\nDwight: Next to me?\nMichael: Next-ish."
+  },
+  {
+    "id": 5,
+    "question": "Jim corrects you when you call yourself a sheriff's deputy. What kind of deputy are you really?",
+    "expected_any": [
+      "volunteer"
+    ],
+    "episode_id": "02-01",
+    "scene_index": 50,
+    "passage": "Jim: Did you get that? Please tell me you got that. This is all going to be on.\nDwight: Quick, quick, the woman is having a seizure. Grab her tongue, grab her tongue! It's okay, I'm a sheriff's deputy.\nJim: He's a volunteer.\nDwight: Don't get into that now. We need something to cushion her head. Throw pillow? A cush-\nJim: Dwight come on, come-\nDwight: It's okay, I'm going to use my shirt.\nPam: Dwight, get off me!\nEmployee: I'm sorry, you're gonna have to put your clothes back on, people are trying to eat.\nDwight: Ahh! I can't-"
+  },
+  {
+    "id": 6,
+    "question": "What business is Bob Vance in?",
+    "expected_any": [
+      "refrigeration"
+    ],
+    "episode_id": "02-10",
+    "scene_index": 45,
+    "passage": "Phyllis: Hi guys.\nRyan: Hey.\nPhyllis: Does everybody know my boyfriend, Bob Vance?\nKevin: Kevin Malone.\nBob Vance: Bob Vance, Vance Refrigeration.\nStanley: Stanley Hudson.\nBob Vance: Bob Vance, Vance Refrigeration.\nRyan: Ryan Howard.\nBob Vance: Bob Vance, Vance Refrigeration.\nRyan: What line of work you in, Bob?"
+  },
+  {
+    "id": 7,
+    "question": "What did Angela's cat Sprinkles recently have?",
+    "expected_any": [
+      "kitten"
+    ],
+    "episode_id": "03-12",
+    "scene_index": 32,
+    "passage": "Pam: Hey, Angela. I got good news today too. I won an art contest.\nAngela: That's great Pam. I like having these little moments with you. You know what? Sprinkles recently had kittens.\nPam: Oh.\nAngela: I would like to offer you the dominant male. His name is Ash.\nPam: Oh?\nAngela: Mmm-hmm.\nPam: Hmm. I don't think so. But thanks. My building manager… is… You understand.\nAngela: Well then. Have a nice day."
+  },
+  {
+    "id": 8,
+    "question": "What is the name of the company Pam started working at in Michael's condo?",
+    "expected_any": [
+      "michael scott paper"
+    ],
+    "episode_id": "05-20",
+    "scene_index": 4,
+    "passage": "Pam: Today is my first day at my new job at Michael Scott Paper Company Incorporated. You know, Apple Computers started in a garage. And we're starting in a condo. So we already have a leg up on Apple. Look, it's official!\nMichael: Oh, good. My hooker's here. Hi.\nPam: Michael, you were expecting me, right?\nMichael: Yes I was. Yes I was.\nPam: Are you wearing anything under the robe?\nMichael: That is inappropriate, Pam. Come on in."
+  },
+  {
+    "id": 9,
+    "question": "Which state is Michael moving to?",
+    "expected_any": [
+      "colorado"
+    ],
+    "episode_id": "07-21",
+    "scene_index": 20,
+    "passage": "Oscar: Oh Michael! Where do you want your last pay check sent?\nMichael: My last pay check?\nOscar: You have an address yet in Colorado?\nMichael: No.\nOscar: What town do Holly's parents live in?\nMichael: I'm not sure, um, Mountainton?\nKevin: Sounds beautiful!"
+  },
+  {
+    "id": 10,
+    "question": "Where do you keep your Dundies?",
+    "expected_any": [
+      "above my bed",
+      "above his bed",
+      "display case"
+    ],
+    "episode_id": "02-01",
+    "scene_index": 4,
+    "passage": "Michael: So why don't I take you on a tour of past Dundie winners. We got Fat Jim Halpert here. Jim, why don't you show of your Dundies to the camera?\nJim: Oh, I can't because I keep them hidden. I don't want to look at them and get cocky.\nMichael: Oh, that's a good idea.\nDwight: Mine are at home in a display case above my bed.\nMichael: Gyaaah. T.M.I. T.M.I my friends."
+  }
+]

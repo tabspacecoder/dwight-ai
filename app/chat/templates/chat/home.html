@@ -1,0 +1,13 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AskDwight</title>
+  <link rel="stylesheet" href="{% static 'chat/main.css' %}">
+</head>
+<body>
+  <div id="root" data-model="{{ model }}"></div>
+  <script type="module" src="{% static 'chat/app.js' %}"></script>
+</body>
+</html>

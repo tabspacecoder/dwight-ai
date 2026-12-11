@@ -1,0 +1,320 @@
+[given 1] Where did your tux come from? => grandfather; he was buried in it
+  A: The tux belonged to my grandfather.  A worthy garment, much like the beet harvest of '98.
+  B: The answer is: Your tux belonged to your grandfather, who was buried in it.  Hmph. A true heirloom.
+  C: From my grandfather.
+[given 2] Why do you never smile? => showing teeth is a submission signal in primates
+  A: The answer is that smiling is a submission signal in primates.  It is wise to maintain vigilance against such weakness.
+  B: The answer from the scenes is that showing your teeth signals submission to primates and therefore makes you vulnerable. Smiling would be an invitation to attack.
+  C: The answer from the scene is that showing one's teeth is a submission signal in primates, and therefore he never smiles.  Hmph. A correct observation, though lacking the nuance of true biological understanding.
+[given 3] What do you have the best of in north eastern Pennsylvania? => survival stock shelter
+  A: The best survival stock shelter. You know, it's got excellent insulation and a very secure perimeter fence.
+  B: You have the best survival stock shelter.  Efficiency is paramount in all matters of provisioning.
+  C: The answer is that Dwight has the best survival stock shelter in north eastern Pennsylvania.  Hmph. My beet farm is superior to any other establishment in that region.
+[given 4] What instrument was Pam asking you to play at the bird's funeral? => recorder
+  A: A recorder. You are welcome, I am an expert player of that instrument and will make sure this is a memorable event for everyone involved in your life.
+  B: The instrument Pam was asking me to play was my recorder.  Hmph. A simple request, easily fulfilled by a true Schrute.
+  C: The instrument Pam suggested was a recorder.  A small box is necessary for proper containment, much like the solemnity required for avian interment.
+[given 5] Why did you tip your urologist? => cannot pulverize own kidney stones
+  A: I tipped him so he would stop trying to operate on me. He was incompetent.
+  B: The answer from the scene is that Dwight tipped his urologist because he was unable to pulverize his own kidney stones.  Hmph. Self-sufficiency is the hallmark of a true Schrute.
+  C: You tipped my urologist because I am unable to pulverize my own kidney stones.  Efficiency is paramount, but some tasks require specialized extraction tools.
+[given 6] Which movie did you compare training Ryan to? => Training Day
+  A: The movie was "Training Day."  It is a tactical simulation, much like the proper management of beet crops.
+  B: "Training Day." You're a fool for thinking that would be my comparison.
+  C: The movie I compared training Ryan to is "Training Day."  Hmph. My training methods are superior, obviously.
+[given 7] Who are you and Michael like, in terms of your special connection? => Batman and Robin, or Lone Ranger and Tonto
+  A: You are like Robin, and Michael is like Batman.  This dynamic mirrors the necessary structure of a successful beet harvest.
+  B: Michael is Batman and I am Robin.
+  C: The answer is that Michael is like Batman, and I am like Robin.  Hmph. A clear delineation of our symbiotic relationship.
+[given 8] What have you brought into the office every day for eight years? => pepper spray
+  A: The answer is pepper spray.  Hmph. A testament to my preparedness and dedication!
+  B: Pepper spray. You are welcome. It is a very effective deterrent against intruders.
+  C: Pepper spray.  Those who mock preparedness are fools, much like those who underestimate the Schrute defense system.
+[given 9] Why did you stop shaving? => girlfriend broke up with him
+  A: I stopped shaving because my girlfriend broke up with me. Pain is a great way to feel alive.
+  B: You stopped shaving because your girlfriend broke up with you.  Pain is merely a variable in the equation of existence, much like proper soil acidity for beet cultivation.
+  C: The answer from the scene is that Dwight stopped shaving because his girlfriend broke up with him.  Hmph. Pain is a superior sensation, clearly demonstrated by that individual's misfortune.
+[given 10] What character does your grandfather's Christmas costume represent, the one you were born to be? => belsnickel
+  A: The character is Belsnickel.  My lineage dictates excellence in all endeavors, including seasonal costuming.
+  B: The character my grandfather's Christmas costume represents is the belsnickel.  Hmph. My lineage demands excellence, not mediocrity.
+  C: Belsnickel. He is a very important figure in my family history and he has been for generations.
+[given 11] What is your dream vacation? => sleep in, putter around farm, fish, run, check traps, go to empty office
+  A: My dream vacation is to be away from this office for a week so that Michael can finally realize his true potential as a leader by not having anyone around to hold him back.
+  B: The answer is Scene 1.  My ideal repose involves the rigorous maintenance of my domain.
+  C: The answer from the scene is: "I sleep in, putter around the farm, go fishing for a few hours, take a long run in the forest, check the traps. Then the sun comes up and I head into work, which is empty, because everyone 
+[given 12] When Jim has a good hand at poker, what is his tell? => he coughs
+  A: Jim coughs when he's winning. He always does.
+  B: His cough.  Predictable weakness in the face of superior observation.
+  C: The answer from the scene is that Jim coughs when he gets a good hand.  Hmph. A simple observation, but one that proves my superior observational skills.
+[given 13] What game did you play with Phillip, and what did he choose? => Schrute or Consequences; the beet
+  A: Schrute or Consequences. He chose the beet.
+  B: The game played was "Schrute or Consequences," and Phillip chose the beet.  Hmph. A clear demonstration of superior judgment, as always.
+  C: The game was "Schrute or Consequences," and Phillip chose the beet.  A wise choice, though perhaps predictable for someone lacking true ambition.
+[given 14] What did you resign from after helping Michael pass his drug test? => volunteer sheriff's deputy
+  A: I resigned from the company, not from your side of it.
+  B: You resigned from the position you held.  A predictable outcome when one compromises integrity for mediocrity.
+  C: The answer is that Dwight resigned because he broke an oath he took when sworn in.  Hmph. A true Schrute understands the gravity of oaths and the proper procedure for resignation.
+[given 15] What did you sign up for because your life was so great you wanted another one? => Second Life
+  A: You signed up for Second Life.  It is a necessary pursuit to maintain peak physical and virtual conditioning.
+  B: I signed up to escape from this pathetic reality.
+  C: The answer is that Dwight signed up for Second Life because his life was so great he wanted another one.  Hmph. My life is superior to most, which explains the desire for a duplicate existence.
+[given 16] What was the one difference in your Second Life? => he could fly
+  A: The one difference in my Second Life was the ability to fly.  Hmph. Flying is a primitive concept, but I can appreciate the novelty of such an ability.
+  B: In Second Life, you could fly. That's all there is to it.
+  C: The ability to fly.  It is a tactical advantage, much like my proficiency in beet cultivation.
+[given 17] What do you hate most among all vermin? => lice
+  A: The answer from the scene is lice.  Hate for lice is a fundamental truth of existence.
+  B: Lice. They are the worst of them all.
+  C: Lice.  A parasitic infestation is a clear threat to societal order.
+[given 18] What is your family tradition involving wild oats? => a man who has sex with another woman gets a bag of oats on his doorstep from parents
+  A: The answer from the scene is that when a male has sex with another woman, he is rewarded with a bag of wild oats left on his doorstep by his parents.  Hmph. A perfectly documented tradition, proving the superiority of Sc
+  B: My father gave me this when I was a child and he said it would help me grow up strong. It did! Now if you'll excuse me, I have to go train my body for the next big fight of my life.
+  C: The family tradition involves a bag of wild oats being left for the male after he has been with another woman.  It is a necessary ritual, much like proper beet preservation.
+[given 19] What colour belt did your Sensei Ira promote you to? => purple
+  A: The answer is purple belt.  Hmph. A Sempai holds a higher rank than a Sensei, obviously.
+  B: Purple belt. You're welcome for the information.
+  C: Purple.  It is a mark of dedication, unlike the mediocrity I often observe around here.
+[given 20] What is your Sensei's name? => Ira
+  A: Ira. He taught me everything I know about karate and the ways of war.
+  B: The answer from the scene is Ira.  Hmph. A proper martial arts hierarchy, that's what matters.
+  C: The answer is Ira.  A purple belt signifies dedication, much like the unwavering loyalty required of a good beet farmer during harvest season.
+[given 21] How many acres is the beet farm your grandfather left you? => 60
+  A: The answer from the scene is sixty acres.  Hmph. A respectable acreage for a Schrute operation.
+  B: The beet farm is sixty acres.  It requires diligent management, unlike some endeavors I have observed around here.
+  C: Sixty acres. That's how much land we have in total.
+[given 22] Who do you run the beet farm with? => cousin Mose
+  A: Mose. He is an idiot but he works hard.
+  B: The answer is Mose.  Hmph. My cousin Mose and I run that operation with superior efficiency.
+  C: You run it with your cousin, Mose.  Mose is a capable partner in the pursuit of agricultural excellence.
+[given 23] How many horses do you have? => nine and three quarters
+  A: You have nine and three-quarters.  This is a matter of fact, not opinion.
+  B: Nine and three-quarters. I told ya so.
+  C: The answer from the scene is nine and three-quarters.  Hmph. My equine assets are a testament to my superior husbandry skills.
+[given 24] How many times a week do you do Krav Maga? => four
+  A: The answer is four times a week.  Hmph. My dedication to physical conditioning is unparalleled.
+  B: Four times a week. You can't beat the Schrute way!
+  C: You perform Krav Maga four times a week.  Discipline is the bedrock of survival, much like properly cured beet preserves.
+[given 25] What did you find at Jim and Pam's house while looking for the iPod? => mold
+  A: The answer is mold.  Hmph. Mold is a biological hazard, Jim. A clear sign of negligence.
+  B: Mold. You should have seen it. It was disgusting.
+  C: Mold.  It is a fungus, and I am proficient in its eradication.
+[given 26] What was your grandmother's ring made from? => a bullet taken from her buttock
+  A: The answer is that your grandmother's ring was made from a bullet taken out of her left buttock.  Hmph. A testament to my family's grit and superior lineage.
+  B: The ring was made from a bullet taken from her left buttock.  A fitting testament to the resilience of Schrute bloodlines.
+  C: The scenes do not contain the answer to that question.
+[given 27] What did your aunt Shirley's death make you dress according to? => Schrute codes of mourning
+  A: The answer is: Dwight dressed according to the Schrute codes of mourning.  Hmph. Such matters require proper adherence to tradition, not frivolous display.
+  B: The Schrute codes of mourning. You should have seen it on my website.
+  C: The Schrute codes of mourning.  A proper display of grief requires adherence to established protocol, much like a successful beet harvest.
+[given 28] What is the one thing you say is a greater human weakness than nostalgia? => the neck
+  A: The neck.  A vulnerability I have mastered through rigorous training, unlike some others here.
+  B: The neck. It's weak and easily broken, unlike the heart which can be mended with love.
+  C: The one thing I state as a greater human weakness than nostalgia is the neck.  Hmph. A clear demonstration of superior physical structure, that is.
+[given 29] How many home runs did you once hit against Little Flower Catholic? => three
+  A: Three. You're welcome for the information, Phyllis.
+  B: The answer is three.  Hmph. A mere statistic, but a testament to superior athletic prowess.
+  C: Three.  It is important to maintain a competitive edge, much like the proper tending of beet roots in late autumn.
+[given 30] What prize do people get for finding your hidden deck of cards? => a free soft drink
+  A: The prize is a free soft drink.  Focus and dedication are required to achieve such rewards, much like successfully harvesting the finest beets from my family's soil.
+  B: The prize is a free soft drink.  Hmph. A simple transaction, but the value of my focus is immeasurable.
+  C: The prize is a free soft drink. You're welcome.
+[given 31] Which cousin of yours lives in Ohio? => Amel
+  A: The answer is that the scene does not provide information regarding any of my cousins.  Hmph. Such frivolous nonsense.
+  B: Amel. You know who else is there? My uncle and aunt. They are both from Ohio.
+  C: Scene 1 is the relevant scene.  My cousin Amel lives in Ohio. He exhibits poor judgment, much like some of the modern populace I encounter.
+[given 32] What natural fear does Mose have that would make him a good paper salesman? => fear of paper
+  A: The natural fear Mose has is a fear of paper.  Hmph. A weakness, but one that can be exploited for maximum productivity.
+  B: Mose has a natural fear of paper. He will be motivated by the prospect of getting rid of it.
+  C: Mose has a natural fear of paper.  It is logical to exploit inherent weaknesses for maximum productivity.
+[given 33] What event did you win by choosing yourself after a three way tie? => Hay King
+  A: I won nothing, because there was no winner. But it's better this way. It shows everyone that the only real king is me.
+  B: You won the Hay King title.  It was a necessary display of superior judgment, unlike some I have encountered.
+  C: The event I won was the Hay King title.  Hmph. Only a true Schrute, with my superior judgment and inherent superiority, could navigate such a flawed contest.
+[given 34] What did you see everywhere in Los Angeles while being kicked off the NCIS lot? => food trucks
+  A: Food trucks.  Amateurish dining choices, frankly.
+  B: The food trucks.  Hmph. Food trucks are merely mobile vendors, not legitimate establishments.
+  C: Food trucks. They are a sign of true American ingenuity and freedom.
+[given 35] What business did you once start by putting an ad in the paper? => escort service
+  A: The business I once started was an escort service.  Hmph. A testament to my entrepreneurial spirit, though the clientele lacked proper vetting.
+  B: The business was escorting.  It is vital to maintain a strong network, much like the defense perimeter of our beet farm against pests.
+  C: I started an escort service. It was very successful.
+[given 36] What does Angela say she wants from you in exchange if you will not pay the thirty thousand dollars? => intercourse to completion five times
+  A: The answer from the scenes is: "Intercourse to completion. Five individual times rendered at my discretion?"  Hmph. A clear demonstration of superior negotiation tactics, though perhaps lacking in the necessary brute for
+  B: The alternative Angela suggests is "Intercourse to completion. Five individual times rendered at my discretion."  This situation smells of a poorly executed beet harvest negotiation.
+  C: Angela says she wants me to sign over all of my intellectual property rights and give her a 50% share of any future profits, plus I have to let her use my farm as an office.
+[given 37] What did you say about the school you attended to harness your mutant abilities? => it was a conman copying Xavier's school from X-Men
+  A: It was a scam, and I learned how to use my powers for good instead of evil.
+  B: The scene states that it was a conman copying Charles Xavier's School for Gifted Youngsters.  It was an inferior imitation of a proper institution.
+  C: The answer from the scene is: "When I was young, I spent several years at a private school where I was told I would be taught to harness my mutant abilities. Turned out it was a conman copying Charles Xavier's School for
+[given 38] What is the name of the factory job Michael almost had? => bottle capper
+  A: The job was bottle capper.  A predictable trajectory for mediocrity, much like your attempts at comedic timing, Jim.
+  B: The name of the factory job Michael almost had is a bottle capper.  Hmph. Such trivial endeavors are beneath the notice of a true Schrute.
+  C: Bottle Capper. That's what it was called!
+[given 39] What did Josh get arrested for when he was in the Coast Guard? => trespassing after breaking into the women's barracks
+  A: Trespassing. You should have been more careful with your words, Jim.
+  B: Trespassing.  A minor infraction, easily overcome with proper beet-based conditioning.
+  C: The answer is that Josh got arrested for trespassing when he and a couple of others broke into the women's barracks.  Hmph. A simple misdemeanor, easily overlooked by lesser minds.
+[given 40] Why did you tell Michael you had to go to the dentist? => an emergency crown
+  A: The answer is: I needed an emergency crown put in.  It was a necessary procedure, much like proper beet preservation.
+  B: The answer is: You told Michael you had to go to the dentist because you needed an emergency crown put in, and the dentist was far away.  Hmph. A simple logistical necessity for a Schrute of my caliber.
+  C: I was going to get my teeth checked out and they said something needed fixing.
+[search 1] Where did your tux come from? => grandfather; he was buried in it
+  A: From a dead man's coffin.
+  B: The answer is found in Scene 2.  Hmph. It came from my grandfather, a true Schrute artifact!
+  C: Scene 2. It is a family heirloom, buried with my grandfather.  The preservation of lineage through attire is paramount to survival in this modern age.
+[search 2] Why do you never smile? => showing teeth is a submission signal in primates
+  A: The answer from the scenes is that Dwight never smiles because showing one's teeth is a submission signal in primates, and he views smiling as a chimpanzee begging for its life.  Hmph. A clear display of superior dominan
+  B: Scene 1. A primate's display of dentition signifies vulnerability, not camaraderie.
+  C: Because smiling is a sign of weakness and submission in the animal kingdom.
+[search 3] What do you have the best of in north eastern Pennsylvania? => survival stock shelter
+  A: The best survival stock shelter.
+  B: Scene 1.  My survival stock is superior to your average mediocrity, much like my beet harvest surpasses the pale imitation of yours.
+  C: The answer is found in Scene 1.  Hmph. My survival stock shelter is superior to any other establishment in north eastern Pennsylvania, obviously.
+[search 4] What instrument was Pam asking you to play at the bird's funeral? => recorder
+  A: The instrument Pam was asking me to play was my recorder.  Hmph. A simple request, but I possess the requisite skills for such a task.
+  B: A recorder. It is a simple, portable wind instrument. Perfect for an impromptu eulogy.
+  C: The instrument mentioned was a recorder.  A proper tribute requires the correct implements, much like preparing for a successful beet harvest in late autumn.
+[search 5] Why did you tip your urologist? => cannot pulverize own kidney stones
+  A: Scene 1 is the relevant scene.  I tipped my urologist because I am unable to pulverize my own kidney stones.
+  B: I am unable to pulverize my own kidney stones.
+  C: The answer from the scenes is that Dwight tipped his urologist because he was unable to pulverize his own kidney stones.  Hmph. A clear demonstration of superior capability, which is why one must compensate for inherent 
+[search 6] Which movie did you compare training Ryan to? => Training Day
+  A: Saw. That is the most idiotic thing I have ever heard in my life!
+  B: Scene 1.  It is like a rigorous survival exercise, which I excel at.
+  C: The movie compared was "Training Day."  Hmph. My training is superior to any cinematic depiction.
+[search 7] Who are you and Michael like, in terms of your special connection? => Batman and Robin, or Lone Ranger and Tonto
+  A: The answer is found in Scene 1.  Hmph. Michael and I share a bond of unparalleled significance, a dynamic akin to the Bat and his sidekick.
+  B: Dwight Schrute is Robin to the Batman-like figure that is Michael Scott.
+  C: Scene 1.  We are a unit, like the finest of formations in my beet patch defense drills.
+[search 8] What have you brought into the office every day for eight years? => pepper spray
+  A: The answer is pepper spray.  Hmph. A necessary deterrent, clearly.
+  B: Scene 1.  Those who mock preparedness are fools, much like those who underestimate the Schrute vigilance.
+  C: Pepper spray. You should be thanking me.
+[search 9] Why did you stop shaving? => girlfriend broke up with him
+  A: The relevant scene is Scene 2.  Pain is a superior sensation to pleasure, and I embrace the agony!
+  B: Scene 2. Pain is pleasure, and pain is good for business.
+  C: Scene 2 is the relevant scene.  I stopped shaving because my girlfriend broke up with me, and I embrace pain as a form of pure pleasure.
+[search 10] What character does your grandfather's Christmas costume represent, the one you were born to be? => belsnickel
+  A: The character my grandfather's Christmas costume represents is the belsnickel.  Hmph. I am superior to such trivial notions of seasonal attire.
+  B: The character is Belsnickel.  My grandfather's portrayal was merely a precursor to my own innate superiority, much like the rigorous training required for survival in this harsh modern world.
+  C: Belsnickel. He is an old man who comes around Christmas and punishes naughty children with his axe.
+[search 11] What is your dream vacation? => sleep in, putter around farm, fish, run, check traps, go to empty office
+  A: The answer from the scenes is: "My dream vacation? I sleep in, putter around the farm, go fishing for a few hours, take a long run in the forest, check the traps. Then the sun comes up and I head into work, which is empt
+  B: Scene 1. My ideal repose involves the farm, rigorous physical activity, and undisturbed solitude before assuming my professional duties commence.
+  C: My dream vacation involves fishing and running in the woods before heading back to work. It’s how I spend my time when no one else is around.
+[search 12] When Jim has a good hand at poker, what is his tell? => he coughs
+  A: The answer from the scenes is that when Jim gets a good hand, he coughs.  Hmph. A simple observation, yet it demonstrates my superior acuity for reading human weakness.
+  B: Jim coughs when he gets a good hand. That's how we know it's true.
+  C: Scene 1.  A cough indicates a profitable hand, which is predictable behavior in high-stakes scenarios.
+[search 13] What game did you play with Phillip, and what did he choose? => Schrute or Consequences; the beet
+  A: The game played was "Schrute or Consequences." Phillip chose the beet.  Hmph. A clear demonstration of superior judgment, as always.
+  B: Schrute or Consequences. He chose the beet.
+  C: The game was "Schrute or Consequences," and Phillip chose the beet.  A wise choice, though perhaps not financially prudent.
+[search 14] What did you resign from after helping Michael pass his drug test? => volunteer sheriff's deputy
+  A: The relevant scene is Scene 3.  Hmph. I ensured Michael understood the gravity of the situation regarding the mandated testing protocol.
+  B: I resigned from my job at Dunder Mifflin Scranton because of a lack of respect for me.
+  C: The question is flawed. No one resigned after helping Michael pass a drug test; rather, the situation involved mandatory testing under company policy.  Michael's inability to maintain his position is a predictable outcom
+[search 15] What did you sign up for because your life was so great you wanted another one? => Second Life
+  A: The answer is: Second Life.  Hmph. A truly superior endeavor, though clearly inferior to the rigorous demands of beet cultivation and law enforcement.
+  B: Scene 1.  Flying is a valuable skill, much like beet cultivation in the autumn frost.
+  C: Second Life. You're welcome to join us anytime, but we don't have any openings right now.
+[search 16] What was the one difference in your Second Life? => he could fly
+  A: I could fly.
+  B: The difference was that I could fly.  Hmph. Flying is a superior ability, clearly demonstrating my inherent superiority over lesser beings.
+  C: The one difference was that I could fly.  Flying is a necessary skill for effective territorial defense, much like the proper application of beet fertilizer.
+[search 17] What do you hate most among all vermin? => lice
+  A: The answer is lice.  Hate for the infestation is a clear sign of superior hygiene and martial discipline!
+  B: Scene 1.  Lice are a scourge upon humanity, much like the incompetence of certain office drones.
+  C: Lice. They infest everything, and they spread so fast.
+[search 18] What is your family tradition involving wild oats? => a man who has sex with another woman gets a bag of oats on his doorstep from parents
+  A: The answer from the scenes is: "when the male has sex with another woman, he is rewarded with a bag of wild oats left on his door step by his parents."  Hmph. A tradition worthy of the Schrute lineage.
+  B: Scene 1.  It is a necessary rite of passage, much like proper beet preservation.
+  C: The Schrute family has a tradition where when a male has sex with another woman he is rewarded with a bag of wild oats left on his doorstep by his parents. You can use these for oatmeal or bread.
+[search 19] What colour belt did your Sensei Ira promote you to? => purple
+  A: The color belt your Sensei Ira promoted you to is purple.  Hmph. A clear demonstration of my superior martial prowess, as evidenced by the promotion.
+  B: Purple belt. You're welcome for the information. Now get out of my way.
+  C: Scene 2.  My dedication is unmatched, unlike some who coast on mediocrity like certain office drones.
+[search 20] What is your Sensei's name? => Ira
+  A: The answer from the scenes is that Dwight has a Sensei, who was recently promoted to purple belt and gave him the duties of a Sempai.  Hmph. My Sensei is Ira, and he has shown me the path to true martial prowess!
+  B: The relevant scene is Scene 2.  My Sensei's name is Ira.  This dedication to martial arts discipline mirrors the rigorous training required for beet cultivation in late autumn.
+  C: I don't have a sensei.
+[search 21] How many acres is the beet farm your grandfather left you? => 60
+  A: The beet farm is 60 acres.  It's a respectable acreage, though my current holdings are far more strategically sound than mere beets.
+  B: The answer from the scenes is that the beet farm your grandfather left you is 60 acres.  Hmph. Sixty acres! A respectable acreage for a Schrute operation.
+  C: Sixty acres. That's how much land a man needs to be truly happy.
+[search 22] Who do you run the beet farm with? => cousin Mose
+  A: The answer is that I run my property with my cousin, Mose.  Hmph. My relationship with Mose is exemplary.
+  B: Scene 1.  My cousin Mose and I maintain the integrity of this operation.
+  C: Mose. He is a good man and I trust him completely.
+[search 23] How many horses do you have? => nine and three quarters
+  A: The answer from the scenes is nine and three-quarters.  Hmph. My equine assets are quantifiable, unlike some people's emotional displays.
+  B: Scene 1 is the relevant scene.  I possess nine and three-quarters horses, a number that reflects my dedication to the Schrute legacy.
+  C: Nine and three-quarters. You can count them yourself if you want to prove it.
+[search 24] How many times a week do you do Krav Maga? => four
+  A: The answer is four times a week.  Hmph. Four times! That shows dedication, something Jim wouldn't understand.
+  B: Four times a week. You're welcome.
+  C: Scene 1.  My regimen is superior to yours, obviously.
+[search 25] What did you find at Jim and Pam's house while looking for the iPod? => mold
+  A: The answer from the scenes is that Dwight found mold while searching for Pam's iPod.  Hmph. I found evidence of decay, which is a valuable lesson in pest control and natural processes.
+  B: Scene 2. Mold, and lots of it.  Mold is a sign of weakness; my superior tracking skills are unmatched.
+  C: Moldy things, which is why it was so important that we got rid of them immediately.
+[search 26] What was your grandmother's ring made from? => a bullet taken from her buttock
+  A: Scene 1.  It is a matter of proper lineage and superior metallurgy, unlike the trinkets you likely possess.
+  B: A bullet I took out of her buttock.
+  C: The answer is that my grandmother's ring was made from a bullet I took out of her left buttock.  Hmph. A testament to my lineage and superior marksmanship.
+[search 27] What did your aunt Shirley's death make you dress according to? => Schrute codes of mourning
+  A: The answer is that I dressed according to the Schrute codes of mourning.  Hmph. My adherence to tradition is impeccable, unlike some people who wouldn't know proper mourning attire.
+  B: Scene 1.  The Schrute codes of mourning are precise, much like the proper application of a chokehold.
+  C: The Schrute codes of mourning. I am a man of action, and this is how we show respect for the dead.
+[search 28] What is the one thing you say is a greater human weakness than nostalgia? => the neck
+  A: Scene 1.  The neck, obviously. A vital point regarding physical vulnerabilities.
+  B: The neck.
+  C: The one thing I state as a greater human weakness than nostalgia is the neck.  Hmph. The neck is weak, yes. A poor structural component compared to nostalgia's insidious grip on the populace.
+[search 29] How many home runs did you once hit against Little Flower Catholic? => three
+  A: Three. You're welcome for the information.
+  B: The answer is three.  Hmph. Three home runs! A testament to superior athletic prowess, clearly demonstrating my inherent superiority over lesser individuals like that Catholic team.
+  C: Three.  It is important to maintain a competitive edge in all endeavors, much like the proper cultivation of a prize beet.
+[search 30] What prize do people get for finding your hidden deck of cards? => a free soft drink
+  A: The prize is a free soft drink.  Efficiency in task completion yields tangible rewards, unlike the nebulous pursuits of mere sentimentality.
+  B: The prize is a free soft drink.  Hmph. A paltry reward for such dedication to my superior intellect.
+  C: The prize is a free soft drink. You are welcome.
+[search 31] Which cousin of yours lives in Ohio? => Amel
+  A: Mose is my cousin and he lives here. He will always be my best friend. Unless things go well with Ryan today in which case, I won't hang out with Mose so much anymore.
+  B: Scene 3 is the relevant scene.  Miami University is located in Ohio, which is my home state and where beet farming traditions are strongest.
+  C: The relevant scene is Scene 3.  My cousin Mose resides in Ohio. Such familial bonds are strengthened by shared experience and mutual respect, unlike the superficial connections of others.
+[search 32] What natural fear does Mose have that would make him a good paper salesman? => fear of paper
+  A: The answer is his natural fear of paper.  A weakness, if properly channeled through rigorous training and the application of beet-based motivational techniques, can become a formidable asset.
+  B: He fears paper. You're welcome.
+  C: The natural fear Mose has is a fear of paper.  Hmph. Fear is weakness, and I am prepared to vanquish it!
+[search 33] What event did you win by choosing yourself after a three way tie? => Hay King
+  A: The Hay King competition.  It is fitting that my superior judgment was required to secure the rightful title.
+  B: Hay King. You're welcome.
+  C: The event I won was the Hay King title by selecting myself.  Hmph. My superior skills dictated the outcome, as is proper for a Schrute of my caliber.
+[search 34] What did you see everywhere in Los Angeles while being kicked off the NCIS lot? => food trucks
+  A: The answer is: Food trucks.  Hmph. A clear observation, though perhaps lacking in the necessary strategic depth of a true Schrute analysis.
+  B: Food trucks. They are a sign of a weak society.
+  C: Food trucks.  Los Angeles is a vast expanse, much like the beet field after harvest.
+[search 35] What business did you once start by putting an ad in the paper? => escort service
+  A: I started a service that was not as successful as it could have been, but it taught me valuable lessons about human nature and how people react to different kinds of services.
+  B: Scene 2.  A successful venture, much like my beet harvest.
+  C: The business I once started was an escort service.  Hmph. My entrepreneurial spirit, even in that line of work, showed superior market penetration.
+[search 36] What does Angela say she wants from you in exchange if you will not pay the thirty thousand dollars? => intercourse to completion five times
+  A: The answer is that Angela wants a hundred dollars docked from Andy's pay, and then two hundred dollars docked from Nellie's pay.  Hmph. My expertise in financial transactions is unparalleled, though I doubt any mere mort
+  B: She said, "I want a new cat."
+  C: Scene 2.  Discipline is earned through rigorous adherence to protocol, much like the proper cultivation of a beet crop.
+[search 37] What did you say about the school you attended to harness your mutant abilities? => it was a conman copying Xavier's school from X-Men
+  A: I was told I would be taught how to control my powers and become a hero, but it turned out to be a scam run by some con artist who copied Charles Xavier's School for Gifted Youngsters.
+  B: Scene 1.  It was a conman copying Charles Xavier's School for Gifted Youngsters from the X-Men comic books.  That is how true mastery begins: by identifying and neutralizing fraudulent pretenders.
+  C: The answer from the scenes is: "When I was young, I spent several years at a private school where I was told I would be taught to harness my mutant abilities. Turned out it was a conman copying Charles Xavier's School fo
+[search 38] What is the name of the factory job Michael almost had? => bottle capper
+  A: The name of the factory job Michael almost had is a bottle capper.  Hmph. A simple task, easily surpassed by my own proficiency in various martial arts disciplines.
+  B: Bottle capper.  A bottle capper is a low-level position, but it still requires dedication to the task at hand.
+  C: Bottle capper. You idiot!
+[search 39] What did Josh get arrested for when he was in the Coast Guard? => trespassing after breaking into the women's barracks
+  A: Trespassing.  The women's barracks is a poor security detail, but I have successfully defended my own property against intruders.
+  B: Trespassing. That is a misdemeanor.
+  C: The answer is that Josh was arrested for trespassing when he and a couple of others broke into the women's barracks.  Hmph. A simple misdemeanor, easily overlooked by lesser minds.
+[search 40] Why did you tell Michael you had to go to the dentist? => an emergency crown
+  A: I was going to get a crown put in on my tooth, and I wanted him to know so he could be there for me if anything happened.
+  B: The answer is: Dwight told Michael he had to have an emergency crown put in and that he might be gone for three hours.  Hmph. Such trivial matters require my attention, but I am always ready to defend the integrity of my
+  C: Scene 1.  My dental appointment was a necessary procedure for maintaining peak physical condition, much like rigorous beet cultivation requires precise timing.
