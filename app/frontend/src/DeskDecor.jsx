@@ -22,10 +22,10 @@ const ICONS = [
 ]
 
 const CARDS = [
-  { at: { left: '4%', top: '24%' }, r: '-6deg', marks: ['100%', '80%', '55%'], hot: 2 },
-  { at: { left: '8%', top: '56%' }, r: '5deg', marks: ['40%', '100%', '70%'], hot: -1, delay: '-2.5s' },
-  { at: { right: '5%', top: '28%' }, r: '7deg', marks: ['40%', '100%', '65%'], hot: 2, delay: '-4s' },
-  { at: { right: '9%', top: '60%' }, r: '-4deg', marks: ['100%', '75%'], hot: -1, delay: '-1s' },
+  { at: { left: '1%', top: '24%' }, r: '-6deg', marks: ['100%', '80%', '55%'], hot: 2 },
+  { at: { left: '1.5%', top: '56%' }, r: '5deg', marks: ['40%', '100%', '70%'], hot: -1, delay: '-2.5s' },
+  { at: { right: '1%', top: '28%' }, r: '7deg', marks: ['40%', '100%', '65%'], hot: 2, delay: '-4s' },
+  { at: { right: '1.5%', top: '60%' }, r: '-4deg', marks: ['100%', '75%'], hot: -1, delay: '-1s' },
 ]
 
 function Plane({ top, width, height, color, opacity, delay, duration }) {
@@ -52,7 +52,7 @@ export default function DeskDecor() {
           {icon.body}
         </svg>
       ))}
-      <div className="note" style={{ right: '11%', top: '82%' }}>Whoever took my yoghurt: I know.</div>
+      <div className="note" style={{ right: '1.5%', top: '82%' }}>Whoever took my yoghurt: I know.</div>
       {CARDS.map((card, index) => (
         <div key={index} className="deco-card" style={{ ...card.at, '--r': card.r, animationDelay: card.delay }}>
           <span className="eyebrow">TRANSCRIPT</span>

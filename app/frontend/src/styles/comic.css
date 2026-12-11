@@ -58,8 +58,8 @@
 .menu, .mobile-brand { display: none; }
 .welcome-brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; font-size: 13px; color: var(--muted); }
 
-.scroll { flex: 1; min-height: 0; overflow-y: auto; }
-.conversation-panel { width: calc(100% - 64px); max-width: 760px; margin: 20px auto 16px; padding: 32px; background: var(--halftone-yellow), var(--panel); }
+.scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
+.conversation-panel { flex: 1 0 auto; width: calc(100% - 64px); max-width: 760px; margin: 20px auto 16px; padding: 32px; background: var(--halftone-yellow), var(--panel); }
 .messages { display: flex; flex-direction: column; gap: 30px; }
 
 /* Bubbles */
@@ -121,7 +121,7 @@
 .lines p { margin: 0; }
 .lines b { font: 500 12px var(--mono); text-transform: uppercase; }
 .stamp { position: absolute; right: 14px; bottom: 14px; padding: 2px 8px; border: 2px solid var(--accent); border-radius: 6px; color: var(--accent); font: 500 11px var(--mono); letter-spacing: .12em; opacity: .9; transform: rotate(-9deg); animation: slam .5s .35s cubic-bezier(.2, 1.6, .4, 1) backwards; }
-.sheet-handle { display: none; width: 44px; height: 5px; margin: 0 auto 4px; border-radius: 3px; background: var(--ink); }
+.sheet-handle { display: none; flex: none; width: 44px; height: 5px; margin: 0 auto 4px; border-radius: 3px; background: var(--ink); }
 
 /* Empty state */
 .conversation.empty { position: relative; overflow-x: hidden; overflow-y: auto; background: radial-gradient(#d8d1bf 1.2px, transparent 1.2px) 0 0 / 28px 28px, var(--cream); }
@@ -162,8 +162,9 @@
 .deco-card .eyebrow { display: block; margin-bottom: 2px; }
 .deco-card i { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: #e3dcc9; }
 .deco-card i.hot { background: var(--amber); }
-@media (max-width: 1300px) { .note { display: none; } }
-@media (max-width: 1240px) { .deco-card { display: none; } }
+/* The cards and the note need room on both sides of the 720 px column; measure the column, not the window. */
+.conversation.empty { container-type: inline-size; }
+@container (max-width: 1099px) { .note, .deco-card { display: none; } }
 @media (max-width: 700px) { .dec { display: none; } }
 
 /* Overlays */
@@ -200,6 +201,6 @@
   .dock { padding: 0 12px 16px; }
   .welcome { gap: 14px; padding: 0 16px 24px; }
   .welcome h2 { font-size: 40px; }
-  .say { left: auto; right: -52px; top: -14px; margin-left: 0; padding: 8px 14px; font-size: 15px; white-space: normal; max-width: 200px; }
+  .say { left: auto; right: -36px; top: 10px; margin-left: 0; padding: 8px 14px; font-size: 15px; white-space: normal; max-width: 140px; }
   .say::before, .say::after { display: none; }
 }

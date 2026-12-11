@@ -95,9 +95,11 @@ export default function App() {
     open(next[0].id)
   }
 
+  // Activating a chip selects its card and moves focus there, so keyboard and screen reader users land on it.
   const showSource = (message, source) => {
     setShown({ message, source })
     setSheetOpen(true)
+    requestAnimationFrame(() => document.getElementById(`source-${source}`)?.focus({ preventScroll: true }))
   }
 
   const empty = chat.messages.length === 0
