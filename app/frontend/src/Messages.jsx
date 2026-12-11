@@ -14,9 +14,12 @@ function Cabinet() {
 }
 
 export default function Messages({ messages, phase, searching, error, onShowSource, bottomRef }) {
-  const lastReply = messages.findLast((m) => !m.mine)?.id
+  const last = messages.findLast((m) => !m.mine)
+  const lastReply = last?.id
   return (
     <div className="messages">
+      {/* One long-lived live region: a bubble that mounts with its text already inside is often not announced. */}
+      <div className="sr-only" role="status" aria-live="polite">{phase === 'answering' ? last?.text : ''}</div>
       {messages.map((message) =>
         message.mine ? (
           <Bubble key={message.id} role="me" className="mine">{message.text}</Bubble>
@@ -25,7 +28,7 @@ export default function Messages({ messages, phase, searching, error, onShowSour
             <div className="avatar-slot">
               <Mascot size={44} cropped state={message.id === lastReply && phase === 'answering' ? 'answering' : 'idle'} />
             </div>
-            <Bubble role="bot" aria-live="polite" aria-busy={searching}>
+            <Bubble role="bot" aria-busy={searching}>
               <span className="eyebrow">ASKDWIGHT</span>
               <p>{message.text}</p>
               {message.sources?.length > 0 && (
