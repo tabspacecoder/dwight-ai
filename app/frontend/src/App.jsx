@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { askDwight } from './api.js'
-import { STORAGE_KEY, loadChats, newChat, titleOf } from './chats.js'
+import { STORAGE_KEY, loadChats, loadCollapsed, newChat, saveCollapsed, titleOf } from './chats.js'
 import { APP_NAME, DISCLAIMER } from './constants.js'
 import Composer from './Composer.jsx'
 import Icon from './Icon.jsx'
@@ -8,7 +8,7 @@ import Mascot from './Mascot.jsx'
 import Messages from './Messages.jsx'
 import { phaseReducer } from './phase.js'
 import Sidebar from './Sidebar.jsx'
-import Sources from './Sources.jsx'
+import Sources, { SourcesRail } from './Sources.jsx'
 import Welcome, { WelcomeBrand } from './Welcome.jsx'
 
 export default function App() {
@@ -17,7 +17,8 @@ export default function App() {
   const [pendingId, setPendingId] = useState(null)
   const [phase, dispatch] = useReducer(phaseReducer, 'idle')
   const [error, setError] = useState('')
-  const [shown, setShown] = useState({ message: null, source: 0 })
+  const [shownId, setShownId] = useState(null)
+  const [collapsed, setCollapsed] = useState(loadCollapsed)
   const [sheetOpen, setSheetOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const bottom = useRef(null)
@@ -25,7 +26,7 @@ export default function App() {
   const chat = chats.find((c) => c.id === activeId) ?? chats[0]
   const busy = pendingId !== null
   const answers = chat.messages.filter((m) => m.sources?.length)
-  const current = answers.find((m) => m.id === shown.message) ?? answers.at(-1)
+  const current = answers.find((m) => m.id === shownId) ?? answers.at(-1)
   const model = document.getElementById('root').dataset.model
 
   useEffect(() => {
@@ -63,7 +64,7 @@ export default function App() {
       const { answer, sources, scene_ids: sceneIds } = await askDwight(question, history)
       const id = crypto.randomUUID()
       addMessage(chatId, { id, text: answer, sources, sceneIds, asked: sceneIds?.length ? question : undefined })
-      setShown({ message: id, source: 0 })
+      setShownId(id)
       dispatch('reply')
     } catch (problem) {
       setError(problem.message)
@@ -95,17 +96,25 @@ export default function App() {
     open(next[0].id)
   }
 
-  // Activating a chip selects its card and moves focus there, so keyboard and screen reader users land on it.
-  const showSource = (message, source) => {
-    setShown({ message, source })
+  const collapse = (value) => {
+    setCollapsed(value)
+    saveCollapsed(value)
+  }
+
+  // The Sources link shows that answer's sources, opens the panel if it was collapsed, and moves focus
+  // to the first card so keyboard and screen reader users land on it.
+  const showSource = (message) => {
+    setShownId(message)
     setSheetOpen(true)
-    requestAnimationFrame(() => document.getElementById(`source-${source}`)?.focus({ preventScroll: true }))
+    // The collapsed preference belongs to the desktop layout; the phone sheet has no collapsed state.
+    if (window.matchMedia('(min-width: 1101px)').matches) collapse(false)
+    requestAnimationFrame(() => document.getElementById('source-0')?.focus({ preventScroll: true }))
   }
 
   const empty = chat.messages.length === 0
 
   return (
-    <div className={`layout ${current ? 'has-sources' : ''}`}>
+    <div className={`layout ${current ? 'has-sources' : ''} ${current && collapsed ? 'sources-collapsed' : ''}`}>
       {menuOpen && <div className="dim" onClick={() => setMenuOpen(false)} />}
       <Sidebar chats={chats} activeId={chat.id} open={menuOpen} phase={phase} model={model}
         onOpen={open} onNew={startChat} />
@@ -147,10 +156,10 @@ export default function App() {
       </main>
 
       {current && (
-        <div className={`source-panel ${sheetOpen ? 'open' : ''}`}>
+        <div className={`source-panel ${sheetOpen ? 'open' : ''} ${collapsed ? 'collapsed' : ''}`}>
           <div className="dim sheet-only" onClick={() => setSheetOpen(false)} />
-          <Sources sources={current.sources} selected={current.id === shown.message ? shown.source : 0}
-            onClose={() => setSheetOpen(false)} />
+          <Sources sources={current.sources} onClose={() => setSheetOpen(false)} onCollapse={() => collapse(true)} />
+          <SourcesRail onExpand={() => collapse(false)} />
         </div>
       )}
     </div>

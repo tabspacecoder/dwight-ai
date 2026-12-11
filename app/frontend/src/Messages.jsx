@@ -32,14 +32,10 @@ export default function Messages({ messages, phase, searching, error, onShowSour
               <span className="eyebrow">ASKDWIGHT</span>
               <p>{message.text}</p>
               {message.sources?.length > 0 && (
-                <div className="chips">
-                  {message.sources.map((source, index) => (
-                    <button type="button" key={index} onClick={() => onShowSource(message.id, index)}
-                      aria-label={`Source ${index + 1}: ${source.title}`}>
-                      <b>{index + 1}</b> {source.title}
-                    </button>
-                  ))}
-                </div>
+                <button type="button" className="sources-link" aria-label="Show sources for this answer"
+                  onClick={() => onShowSource(message.id)}>
+                  Sources
+                </button>
               )}
             </Bubble>
           </div>

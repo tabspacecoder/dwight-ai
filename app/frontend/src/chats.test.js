@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { STORAGE_KEY, loadChats, titleOf } from './chats.js'
+import { STORAGE_KEY, loadChats, loadCollapsed, saveCollapsed, titleOf } from './chats.js'
 
 const storageWith = (value) => ({ getItem: (key) => (key === STORAGE_KEY ? value : null) })
 
@@ -20,4 +20,20 @@ test('corrupt, empty or blocked storage starts one empty chat', () => {
 test('a chat is titled by its first message', () => {
   assert.equal(titleOf({ messages: [] }), 'New chat')
   assert.equal(titleOf({ messages: [{ text: 'What kind of bear is best?' }] }), 'What kind of bear is best?')
+})
+
+test('the collapsed state of the sources panel is remembered', () => {
+  const store = new Map()
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }
+  assert.equal(loadCollapsed(storage), false)
+  saveCollapsed(true, storage)
+  assert.equal(loadCollapsed(storage), true)
+  saveCollapsed(false, storage)
+  assert.equal(loadCollapsed(storage), false)
+})
+
+test('blocked storage means expanded and does not throw', () => {
+  const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
+  assert.equal(loadCollapsed(blocked), false)
+  assert.doesNotThrow(() => saveCollapsed(true, blocked))
 })
