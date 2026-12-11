@@ -51,3 +51,11 @@ export function saveNoticeSeen(storage = globalThis.localStorage) {
     // The notice simply appears again next visit.
   }
 }
+
+// Remove one chat. The open chat stays open unless it is the one removed; then the first one left opens.
+// Removing the last chat leaves a fresh empty one.
+export function removeChat(chats, id, activeId) {
+  const rest = chats.filter((c) => c.id !== id)
+  const next = rest.length ? rest : [newChat()]
+  return { chats: next, activeId: next.some((c) => c.id === activeId) ? activeId : next[0].id }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { STORAGE_KEY, loadChats, loadCollapsed, loadNoticeSeen, saveCollapsed, saveNoticeSeen, titleOf } from './chats.js'
+import { STORAGE_KEY, loadChats, loadCollapsed, loadNoticeSeen, removeChat, saveCollapsed, saveNoticeSeen, titleOf } from './chats.js'
 
 const storageWith = (value) => ({ getItem: (key) => (key === STORAGE_KEY ? value : null) })
 
@@ -50,4 +50,33 @@ test('blocked storage shows the notice again and does not throw', () => {
   const blocked = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
   assert.equal(loadNoticeSeen(blocked), false)
   assert.doesNotThrow(() => saveNoticeSeen(blocked))
+})
+
+const chat = (id, text) => ({ id, messages: text ? [{ id: `${id}-1`, text, mine: true }] : [] })
+
+test('deleting another chat keeps the open one', () => {
+  const result = removeChat([chat('a', 'one'), chat('b', 'two'), chat('c', 'three')], 'b', 'a')
+  assert.deepEqual(result.chats.map((c) => c.id), ['a', 'c'])
+  assert.equal(result.activeId, 'a')
+})
+
+test('deleting the open chat opens the first one left', () => {
+  const result = removeChat([chat('a', 'one'), chat('b', 'two'), chat('c', 'three')], 'a', 'a')
+  assert.deepEqual(result.chats.map((c) => c.id), ['b', 'c'])
+  assert.equal(result.activeId, 'b')
+})
+
+test('deleting the only chat leaves one fresh empty chat, open', () => {
+  const result = removeChat([chat('a', 'one')], 'a', 'a')
+  assert.equal(result.chats.length, 1)
+  assert.deepEqual(result.chats[0].messages, [])
+  assert.equal(result.activeId, result.chats[0].id)
+  assert.notEqual(result.chats[0].id, 'a')
+})
+
+test('deleting an unknown id changes nothing', () => {
+  const chats = [chat('a', 'one'), chat('b', 'two')]
+  const result = removeChat(chats, 'zzz', 'b')
+  assert.deepEqual(result.chats, chats)
+  assert.equal(result.activeId, 'b')
 })

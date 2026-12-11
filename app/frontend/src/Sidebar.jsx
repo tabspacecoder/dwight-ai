@@ -4,7 +4,7 @@ import StatusTicker from './StatusTicker.jsx'
 import { APP_NAME, TAGLINE } from './constants.js'
 import { titleOf } from './chats.js'
 
-export default function Sidebar({ chats, activeId, open, phase, model, onOpen, onNew }) {
+export default function Sidebar({ chats, activeId, pendingId, open, phase, model, onOpen, onNew, onDelete }) {
   return (
     <aside className={`sidebar ${open ? 'open' : ''}`}>
       <div className="brand">
@@ -20,10 +20,16 @@ export default function Sidebar({ chats, activeId, open, phase, model, onOpen, o
       <nav aria-label="Recent chats">
         <span className="eyebrow">RECENT</span>
         {chats.filter((c) => c.messages.length).map((c) => (
-          <button type="button" key={c.id} onClick={() => onOpen(c.id)}
-            aria-current={c.id === activeId ? 'page' : undefined}>
-            {titleOf(c)}
-          </button>
+          <div key={c.id} className={`chat-row ${c.id === activeId ? 'active' : ''}`}>
+            <button type="button" className="chat-open" onClick={() => onOpen(c.id)}
+              aria-current={c.id === activeId ? 'page' : undefined}>
+              {titleOf(c)}
+            </button>
+            <button type="button" className="chat-delete" aria-label={`Delete chat: ${titleOf(c)}`}
+              disabled={c.id === pendingId} onClick={() => onDelete(c.id)}>
+              <Icon name="trash" size={16} />
+            </button>
+          </div>
         ))}
       </nav>
       <div className="model">

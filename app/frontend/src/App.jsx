@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { askDwight } from './api.js'
-import { STORAGE_KEY, loadChats, loadCollapsed, loadNoticeSeen, newChat, saveCollapsed, saveNoticeSeen, titleOf } from './chats.js'
+import { STORAGE_KEY, loadChats, loadCollapsed, loadNoticeSeen, newChat, removeChat, saveCollapsed, saveNoticeSeen, titleOf } from './chats.js'
 import { APP_NAME, DISCLAIMER } from './constants.js'
 import Composer from './Composer.jsx'
 import Disclaimer from './Disclaimer.jsx'
@@ -91,16 +91,11 @@ export default function App() {
     open(fresh.id)
   }
 
-  const deleteChat = () => {
-    const rest = chats.filter((c) => c.id !== chat.id)
-    const next = rest.length ? rest : [newChat()]
-    setChats(next)
-    open(next[0].id)
-  }
-
-  const collapse = (value) => {
-    setCollapsed(value)
-    saveCollapsed(value)
+  // Delete one chat: the open one by default (the header button), or any chat from the sidebar.
+  const deleteChat = (id = chat.id) => {
+    const result = removeChat(chats, id, chat.id)
+    setChats(result.chats)
+    if (result.activeId !== chat.id) open(result.activeId)
   }
 
   // The Sources link shows that answer's sources, opens the panel if it was collapsed, and moves focus
@@ -124,8 +119,8 @@ export default function App() {
     <div className={`layout ${current ? 'has-sources' : ''} ${current && collapsed ? 'sources-collapsed' : ''}`}>
       {!noticeSeen && <Disclaimer onDone={acceptNotice} />}
       {menuOpen && <div className="dim" onClick={() => setMenuOpen(false)} />}
-      <Sidebar chats={chats} activeId={chat.id} open={menuOpen} phase={phase} model={model}
-        onOpen={open} onNew={startChat} />
+      <Sidebar chats={chats} activeId={chat.id} pendingId={pendingId} open={menuOpen} phase={phase} model={model}
+        onOpen={open} onNew={startChat} onDelete={deleteChat} />
 
       <main className={empty ? 'conversation empty' : 'conversation'}>
         <header>
@@ -139,7 +134,7 @@ export default function App() {
           {empty ? <WelcomeBrand /> : <h1>{titleOf(chat)}</h1>}
           {!empty && (
             <button type="button" className="icon-btn" aria-label="Delete this chat"
-              onClick={deleteChat} disabled={busy}>
+              onClick={() => deleteChat()} disabled={busy}>
               <Icon name="trash" />
             </button>
           )}
