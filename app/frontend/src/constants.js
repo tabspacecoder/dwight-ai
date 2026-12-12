@@ -25,7 +25,6 @@ export const NOTICE = {
     'It was made for educational and entertainment purposes only. Using it is free and nothing from the show is sold. The optional tip button in the sidebar (Buy Me a Coffee) is a voluntary tip for the developer, not a charge for using the app and not payment for the show or its content.',
     'The show, its characters and its scripts belong to their respective owners. Scenes shown under Sources are quoted from the transcripts to explain each answer. Answers are written by an AI model, so they can be wrong.',
     'Since the model only ever saw people talking to Dwight in The Office, it can hallucinate that whoever is talking to it is someone from the show. When I banter with it, it has taken me for Jim.',
-    'I count visits: when, how long the page was on screen, which site or link sent you, and what kind of device. No cookies are used for this, no IP address is stored with it, and the records are deleted after 90 days.',
     'The model learned from raw transcripts, so it can say offensive things. I added a word filter, but it won\'t catch everything. Anything he says is the model talking, not me and not the show.',
   ],
   accept: 'I understand',

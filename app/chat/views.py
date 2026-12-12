@@ -5,12 +5,12 @@ import time
 from urllib.error import URLError
 
 from django.conf import settings
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
-from . import rag, safety, tracing, visits
+from . import rag, safety, tracing
 
 logger = logging.getLogger(__name__)
 SESSION_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
@@ -44,28 +44,6 @@ def healthz(request):
     except FileNotFoundError:
         return JsonResponse({"status": "no index"}, status=503)
     return JsonResponse({"status": "ok"})
-
-
-@require_POST
-def visit(request):
-    """The page reports how long it has been on screen. See visits.py for what is kept."""
-    client = "visit:" + safety.client_id(request)
-    if not safety.limiter.allow(client, visits.REPORTS_PER_MINUTE, 60):
-        return HttpResponse(status=429)
-    try:
-        body = json.loads(request.body)
-        visit_id = str(body.get("id", ""))
-        seconds = int(body.get("seconds", 0))
-    except (ValueError, TypeError, AttributeError, OverflowError):
-        return HttpResponse(status=400)
-    if not SESSION_ID.match(visit_id):
-        return HttpResponse(status=400)
-    agent = request.headers.get("User-Agent", "")
-    # The owner looking at their own site is not a visitor.
-    if not (visits.is_bot(agent) or request.user.is_staff):
-        source = visits.source_of(body.get("utm"), body.get("referrer"), request.get_host())
-        visits.record(visit_id, seconds, source, visits.device_of(agent))
-    return HttpResponse(status=204)
 
 
 @require_POST

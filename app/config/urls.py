@@ -17,12 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from chat.views import ask, healthz, home, visit
+from chat.views import ask, healthz, home
 
 urlpatterns = [
     path('', home, name='home'),
     path('api/ask', ask, name='ask'),
-    path('api/visit', visit, name='visit'),
     path('healthz', healthz, name='healthz'),
     path('admin/', admin.site.urls),
 ]
