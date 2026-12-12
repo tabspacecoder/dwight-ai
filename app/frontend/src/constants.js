@@ -28,3 +28,7 @@ export const NOTICE = {
   ],
   accept: 'I understand',
 }
+
+// Links in the sidebar footer, under the tip button.
+export const GITHUB_URL = 'https://github.com/tabspacecoder/dwight-ai'
+export const ABOUT_URL = 'https://mugunthjc.dev'

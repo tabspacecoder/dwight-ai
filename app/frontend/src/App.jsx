@@ -98,6 +98,17 @@ export default function App() {
     if (result.activeId !== chat.id) open(result.activeId)
   }
 
+  const collapse = (value) => {
+    setCollapsed(value)
+    saveCollapsed(value)
+  }
+
+  // At 1100 px and below the sources are an overlay drawer, so the chevron slides it away; wider, it folds to the rail.
+  const collapseSources = () => {
+    if (window.matchMedia('(max-width: 1100px)').matches) setSheetOpen(false)
+    else collapse(true)
+  }
+
   // The Sources link shows that answer's sources, opens the panel if it was collapsed, and moves focus
   // to the first card so keyboard and screen reader users land on it.
   const showSource = (message) => {
@@ -161,7 +172,7 @@ export default function App() {
       {current && (
         <div className={`source-panel ${sheetOpen ? 'open' : ''} ${collapsed ? 'collapsed' : ''}`}>
           <div className="dim sheet-only" onClick={() => setSheetOpen(false)} />
-          <Sources sources={current.sources} onClose={() => setSheetOpen(false)} onCollapse={() => collapse(true)} />
+          <Sources sources={current.sources} onClose={() => setSheetOpen(false)} onCollapse={collapseSources} />
           <SourcesRail onExpand={() => collapse(false)} />
         </div>
       )}

@@ -40,6 +40,7 @@
 
 /* Sheet */
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes slidein { from { transform: translateX(40px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
