@@ -21,11 +21,10 @@ export const pokeLine = (count) => POKE_LINES[count % POKE_LINES.length]
 export const NOTICE = {
   title: 'Before you start',
   points: [
-    'AskDwight is an unofficial fan project. It is not affiliated with, endorsed by or connected to The Office, its creators, its production companies or its broadcaster in any way.',
-    'It was made for educational and entertainment purposes only. Using it is free and nothing from the show is sold. The optional tip button in the sidebar (Buy Me a Coffee) is a voluntary tip for the developer, not a charge for using the app and not payment for the show or its content.',
-    'The show, its characters and its scripts belong to their respective owners. Scenes shown under Sources are quoted from the transcripts to explain each answer. Answers are written by an AI model, so they can be wrong.',
-    'Since the model only ever saw people talking to Dwight in The Office, it can hallucinate that whoever is talking to it is someone from the show. When I banter with it, it has taken me for Jim.',
-    'The model learned from raw transcripts, so it can say offensive things. I added a word filter, but it won\'t catch everything. Anything he says is the model talking, not me and not the show.',
+    'This is a free, unofficial fan project for learning and fun, with no link to The Office or anyone who makes or airs it. The show, its characters and its scripts belong to their owners. Tips are optional and go to me, the developer.',
+    'An AI writes the answers, so they can be wrong. Check them against the scenes quoted under Sources. It may also take you for someone from the show (it has taken me for Jim).',
+    'It learned from raw transcripts and can say offensive things that my word filter misses. That is the model talking, not me or the show.',
+    'Privacy: your chats are saved in this browser. What you type is also sent to the server and logged, so leave out personal details. We count visits without cookies, including the site you came from, your device and your rough location.',
   ],
   accept: 'I understand',
 }
