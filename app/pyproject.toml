@@ -13,4 +13,4 @@ dependencies = [
 entrypoint = "config.wsgi:application"
 
 [tool.vercel.scripts]
-build = "npm --prefix frontend install && npm --prefix frontend run build && python manage.py collectstatic --noinput --clear"
+build = "npm --prefix frontend install && npm --prefix frontend run build && DJANGO_ENV= python manage.py collectstatic --noinput --clear"
