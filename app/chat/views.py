@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import time
 from urllib.error import URLError
 
@@ -9,9 +10,10 @@ from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
-from . import rag, safety
+from . import rag, safety, tracing
 
 logger = logging.getLogger(__name__)
+SESSION_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 
 
 def clean_history(raw):
@@ -55,26 +57,30 @@ def ask(request):
         body = json.loads(request.body)
         question = str(body.get("question", "")).strip()[:300]
         history = clean_history(body.get("history"))
+        session = str(body.get("session_id", ""))
+        session = session if SESSION_ID.match(session) else None
     except (ValueError, AttributeError):
-        question, history = "", []
+        question, history, session = "", [], None
     if not question:
         return JsonResponse({"error": "Please type a question."}, status=400)
     try:
         has_anchor = any(t["role"] == "assistant" and t.get("scene_ids") for t in history)
         follow = rag.is_followup(question, has_anchor)
-        if follow:
-            route = "followup"
-            answer, sources = rag.followup(question, history)
-        elif rag.is_factual(question):
-            route = "scenes"
-            answer, sources = rag.answer(question)
-        else:
-            route = "chat"
-            answer, sources = rag.chat(question, history), []
-        follow = follow and bool(sources)
-        answer, blocked = safety.filter_answer(answer)
-        if blocked:
-            sources = []
+        route = "followup" if follow else "scenes" if rag.is_factual(question) else "chat"
+        with tracing.request(question, route, session) as trace:
+            if route == "followup":
+                answer, sources = rag.followup(question, history)
+            elif route == "scenes":
+                answer, sources = rag.answer(question)
+            else:
+                answer, sources = rag.chat(question, history), []
+            follow = follow and bool(sources)
+            answer, blocked = safety.filter_answer(answer)
+            if blocked:
+                sources = []
+            # The generation keeps the model's raw text; the trace output is what the user saw.
+            trace.update(output=answer, metadata={"route": route, "blocked": blocked,
+                                                  "scene_ids": [s["id"] for s in sources]})
     except FileNotFoundError:
         error = "No search index yet. Run: uv run python manage.py build_index"
         return JsonResponse({"error": error}, status=503)

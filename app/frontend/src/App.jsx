@@ -63,7 +63,7 @@ export default function App() {
       const history = chat.messages.map((m) => ({
         role: m.mine ? 'user' : 'assistant', text: m.text, scene_ids: m.sceneIds, asked: m.asked,
       }))
-      const { answer, sources, scene_ids: sceneIds } = await askDwight(question, history)
+      const { answer, sources, scene_ids: sceneIds } = await askDwight(question, history, chatId)
       const id = crypto.randomUUID()
       addMessage(chatId, { id, text: answer, sources, sceneIds, asked: sceneIds?.length ? question : undefined })
       setShownId(id)

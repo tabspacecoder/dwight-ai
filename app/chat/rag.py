@@ -10,6 +10,8 @@ from functools import lru_cache
 
 from django.conf import settings
 
+from . import tracing
+
 CHUNK_CHARS = 1500
 SCENE_CHARS = 2000
 TOP_SCENES = 3
@@ -42,8 +44,18 @@ def post(path, payload):
         return json.load(response)
 
 
-def embed(texts):
-    data = post("/v1/embeddings", {"model": settings.EMBEDDING_MODEL, "input": texts})["data"]
+def usage_of(response):
+    usage = response.get("usage") or {}
+    counts = {"input": usage.get("prompt_tokens"), "output": usage.get("completion_tokens")}
+    # LM Studio reports 0 tokens for embeddings; recording nothing beats recording a false zero.
+    return {key: value for key, value in counts.items() if value} or None
+
+
+def embed(texts, observation=None):
+    response = post("/v1/embeddings", {"model": settings.EMBEDDING_MODEL, "input": texts})
+    if observation is not None:
+        observation.update(usage_details=usage_of(response))
+    data = response["data"]
     vectors = []
     for item in sorted(data, key=lambda d: d["index"]):
         norm = math.sqrt(sum(v * v for v in item["embedding"])) or 1.0
@@ -182,18 +194,27 @@ def is_factual(text):
 
 
 def reply(messages, temperature=0.5):
-    return post(
-        "/v1/chat/completions",
-        {
-            "model": settings.CHAT_MODEL,
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": 200,
-            "repeat_penalty": 1.15,
-            # Thinking mode was never trained, and it skips the baked persona.
-            "reasoning_effort": "none",
-        },
-    )["choices"][0]["message"]["content"] or ""
+    parameters = {"temperature": temperature, "max_tokens": 200, "repeat_penalty": 1.15}
+    with tracing.observe("generate-answer", "generation", model=settings.CHAT_MODEL,
+                         input=messages, model_parameters=parameters) as generation:
+        response = post(
+            "/v1/chat/completions",
+            {
+                "model": settings.CHAT_MODEL,
+                "messages": messages,
+                **parameters,
+                # Thinking mode was never trained, and it skips the baked persona.
+                "reasoning_effort": "none",
+            },
+        )
+        choice = response["choices"][0]
+        message = choice["message"]
+        output = {"role": "assistant", "content": message["content"] or ""}
+        if message.get("reasoning_content"):
+            output["reasoning_content"] = message["reasoning_content"]
+        generation.update(output=output, usage_details=usage_of(response),
+                          metadata={"finish_reason": choice.get("finish_reason")})
+    return message["content"] or ""
 
 
 def chat(message, history):
@@ -232,10 +253,24 @@ def scene_text(index, scene_id):
     return {**scene, "id": scene_id, "text": "".join(scene["chunks"])[:SCENE_CHARS]}
 
 
+def traced_scenes(scenes):
+    return [{key: scene[key] for key in ("id", "season", "episode", "title", "text")} for scene in scenes]
+
+
+def retrieve(index, question):
+    with tracing.observe("retrieve-scenes", "retriever", input=question,
+                         metadata={"top_scenes": TOP_SCENES, "bm25_weight": BM25_WEIGHT}) as retrieval:
+        with tracing.observe("embed-query", "embedding", model=settings.EMBEDDING_MODEL,
+                             input=QUERY_PREFIX + question) as embedding:
+            vector = embed([QUERY_PREFIX + question], embedding)[0]
+        scenes = [scene_text(index, s) for s in index.search(question, vector)]
+        retrieval.update(output=traced_scenes(scenes))
+    return scenes
+
+
 def answer(question):
     """Return (Dwight's answer, the scenes it was given)."""
-    index = load_index()
-    scenes = [scene_text(index, s) for s in index.search(question, embed([QUERY_PREFIX + question])[0])]
+    scenes = retrieve(load_index(), question)
     text = reply([
         {"role": "system", "content": PERSONA},
         {"role": "user", "content": scene_prompt(question, scenes)},
@@ -252,7 +287,10 @@ def followup(message, history):
     turn = history[anchor]
     ids = [s for s in turn["scene_ids"] if s in index.scenes]
     asked = turn.get("asked") or (history[anchor - 1]["text"] if anchor else "")
-    scenes = [scene_text(index, s) for s in ids]
+    with tracing.observe("retrieve-scenes", "retriever", input=message,
+                         metadata={"source": "previous answer"}) as retrieval:
+        scenes = [scene_text(index, s) for s in ids]
+        retrieval.update(output=traced_scenes(scenes))
     messages = [
         {"role": "system", "content": PERSONA},
         {"role": "user", "content": scene_prompt(asked, scenes)},

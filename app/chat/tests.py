@@ -1,6 +1,7 @@
 from array import array
 from unittest.mock import patch
 from urllib.error import URLError
+from uuid import uuid4
 
 import os
 import subprocess
@@ -8,8 +9,11 @@ import sys
 from pathlib import Path
 
 from django.test import Client, SimpleTestCase, override_settings
+from langfuse import Langfuse
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-from . import evaluation, rag, safety
+from . import evaluation, rag, safety, tracing
 
 SOURCE = {"id": "01-01:1", "season": 1, "episode": 1, "title": "Pilot", "text": "Jim: hi\n", "chunks": ["Jim: hi\n"]}
 
@@ -227,3 +231,46 @@ class ProductionSettingsTests(SimpleTestCase):
     def test_local_defaults_unchanged(self):
         result = self.load()
         self.assertEqual(result.stdout.strip(), "True False []")
+
+
+class TracingTests(ApiTestCase):
+    """The real SDK with an in-memory exporter, so nothing leaves the machine."""
+
+    def setUp(self):
+        super().setUp()
+        self.spans = InMemorySpanExporter()
+        self.langfuse = Langfuse(public_key=f"pk-test-{uuid4()}", secret_key="sk-test",
+                                 span_exporter=self.spans, tracer_provider=TracerProvider())
+        patcher = patch.object(tracing, "client", return_value=self.langfuse)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def post(self, path, payload):
+        if path == "/v1/embeddings":
+            return {"data": [{"index": 0, "embedding": [1.0, 0.0]}], "usage": {"prompt_tokens": 7}}
+        return {"choices": [{"message": {"content": "A negro bear."}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 50, "completion_tokens": 4}}
+
+    def test_scene_question_is_one_nested_trace(self):
+        index = rag.Index({"01-01:1": {**SOURCE, "chunks": ["Jim: bears\n"]}}, array("f", [1, 0]))
+        with patch.object(rag, "post", side_effect=self.post), patch.object(rag, "load_index", return_value=index):
+            data = self.client.post("/api/ask", {"question": "What kind of bear is best?", "session_id": "chat-1234abcd"},
+                                    content_type="application/json").json()
+        self.langfuse.flush()
+        spans = {s.name: s for s in self.spans.get_finished_spans()}
+        self.assertEqual(set(spans), {"answer-question", "retrieve-scenes", "embed-query", "generate-answer"})
+        self.assertEqual(len({s.context.trace_id for s in spans.values()}), 1)
+        parents = {name: s.parent.span_id if s.parent else None for name, s in spans.items()}
+        ids = {name: s.context.span_id for name, s in spans.items()}
+        self.assertIsNone(parents["answer-question"])
+        self.assertEqual(parents["retrieve-scenes"], ids["answer-question"])
+        self.assertEqual(parents["embed-query"], ids["retrieve-scenes"])
+        self.assertEqual(parents["generate-answer"], ids["answer-question"])
+        root, generation = spans["answer-question"].attributes, spans["generate-answer"].attributes
+        self.assertEqual(root["session.id"], "chat-1234abcd")
+        self.assertEqual(generation["langfuse.observation.type"], "generation")
+        self.assertIn('"input": 50', generation["langfuse.observation.usage_details"])
+        # The user sees the refusal; only the generation keeps the raw text.
+        self.assertEqual(data["answer"], safety.REFUSAL)
+        self.assertIn("negro", generation["langfuse.observation.output"])
+        self.assertNotIn("negro", root["langfuse.observation.output"])

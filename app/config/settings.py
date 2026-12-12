@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -162,6 +163,14 @@ RATE_LIMIT = int(os.environ.get('RATE_LIMIT', '20'))
 RATE_WINDOW = int(os.environ.get('RATE_WINDOW', '60'))
 # One word or phrase per line; any answer containing one is replaced. Extend it as needed.
 BLOCKLIST_PATH = BASE_DIR / 'chat' / 'blocklist.txt'
+
+# Tracing sends questions, scenes and answers to Langfuse. It needs both keys, and stays off
+# during tests. The SDK reads LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL itself.
+LANGFUSE_ENABLED = bool(os.environ.get('LANGFUSE_PUBLIC_KEY') and os.environ.get('LANGFUSE_SECRET_KEY')
+                        and sys.argv[1:2] != ['test'])
+LANGFUSE_ENVIRONMENT = os.environ.get('LANGFUSE_TRACING_ENVIRONMENT', 'production' if PRODUCTION else 'development')
+# Names the service on each trace (otherwise "unknown_service:python").
+os.environ.setdefault('OTEL_SERVICE_NAME', 'ask-dwight')
 
 LOGGING = {
     'version': 1,
