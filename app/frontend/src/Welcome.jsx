@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Bubble from './Bubble.jsx'
 import Composer from './Composer.jsx'
 import DeskDecor from './DeskDecor.jsx'
 import Mascot from './Mascot.jsx'
@@ -14,8 +15,10 @@ export default function Welcome({ onAsk, busy }) {
       <DeskDecor />
       <div className="welcome">
         <div className="hero roll">
-          <span key={pokes} className="say" aria-live="polite"
-            style={{ animationName: pokes % 2 ? 'pop2' : 'pop' }}>{pokeLine(pokes)}</span>
+          <Bubble key={pokes} role="bot" className="say" aria-live="polite"
+            style={{ animationName: pokes % 2 ? 'bpop2' : 'bpop' }}>
+            {pokeLine(pokes)}
+          </Bubble>
           <button type="button" className="poke" aria-label="Poke Dwight" onClick={() => setPokes((n) => n + 1)} />
           <div className="swivel" style={spin}>
             <Mascot size={150} label="Mascot: a beet in a mustard shirt, arms crossed" />
