@@ -2,7 +2,7 @@
 """Throwaway test: answer each question from the top 3 scenes that search found.
 
 Run search_spike.py first, then:
-    python3 spike/e2e_spike.py --url http://127.0.0.1:12345 --model <model id>
+    python3 experiments/e2e_spike.py --url http://127.0.0.1:12345 --model <model id>
 """
 
 import argparse

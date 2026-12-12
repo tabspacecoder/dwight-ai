@@ -1,7 +1,7 @@
 """Build follow-up conversations: a scene question and answer, then a second question on the same scenes.
 
-    uv run python training/build_followups.py
-Writes dwight-ai/data/followups.json (conversations without the system prompt).
+    uv run --directory app python ../training/datasets/build_followups.py
+Writes training/data/followups.json (conversations without the system prompt).
 """
 import glob
 import importlib.util
@@ -14,8 +14,10 @@ from array import array
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).parent
-APP = HERE.parent
+HERE = Path(__file__).resolve().parent
+TRAINING = HERE.parent
+REPO = TRAINING.parent
+APP = REPO / "app"
 sys.path[:0] = [str(APP), str(HERE)]
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
@@ -27,7 +29,7 @@ from django.conf import settings
 from chat import rag
 from final_test_items import FACTUAL, UNANSWERABLE as TEST_UNANSWERABLE
 
-OUTPUT = APP.parent / "data" / "followups.json"
+OUTPUT = TRAINING / "data" / "followups.json"
 
 
 def load(path):
@@ -44,7 +46,7 @@ def squash(text):
 def main():
     blocked = {sid for sid, *_ in FACTUAL}
     for name in ("questions.json", "questions_40.json"):
-        blocked |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((APP / "spike" / name).read_text())}
+        blocked |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((REPO / "experiments" / name).read_text())}
     test_questions = {squash(q) for _, q, *_ in FACTUAL} | {squash(q) for q in TEST_UNANSWERABLE}
 
     scenes = rag.load_scenes(settings.TRANSCRIPTS_PATH)

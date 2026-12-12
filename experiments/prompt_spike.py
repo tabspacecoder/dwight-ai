@@ -1,7 +1,7 @@
 """Compare system prompts on the current Dwight model.
 
-    uv run --directory app python spike/prompt_spike.py dev    # 99 pilot examples
-    uv run --directory app python spike/prompt_spike.py test NAME   # the 40, current vs NAME
+    uv run --directory app python ../experiments/prompt_spike.py dev    # 99 pilot examples
+    uv run --directory app python ../experiments/prompt_spike.py test NAME   # the 40, current vs NAME
 
 Scores are automatic and rough: do the expected answer's key words appear?
 """
@@ -46,10 +46,10 @@ def ask(system, user):
 
 
 def dev():
-    sys.path.insert(0, str(HERE.parent / "training"))
+    sys.path.insert(0, str(HERE.parent / "training" / "datasets"))
     from pilot_items import ANSWERABLE
 
-    data = json.loads((HERE.parent.parent / "data/scene_qa_pilot.json").read_text())
+    data = json.loads((HERE.parent / "training/data/scene_qa_pilot.json").read_text())
     expected = [item[2] for item in ANSWERABLE]
     results = {}
     for name, system in SYSTEMS.items():

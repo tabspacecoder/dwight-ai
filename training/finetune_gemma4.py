@@ -10,7 +10,7 @@ Setup:
     pip install --no-deps transformers==5.5.0 "tokenizers>=0.22.0,<=0.23.0"
     pip install datasets "huggingface_hub>=0.34.0"
 
-Requires: dwight_finetuning.json in the working directory.
+Requires: data/dwight_finetuning.json in the working directory (run from training/).
 """
 
 import json
@@ -35,7 +35,7 @@ from trl import SFTTrainer, SFTConfig
 from training_data import extra_conversations, identity_examples
 
 # ── Paths ────────────────────────────────────────────────────────────────
-DATA_PATH = "dwight_finetuning.json"
+DATA_PATH = "data/dwight_finetuning.json"
 OUTPUT_DIR = "dwight-lora-adapter-gemma4-final"
 
 DATA_DIR = os.environ.get("DATA_DIR", "data")  # chats.json and scene_qa.json are used when present

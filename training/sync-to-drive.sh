@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REMOTE="gdrive"
-SOURCE="/home/renku/work/dwight-ai/dwight-lora-adapter-gemma4-final"
+SOURCE="/home/renku/work/dwight-ai/training/dwight-lora-adapter-gemma4-final"
 DEST="dwight-ai/dwight-adapter-final"
 
 command -v rclone >/dev/null 2>&1 || {

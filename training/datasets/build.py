@@ -1,6 +1,6 @@
 """Check the hand-written items and write them in the app's prompt format.
 
-    uv run python training/build.py
+    uv run --directory app python ../training/datasets/build.py
 No model is needed: distractor scenes come from keyword search only.
 """
 import json
@@ -12,8 +12,10 @@ from array import array
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).parent
-APP = HERE.parent
+HERE = Path(__file__).resolve().parent
+TRAINING = HERE.parent
+REPO = TRAINING.parent
+APP = REPO / "app"
 sys.path[:0] = [str(APP), str(HERE)]
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
@@ -26,14 +28,14 @@ from django.conf import settings
 from chat import rag
 from pilot_items import ANSWERABLE, UNANSWERABLE
 
-OUTPUT = APP.parent / "data" / "scene_qa_pilot.json"
+OUTPUT = TRAINING / "data" / "scene_qa_pilot.json"
 
 
 def test_scene_ids():
     return {
         f"{q['episode_id']}:{q['scene_index']}"
         for name in ("questions.json", "questions_40.json")
-        for q in json.loads((APP / "spike" / name).read_text())
+        for q in json.loads((REPO / "experiments" / name).read_text())
     }
 
 

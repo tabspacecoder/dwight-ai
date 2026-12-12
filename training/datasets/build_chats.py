@@ -1,7 +1,7 @@
 """Turn Dwight's scenes into multi-turn chats: everyone else is the user, Dwight is the assistant.
 
-    uv run python training/build_chats.py
-Writes dwight-ai/data/chats.json. Held-out test scenes are never used.
+    python3 training/datasets/build_chats.py
+Writes training/data/chats.json. Held-out test scenes are never used.
 """
 import json
 import re
@@ -9,13 +9,14 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).parent
-APP = HERE.parent
+HERE = Path(__file__).resolve().parent
+TRAINING = HERE.parent
+REPO = TRAINING.parent
 sys.path.insert(0, str(HERE))
 
 from final_test_items import FACTUAL  # noqa: E402
 
-OUTPUT = APP.parent / "data" / "chats.json"
+OUTPUT = TRAINING / "data" / "chats.json"
 MAX_EXCHANGES = 6
 MIN_EXCHANGES = 2
 MAX_CHARS = 2400
@@ -28,7 +29,7 @@ def clean(text):
 def held_out():
     ids = {sid for sid, *_ in FACTUAL}
     for name in ("questions.json", "questions_40.json"):
-        for q in json.loads((APP / "spike" / name).read_text()):
+        for q in json.loads((REPO / "experiments" / name).read_text()):
             ids.add(f"{q['episode_id']}:{q['scene_index']}")
     return ids
 
@@ -91,7 +92,7 @@ def windows(messages):
 
 
 def main():
-    episodes = json.loads((APP.parent.parent / "office.json").read_text())
+    episodes = json.loads((REPO.parent / "office.json").read_text())
     blocked = held_out()
     examples, skipped = [], Counter()
     for episode in episodes:

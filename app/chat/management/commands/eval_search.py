@@ -1,14 +1,16 @@
-import sys
+import json
+from pathlib import Path
 
-from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from chat import evaluation, rag
 
+EVAL_QUESTIONS = Path(__file__).resolve().parents[2] / "eval_questions.json"
+
 
 class Command(BaseCommand):
     help = (
-        "Score scene search on the held-out questions (training/final_test_items.py): how often the "
+        "Score scene search on the held-out questions (chat/eval_questions.json): how often the "
         "right scene is first, in the top 3 and in the top 10. Needs the embedding model in LM Studio."
     )
 
@@ -17,12 +19,12 @@ class Command(BaseCommand):
                             help="Exit with an error if hit@3 is below this fraction (for CI).")
 
     def handle(self, *args, **options):
-        sys.path.insert(0, str(settings.BASE_DIR / "training"))
-        from final_test_items import FACTUAL
+        factual = json.loads(EVAL_QUESTIONS.read_text())
 
         index = rag.load_index()
         ranks, misses = [], []
-        for scene_id, question, *_ in FACTUAL:
+        for item in factual:
+            scene_id, question = item["scene_id"], item["question"]
             vector = rag.embed([rag.QUERY_PREFIX + question])[0]
             found = index.search(question, vector, limit=10)
             rank = evaluation.rank_of(scene_id, found)

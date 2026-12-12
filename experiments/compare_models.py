@@ -1,7 +1,7 @@
 """Answer questions_40.json with one model at a time, then build a blind grading sheet.
 
-    uv run python spike/compare_models.py --model "dwight q8_0@q8_0"
-    uv run python spike/compare_models.py --grade
+    uv run --directory app python ../experiments/compare_models.py --model "dwight q8_0@q8_0"
+    uv run --directory app python ../experiments/compare_models.py --grade
 """
 import argparse
 import json
@@ -12,8 +12,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "app"))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
 import django

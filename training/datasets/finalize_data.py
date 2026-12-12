@@ -1,6 +1,6 @@
 """Regenerate the dialogue data, drop held-out scenes, and check for leakage across all training files.
 
-    uv run python training/finalize_data.py
+    python3 training/datasets/finalize_data.py
 """
 import json
 import re
@@ -9,9 +9,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).parent
-ROOT = HERE.parent.parent.parent  # the project root, above the dwight-ai repo: office.json, dwight-extract.py
-DATA = ROOT / "dwight-ai" / "data"
+HERE = Path(__file__).resolve().parent
+TRAINING = HERE.parent
+REPO = TRAINING.parent
+ROOT = REPO.parent  # the project root, above the dwight-ai repo: office.json, dwight-extract.py
+DATA = TRAINING / "data"
 sys.path.insert(0, str(HERE))
 from final_test_items import FACTUAL  # noqa: E402
 
@@ -19,7 +21,7 @@ from final_test_items import FACTUAL  # noqa: E402
 def held_out():
     ids = {sid for sid, *_ in FACTUAL}
     for name in ("questions.json", "questions_40.json"):
-        ids |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((HERE.parent / "spike" / name).read_text())}
+        ids |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((REPO / "experiments" / name).read_text())}
     return ids
 
 
@@ -31,7 +33,7 @@ def main():
         dialogue = json.loads((Path(tmp) / "dwight_finetuning.json").read_text())
 
     kept = [d for d in dialogue if f"{d['metadata']['episode_id']}:{d['metadata']['scene_index']}" not in blocked]
-    (ROOT / "dwight-ai" / "dwight_finetuning.json").write_text(json.dumps(kept, indent=2, ensure_ascii=False))
+    (DATA / "dwight_finetuning.json").write_text(json.dumps(kept, indent=2, ensure_ascii=False))
     print(f"dialogue: {len(dialogue)} extracted, {len(dialogue) - len(kept)} removed from held-out scenes, {len(kept)} kept")
 
     chats = json.loads((DATA / "chats.json").read_text())

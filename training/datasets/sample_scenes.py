@@ -1,16 +1,17 @@
-"""Print fresh candidate scenes for a hand-writing batch: python training/sample_scenes.py N"""
+"""Print fresh candidate scenes for a hand-writing batch: python3 training/datasets/sample_scenes.py N"""
 import glob, importlib.util, json, random, re, sys
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 from final_test_items import FACTUAL
 
 batch = int(sys.argv[1])
-episodes = json.loads((HERE.parent.parent.parent / "office.json").read_text())
+episodes = json.loads((REPO.parent / "office.json").read_text())
 used = {sid for sid, *_ in FACTUAL}
 for name in ("questions.json", "questions_40.json"):
-    used |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((HERE.parent / "spike" / name).read_text())}
+    used |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((REPO / "experiments" / name).read_text())}
 for path in glob.glob(str(HERE / "*_items*.py")):
     if "final_test" in path:
         continue

@@ -2,7 +2,7 @@
 """Throwaway test: does the model use a transcript passage placed in the prompt?
 
 Run with LM Studio's server started:
-    python3 spike/run_spike.py --url http://localhost:1234 --model <model id>
+    python3 experiments/run_spike.py --url http://localhost:1234 --model <model id>
 """
 
 import argparse

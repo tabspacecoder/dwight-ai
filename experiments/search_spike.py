@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Throwaway test: can search find the right scene for each question?
 
-    python3 spike/search_spike.py --url http://127.0.0.1:12345
+    python3 experiments/search_spike.py --url http://127.0.0.1:12345
 """
 
 import argparse
@@ -13,7 +13,7 @@ from array import array
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 CHUNK_CHARS = 1500
 
 # Each embedding model expects its own query and document prefixes.
@@ -25,7 +25,7 @@ MODELS = {
 
 def load_chunks():
     """Return (scene key, text) pairs, splitting long scenes on line boundaries."""
-    episodes = json.loads((HERE.parent.parent.parent / "office.json").read_text())
+    episodes = json.loads((HERE.parent.parent / "office.json").read_text())
     chunks = []
     for episode in episodes:
         for index, scene in enumerate(episode["scenes"]):
