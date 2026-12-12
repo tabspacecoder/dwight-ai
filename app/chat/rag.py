@@ -35,10 +35,13 @@ INSTRUCTION = (
 
 
 def post(path, payload):
+    headers = {"Content-Type": "application/json"}
+    if settings.LMSTUDIO_API_KEY:
+        headers["Authorization"] = f"Bearer {settings.LMSTUDIO_API_KEY}"
     request = urllib.request.Request(
         f"{settings.LMSTUDIO_URL}{path}",
         data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json"},
+        headers=headers,
     )
     with urllib.request.urlopen(request, timeout=settings.LMSTUDIO_TIMEOUT) as response:
         return json.load(response)

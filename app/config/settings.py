@@ -154,7 +154,8 @@ MAILERS = {
 
 # Local model server and search index
 LMSTUDIO_URL = os.environ.get('LMSTUDIO_URL', 'http://127.0.0.1:12345')
-CHAT_MODEL = os.environ.get('CHAT_MODEL', 'dwight-scene')
+LMSTUDIO_API_KEY = os.environ.get('LMSTUDIO_API_KEY', '')
+CHAT_MODEL = os.environ.get('CHAT_MODEL', 'dwight-schrute-gemma-4-e2b')
 EMBEDDING_MODEL = os.environ.get('EMBEDDING_MODEL', 'text-embedding-embeddinggemma-300m')
 # Seconds to wait for the model server before giving up (was a fixed 300).
 LMSTUDIO_TIMEOUT = float(os.environ.get('LMSTUDIO_TIMEOUT', '60'))

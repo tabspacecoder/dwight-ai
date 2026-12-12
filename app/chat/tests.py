@@ -75,6 +75,32 @@ class ApiTests(ApiTestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn("LM Studio", response.json()["error"])
 
+    def test_post_sends_bearer_token_only_when_configured(self):
+        captured = []
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b'{"ok": true}'
+
+        def fake_open(req, timeout):
+            captured.append(dict(req.header_items()))
+            return FakeResponse()
+
+        with patch("urllib.request.urlopen", side_effect=fake_open):
+            with override_settings(LMSTUDIO_API_KEY=""):
+                rag.post("/v1/models", {})
+            with override_settings(LMSTUDIO_API_KEY="secret-token"):
+                rag.post("/v1/models", {})
+
+        self.assertNotIn("Authorization", captured[0])
+        self.assertEqual(captured[1].get("Authorization"), "Bearer secret-token")
+
 
 class SearchTests(SimpleTestCase):
     def test_matching_scene_ranks_first(self):
