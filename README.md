@@ -1,4 +1,4 @@
-# dwight-ai
+# ASK DWIGHT
 
 **TL;DR:** Live at [askdwight.mugunthjc.dev](https://askdwight.mugunthjc.dev), with the trained weights and GGUFs hosted at [huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b](https://huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b). This is a non-commercial fan project that fine-tunes Gemma 4 E2B to talk like Dwight Schrute with no system prompt, pairs it with hybrid scene search over *The Office* transcripts in a Django + React app, and takes itself way too seriously.
 
