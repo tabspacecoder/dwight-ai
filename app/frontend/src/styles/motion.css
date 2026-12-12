@@ -1,14 +1,10 @@
 /* Every animation changes only transform and opacity. Values come from the design canvas boards. */
 
-/* Mascot: a slow bob on the full-size art, a tilt while searching, a nod on a reply, a shake on an error. */
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+/* Mascot: a tilt while searching, a nod on a reply, a shake on an error. The hero's own idle motion is its animated loop. */
 @keyframes tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-@keyframes hop { 0%, 70%, 100% { transform: rotate(0); } 76%, 86% { transform: rotate(-7deg); } 81% { transform: rotate(5deg); } }
 
 /* Mascot wrapper states */
 .mascot-wrap { display: inline-block; transform-origin: center bottom; }
-.mascot-wrap.full.idle { animation: bob 3.2s ease-in-out infinite; }
-.mascot-wrap.full.greeting { animation: hop 3.6s ease-in-out infinite; }
 .mascot-wrap.searching { animation: tilt 2s ease-in-out infinite; }
 .mascot-wrap.answering { animation: nod .6s cubic-bezier(.2, 1.5, .4, 1) 1; }
 .mascot-wrap.notfound { animation: shake .5s ease-in-out 1; }

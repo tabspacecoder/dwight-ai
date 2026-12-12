@@ -18,7 +18,7 @@ export default function Welcome({ onAsk, busy }) {
             style={{ animationName: pokes % 2 ? 'pop2' : 'pop' }}>{pokeLine(pokes)}</span>
           <button type="button" className="poke" aria-label="Poke Dwight" onClick={() => setPokes((n) => n + 1)} />
           <div className="swivel" style={spin}>
-            <Mascot size={150} greeting label="Mascot: a beet in a mustard shirt, arms crossed" />
+            <Mascot size={150} label="Mascot: a beet in a mustard shirt, arms crossed" />
           </div>
         </div>
         <h2>Ask anything about the office.</h2>

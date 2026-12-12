@@ -1,5 +1,6 @@
 import badges from './art/props/badges.webp'
 import beets from './art/props/beets.webp'
+import beetsLoop from './art/props/beets-loop.webp'
 import jello from './art/props/jello-stapler.webp'
 import mug from './art/props/mug.webp'
 import nameplate from './art/props/nameplate.webp'
@@ -14,7 +15,7 @@ import trophy from './art/props/trophy.webp'
 const PROPS = [
   { src: jello, width: 150, at: { left: '1.5%', top: '12%' }, r: '-6deg' },
   { src: badges, width: 150, at: { left: '2%', top: '31%' }, r: '4deg', delay: '-3s' },
-  { src: beets, width: 88, at: { left: '9%', top: '44%' }, r: '-5deg', delay: '-5s' },
+  { src: beets, loop: beetsLoop, width: 92, at: { left: '9%', top: '43%' }, r: '-5deg', delay: '-5s' },
   { src: paper, width: 130, at: { left: '1.5%', top: '62%' }, r: '5deg', delay: '-2s' },
   { src: pretzel, width: 120, at: { left: '7%', top: '80%' }, r: '-8deg', delay: '-6s' },
   { src: trophy, width: 84, at: { right: '2.5%', top: '11%' }, r: '7deg', delay: '-4s' },
@@ -40,10 +41,18 @@ export default function DeskDecor() {
     <div className="decor" aria-hidden="true">
       <Plane top="22%" width={120} height={60} color="#1f6f6b" opacity={0.34} />
       <Plane top="70%" width={96} height={48} color="#1c2330" opacity={0.22} delay="-9s" duration="21s" />
-      {PROPS.map((prop) => (
-        <img key={prop.src} className="prop" src={prop.src} alt="" draggable="false"
-          style={{ ...prop.at, '--w': prop.width, '--r': prop.r, animationDelay: prop.delay }} />
-      ))}
+      {PROPS.map((prop) => {
+        const style = { ...prop.at, '--w': prop.width, '--r': prop.r, animationDelay: prop.delay }
+        // A prop with a loop plays it, and shows its matching still for people who prefer reduced motion.
+        return prop.loop ? (
+          <picture key={prop.src}>
+            <source media="(prefers-reduced-motion: reduce)" srcSet={prop.src} />
+            <img className="prop" src={prop.loop} alt="" draggable="false" style={style} />
+          </picture>
+        ) : (
+          <img key={prop.src} className="prop" src={prop.src} alt="" draggable="false" style={style} />
+        )
+      })}
     </div>
   )
 }
