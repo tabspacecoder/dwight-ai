@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Icon from './Icon.jsx'
 import Mascot from './Mascot.jsx'
-import StatusTicker from './StatusTicker.jsx'
 import { ABOUT_URL, APP_NAME, GITHUB_URL, TAGLINE } from './constants.js'
 import { titleOf } from './chats.js'
 
@@ -50,7 +49,6 @@ export default function Sidebar({ chats, activeId, pendingId, open, phase, model
       <div className="model">
         <span className="eyebrow">MODEL</span>
         <span>{model}, LoRA fine-tune</span>
-        <StatusTicker />
       </div>
       <div className="footer-links">
         <div className="support" ref={slot} />

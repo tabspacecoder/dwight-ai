@@ -7,7 +7,6 @@ export const SUGGESTIONS = [
   'Where do you keep your Dundies?',
   'Have you shunned Andy Bernard?',
 ]
-export const STATUS_PHRASES = ['At my desk', 'In a meeting', 'Gone to lunch', 'Printer is jammed']
 export const POKE_LINES = [
   'Ask away.',
   'Mandatory fun starts now.',

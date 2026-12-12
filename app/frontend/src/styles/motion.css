@@ -22,9 +22,6 @@
 @keyframes filein { 0% { transform: translate(-26px, -12px) rotate(-14deg); opacity: 0; } 30% { opacity: 1; } 70% { transform: translate(0, 4px) rotate(0); opacity: 1; } 100% { transform: translate(0, 10px); opacity: 0; } }
 @keyframes drawer { 0%, 20%, 100% { transform: translateX(0); } 45%, 70% { transform: translateX(5px); } }
 
-/* Sidebar footer */
-@keyframes cycle { 0% { opacity: 0; transform: translateY(6px); } 4%, 22% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; transform: translateY(-6px); } }
-
 /* Send button */
 @keyframes takeoff { 0% { transform: none; opacity: 1; } 55% { transform: translateY(-16px) rotate(8deg); opacity: 0; } 56% { transform: translateY(14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 
