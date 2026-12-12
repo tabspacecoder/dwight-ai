@@ -16,6 +16,13 @@ REPORTS_PER_MINUTE = 60
 
 # Anything else (an email address, markup) is not a source name and is ignored.
 _SOURCE = re.compile(r"[a-z0-9][a-z0-9 ._-]{0,99}")
+# One name per place, whichever address or app it sends visitors from.
+PLACES = {
+    "linkedin": ("linkedin.com", "lnkd.in", "com.linkedin.android"),
+    "x": ("x.com", "t.co", "twitter.com", "twitter", "com.twitter.android"),
+    "github": ("github.com", "com.github.android"),
+    "website": ("mugunthjc.dev",),
+}
 _BOT = re.compile(r"bot\b|crawl|spider|slurp|headless|facebookexternalhit", re.IGNORECASE)
 
 
@@ -34,11 +41,19 @@ def _clean(value):
     return value if _SOURCE.fullmatch(value) else ""
 
 
+def _name(source):
+    """The place's name if it is one we know (subdomains included), else the source unchanged."""
+    for name, domains in PLACES.items():
+        if any(source == domain or source.endswith("." + domain) for domain in domains):
+            return name
+    return source
+
+
 def source_of(utm, referrer, host):
     """A utm_source tag if the link had one, else the referring site, else "direct"."""
     own = host.split(":")[0].lower().removeprefix("www.")
     referrer = _clean(referrer)
-    return _clean(utm) or (referrer if referrer != own else "") or "direct"
+    return _name(_clean(utm) or (referrer if referrer != own else "") or "direct")
 
 
 def purge(now=None):

@@ -26,7 +26,7 @@ class VisitApiTests(TestCase):
         response = self.report(PHONE, referrer="www.linkedin.com")
         self.assertEqual(response.status_code, 204)
         visit = Visit.objects.get()
-        self.assertEqual((visit.source, visit.device, visit.seconds), ("linkedin.com", "phone", 0))
+        self.assertEqual((visit.source, visit.device, visit.seconds), ("linkedin", "phone", 0))
 
     def test_later_reports_grow_the_time_and_never_shrink_it(self):
         self.report(seconds=0, referrer="news.ycombinator.com")
@@ -44,6 +44,13 @@ class VisitApiTests(TestCase):
     def test_utm_source_wins_over_referrer(self):
         self.report(referrer="t.co", utm="Resume")
         self.assertEqual(Visit.objects.get().source, "resume")
+
+    def test_known_places_share_one_name_however_the_visitor_arrived(self):
+        for referrer, utm, name in (
+                ("www.linkedin.com", "", "linkedin"), ("lnkd.in", "", "linkedin"), ("com.linkedin.android", "", "linkedin"),
+                ("t.co", "", "x"), ("x.com", "", "x"), ("", "twitter", "x"), ("github.com", "", "github"),
+                ("mugunthjc.dev", "", "website"), ("", "Website", "website"), ("netflix.com", "", "netflix.com")):
+            self.assertEqual(visits.source_of(utm, referrer, "testserver"), name, (referrer, utm))
 
     def test_own_host_empty_and_junk_count_as_direct(self):
         for number, body in enumerate(({"referrer": "testserver"}, {}, {"referrer": "<script>", "utm": "a@b.com"})):
