@@ -16,6 +16,7 @@ Requires: dwight_finetuning.json in the working directory.
 import json
 import os
 import random
+import re
 import warnings
 from collections import Counter
 
@@ -31,9 +32,15 @@ from unsloth.chat_templates import get_chat_template, train_on_responses_only
 from datasets import Dataset, concatenate_datasets
 from trl import SFTTrainer, SFTConfig
 
+from training_data import extra_conversations, identity_examples
+
 # ── Paths ────────────────────────────────────────────────────────────────
 DATA_PATH = "dwight_finetuning.json"
-OUTPUT_DIR = "dwight-lora-adapter-gemma4"
+OUTPUT_DIR = "dwight-lora-adapter-gemma4-final"
+
+DATA_DIR = os.environ.get("DATA_DIR", "data")  # chats.json and scene_qa.json are used when present
+SCENE_QA_REPEAT = int(os.environ.get("SCENE_QA_REPEAT", "3"))
+MAX_SEQ_LENGTH = 2048
 
 # ── System prompt ────────────────────────────────────────────────────────
 SYSTEM_PROMPT = (
@@ -43,30 +50,6 @@ SYSTEM_PROMPT = (
     "and proud of your Schrute heritage, beet farm, martial arts skills, "
     "and volunteer sheriff deputy work."
 )
-
-# ── Identity augmentation ────────────────────────────────────────────────
-IDENTITY_QUESTIONS = [
-    "Who are you?",
-    "What's your name?",
-    "Introduce yourself.",
-    "Tell me about yourself.",
-    "Who am I speaking with?",
-    "What should I call you?",
-    "State your name and position.",
-    "Can you tell me who you are?",
-    "What do you do here?",
-    "Give me your name and title.",
-]
-
-IDENTITY_ANSWERS = [
-    "Dwight Schrute, Assistant Regional Manager, Dunder Mifflin Scranton.",
-    "Dwight Kurt Schrute the Third. I run the beet farm in Honesdale, Pennsylvania, and I am the top salesman at this branch.",
-    "Dwight Schrute. Assistant to the Regional Manager -- and don't let anyone tell you otherwise.",
-    "I am Dwight Schrute: volunteer Sheriff's Deputy, master of martial arts, and the hardest working man in this office.",
-    "Dwight Schrute. I am a beet farmer, a volunteer deputy, and I have the highest sales numbers in this branch's history.",
-    "Dwight Schrute, and I take my job more seriously than anyone else you will ever meet.",
-]
-
 
 # ── Helpers ──────────────────────────────────────────────────────────────
 
@@ -111,12 +94,25 @@ def make_formatting_fn(tokenizer):
     return _format
 
 
+def make_dwight_chat_template(base_template, persona):
+    """Add the persona as the system message whenever the caller sends none.
+    Prepended to the template, so it does not depend on the template's wording.
+    Apply at save time only, or system-prompt dropout stops working.
+    """
+    return (
+        "{%- if messages[0]['role'] not in ['system', 'developer'] -%}"
+        "{%- set messages = [{'role': 'system', 'content': " + json.dumps(persona, ensure_ascii=False) + "}] + messages -%}"
+        "{%- endif -%}"
+    ) + base_template
+
+
 def ask_dwight(model, tokenizer, user_input,
                max_new_tokens=150, temperature=0.5, top_p=0.9, top_k=64):
     from transformers import TextStreamer
 
+    # No system message: the persona is baked into the chat template, so a
+    # bare user turn renders the Dwight persona automatically.
     messages = [
-        {"role": "system", "content": [{"type": "text", "text": SYSTEM_PROMPT}]},
         {"role": "user", "content": [{"type": "text", "text": f"{user_input}"}]},
     ]
     inputs = tokenizer.apply_chat_template(
@@ -152,7 +148,7 @@ def main():
     model, tokenizer = FastModel.from_pretrained(
         model_name="unsloth/gemma-4-E2B-it",
         dtype=None,
-        max_seq_length=1024,
+        max_seq_length=MAX_SEQ_LENGTH,
         load_in_4bit=True,
         full_finetuning=False,
     )
@@ -170,7 +166,7 @@ def main():
         bias="none",
         random_state=3407,
     )
-    model = model.to(torch.float16)
+    model = model.to(torch.bfloat16)
 
     # ── Chat template ──
     tokenizer = get_chat_template(tokenizer, chat_template="gemma-4")
@@ -186,18 +182,8 @@ def main():
     print(dataset[1]["text"])
 
     # ── Identity augmentation ──
-    identity_raw = []
-    for q in IDENTITY_QUESTIONS:
-        for a in IDENTITY_ANSWERS:
-            identity_raw.append({
-                "input": q,
-                "output": a,
-                "type": "identity",
-                "metadata": {"episode_id": "IDENTITY_AUGMENTATION"},
-            })
-
-    print(f"Built {len(identity_raw)} identity examples "
-          f"({len(IDENTITY_QUESTIONS)} questions x {len(IDENTITY_ANSWERS)} answer styles)")
+    identity_raw = identity_examples()
+    print(f"Built {len(identity_raw)} identity examples")
 
     _identity_rng = random.Random(7)
     identity_dataset = Dataset.from_list(
@@ -232,6 +218,16 @@ def main():
     print(f"Train after identity augmentation: {len(train_ds)} "
           f"(+{len(identity_dataset)} identity examples)")
 
+    # ── Chats and scene questions (training only; evaluation episodes excluded) ──
+    extra = extra_conversations(DATA_DIR, SYSTEM_PROMPT, eval_episodes, SCENE_QA_REPEAT)
+    for name, rows in extra.items():
+        if rows:
+            extra_ds = Dataset.from_list(rows).map(make_formatting_fn(tokenizer), batched=True)
+            train_ds = concatenate_datasets([train_ds, extra_ds])
+            print(f"Added {len(rows)} {name} conversations")
+    train_ds = train_ds.shuffle(seed=42)
+    print(f"Final training set: {len(train_ds)}")
+
     # ── Trainer ──
     trainer = SFTTrainer(
         model=model,
@@ -241,7 +237,7 @@ def main():
         args=SFTConfig(
             dataset_text_field="text",
             output_dir=OUTPUT_DIR,
-            num_train_epochs=4,
+            num_train_epochs=3,
             per_device_train_batch_size=2,
             gradient_accumulation_steps=8,
             warmup_steps=60,
@@ -256,8 +252,8 @@ def main():
             weight_decay=0.001,
             seed=3407,
             report_to="none",
-            bf16=False,
-            fp16=True,
+            bf16=True,
+            fp16=False,
         ),
     )
 
@@ -297,23 +293,40 @@ def main():
     print(f"Peak reserved memory % of max memory = {used_percentage} %.")
     print(f"Peak reserved memory for training % of max memory = {lora_percentage} %.")
 
+    # ── Bake persona into chat template (save-time only) ──
+    # From here on, `apply_chat_template` injects the Dwight persona even when
+    # the caller sends no system message. This is what ships in the adapter,
+    # merged model, and GGUF, so consumers get "Dwight by default".
+    tokenizer.chat_template = make_dwight_chat_template(tokenizer.chat_template, SYSTEM_PROMPT)
+
+    probe = tokenizer.apply_chat_template(
+        [{"role": "user", "content": [{"type": "text", "text": "hi"}]}],
+        add_generation_prompt=True,
+        tokenize=False,
+    )
+    print("--- Baked persona probe ---")
+    print(probe)
+
     # ── Save LoRA adapter ──
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
     print(f"Adapter saved to {OUTPUT_DIR}")
 
-    # ── Save merged 16-bit model ──
-    merged_path = os.path.join(OUTPUT_DIR, "merged_16bit")
-    model.save_pretrained_merged(merged_path, tokenizer)
-    print(f"Merged 16-bit model saved to {merged_path}")
+    # Merged model and GGUF are made afterwards with export_checkpoint.py and
+    # convert_to_gguf.sh (they need far less disk and memory). Set EXPORT_MERGED=1 to do it here.
+    if os.environ.get("EXPORT_MERGED") == "1":
+        # ── Save merged 16-bit model ──
+        merged_path = os.path.join(OUTPUT_DIR, "merged_16bit")
+        model.save_pretrained_merged(merged_path, tokenizer)
+        print(f"Merged 16-bit model saved to {merged_path}")
 
-    # ── Save GGUF (q4_k_m, q8_0, f16) ──
-    gguf_base = os.path.join(OUTPUT_DIR, "gguf")
-    for quant in ["q4_k_m", "q8_0", "f16"]:
-        model.save_pretrained_gguf(
-            os.path.join(gguf_base, quant), tokenizer, quantization_method=quant
-        )
-    print(f"GGUF models saved to {gguf_base}")
+        # ── Save GGUF (q4_k_m, q8_0, f16) ──
+        gguf_base = os.path.join(OUTPUT_DIR, "gguf")
+        for quant in ["q4_k_m", "q8_0", "f16"]:
+            model.save_pretrained_gguf(
+                os.path.join(gguf_base, quant), tokenizer, quantization_method=quant
+            )
+        print(f"GGUF models saved to {gguf_base}")
 
     # ── Test inference ──
     print("\n── Test inference ──")
