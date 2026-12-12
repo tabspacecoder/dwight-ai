@@ -1,6 +1,6 @@
 # dwight-ai
 
-**TL;DR:** Live at [askdwight.mugunthjc.dev](https://askdwight.mugunthjc.dev). This is a non-commercial fan project that fine-tunes Gemma 4 E2B to talk like Dwight Schrute with no system prompt, pairs it with hybrid scene search over *The Office* transcripts in a Django + React app, and takes itself way too seriously.
+**TL;DR:** Live at [askdwight.mugunthjc.dev](https://askdwight.mugunthjc.dev), with the trained weights and GGUFs hosted at [huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b](https://huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b). This is a non-commercial fan project that fine-tunes Gemma 4 E2B to talk like Dwight Schrute with no system prompt, pairs it with hybrid scene search over *The Office* transcripts in a Django + React app, and takes itself way too seriously.
 
 Yes, you are reading the **Technical Whitepaper of the Repo**. Most people LoRA-tune a small model on sitcom lines, drop a GGUF in a folder, and call it a weekend. Here we have three Gemma 4 training runs, an anti-leakage dataset pipeline, a save-time Jinja template hack, a memory-sliced Q8_0 quantizer, hybrid BM25 + dense vector retrieval, Langfuse OpenTelemetry tracing, and a React frontend guarded by an animated maroon beet. *Identity theft is not a joke, Jim, and neither is hybrid retrieval.*
 
@@ -47,15 +47,17 @@ Dataset builders and `manage.py build_index` expect `office.json` (and `dwight-e
 
 ## Gemma 4 training (`training/`)
 
-Every training run in this project used **`unsloth/gemma-4-E2B-it`** on remote CUDA GPUs (an NVIDIA H200 at `/home/renku/work/dwight-ai/` and Google Colab GPUs). Unsloth needs CUDA, so nothing trains locally on macOS.
+Every training run in this project used **`unsloth/gemma-4-E2B-it`** on remote CUDA GPUs (NVIDIA H200 and Google Colab GPUs). Unsloth needs CUDA, so nothing trains locally on macOS.
 
-### Three runs to get here
+The trained models are available in the Hugging Face repo: [https://huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b](https://huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b). It includes the merged 16-bit safetensors weights along with `q4_k_m`, `q8_0`, and `f16` GGUF exports (each with `mmproj` and a `Modelfile`).
 
-The first Gemma 4 port (`dwight-lora-adapter-gemma4`, 4 epochs, `MAX_SEQ_LENGTH=1024`) trained on dialogue continuation plus 60 identity pairs. Merged weights answered as Dwight, then the exported GGUF promptly introduced itself as Gemma 4 because thinking mode bypassed the persona unless `reasoning_effort: "none"` was passed. It also hallucinated show facts (`0/10` without a scene; `30/40` given / `32/40` searched).
+### How training evolved
 
-Run 2 (`dwight-scene` in `dwight-lora-adapter-gemma4-scene/`) added 99 hand-written scene Q&A items (`scene_qa_pilot.json` repeated 5x, `MAX_SEQ_LENGTH=2048`) and fixed the save-time template injection so Dwight stayed in character even with thinking on. Scene-reading jumped from `28/40` to `37/40` auto-scored given the right scene (`36/40` via search), hit `59/60` on the 60-question held-out set, and declined `10/12` unanswerable questions.
+An initial Gemma 4 port (4 epochs, `MAX_SEQ_LENGTH=1024`) trained only on dialogue continuation plus 60 identity pairs. Merged weights answered as Dwight, then the exported GGUF promptly introduced itself as Gemma 4 because thinking mode bypassed the persona unless `reasoning_effort: "none"` was passed. It also hallucinated show facts (`0/10` without a scene; `30/40` given / `32/40` searched).
 
-Run 3 (`dwight-final` in `dwight-lora-adapter-gemma4-final/`) trained for 3 epochs at `MAX_SEQ_LENGTH=2048` on the full multi-dataset mix. We exported 16-bit merged safetensors plus `q4_k_m`, `q8_0`, and `f16` GGUFs (each with `mmproj` and a `Modelfile`) to Hugging Face under `tabspacecoder/dwight-schrute-gemma-4-e2b`.
+Adding 99 hand-written scene Q&A items (`scene_qa_pilot.json` repeated 5x, `MAX_SEQ_LENGTH=2048`) and fixing the save-time template injection kept Dwight in character even with thinking enabled. Scene-reading jumped from `28/40` to `37/40` auto-scored given the right scene (`36/40` via search), hit `59/60` on the 60-question held-out set, and declined `10/12` unanswerable questions.
+
+The final release trained for 3 epochs at `MAX_SEQ_LENGTH=2048` on the full multi-dataset mix below and was published to [https://huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b](https://huggingface.co/tabspacecoder/dwight-schrute-gemma-4-e2b).
 
 ### Dataset mix and leakage checks
 
@@ -120,14 +122,14 @@ React 19 + Vite 8 styled with `Bangers`, `Comic Neue`, `Inter`, `IBM Plex Mono`,
 
 ## Numbers (`experiments/` and held-out evals)
 
-| Run / Component | Benchmark | Result | Notes |
+| Model stage | Benchmark | Result | Notes |
 |---|---|---|---|
-| Initial Gemma 4 E2B | 40Q blind (given / search) | `30/40` / `32/40` | Untuned Gemma 4 E2B scored `38/40` / `36/40` |
-| `dwight-scene` | 40Q auto (given / search) | `37/40` / `36/40` | `59/60` on final held-out factual set |
-| `dwight-final` | 60 held-out factual (given) | `60/60` | Hand-graded |
-| `dwight-final` | 60 held-out factual (E2E app) | `58/60` | Search `hit@3` = `97%` (`58/60`); misses: Oscar's craft, Michael's sweetener |
-| `dwight-final` | 12 unanswerable prompts | `10/12` declined | Invented answers for Dwight's airline and Angela's first cat |
-| `dwight-final` | 20 banter openers | ~50% on-mark | Roughly half ramble or invent facts |
+| Dialogue-only baseline | 40Q blind (given / search) | `30/40` / `32/40` | Untuned Gemma 4 E2B scored `38/40` / `36/40` |
+| Pilot scene-QA run | 40Q auto (given / search) | `37/40` / `36/40` | `59/60` on final held-out factual set |
+| Released model | 60 held-out factual (given) | `60/60` | Hand-graded |
+| Released model | 60 held-out factual (E2E app) | `58/60` | Search `hit@3` = `97%` (`58/60`); misses: Oscar's craft, Michael's sweetener |
+| Released model | 12 unanswerable prompts | `10/12` declined | Invented answers for Dwight's airline and Angela's first cat |
+| Released model | 20 banter openers | ~50% on-mark | Roughly half ramble or invent facts |
 
 Caveat: `BM25_WEIGHT = 0.4` was tuned using those 60 held-out questions, so `97%` `hit@3` is optimistic on completely unseen queries.
 
@@ -186,6 +188,6 @@ uv run --directory app python ../experiments/prompt_spike.py test careful
 
 ## Known warts
 
-`is_factual()` relies on `>= 4` words starting with a `QUESTION_WORDS` token, so `"Bear?"` skips search while `"Are you scared of bears?"` triggers it. `followup` routing, Ollama `Modelfile`s, multimodal inputs, and direct `transformers` loading from Hugging Face are still untested on `dwight-final`. Pure banter still rambles or invents claims roughly half the time. And while the code is MIT-licensed, the transcripts are copyrighted.
+`is_factual()` relies on `>= 4` words starting with a `QUESTION_WORDS` token, so `"Bear?"` skips search while `"Are you scared of bears?"` triggers it. `followup` routing, Ollama `Modelfile`s, multimodal inputs, and direct `transformers` loading from Hugging Face are still untested on the released artifacts. Pure banter still rambles or invents claims roughly half the time. And while the code is MIT-licensed, the transcripts are copyrighted.
 
 *Bears. Beets. Battlestar Galactica.*
