@@ -26,7 +26,7 @@ from django.conf import settings
 from chat import rag
 from final_test_items import FACTUAL, UNANSWERABLE as TEST_UNANSWERABLE
 
-OUTPUT = APP.parent / "dwight-ai" / "data" / "scene_qa.json"
+OUTPUT = APP.parent / "data" / "scene_qa.json"
 PARTS = ["pilot_items.py"] + sorted(Path(p).name for p in glob.glob(str(HERE / "scene_items_*.py")))
 
 

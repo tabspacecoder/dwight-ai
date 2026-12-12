@@ -7,7 +7,7 @@ sys.path.insert(0, str(HERE))
 from final_test_items import FACTUAL
 
 batch = int(sys.argv[1])
-episodes = json.loads((HERE.parent.parent / "office.json").read_text())
+episodes = json.loads((HERE.parent.parent.parent / "office.json").read_text())
 used = {sid for sid, *_ in FACTUAL}
 for name in ("questions.json", "questions_40.json"):
     used |= {f"{q['episode_id']}:{q['scene_index']}" for q in json.loads((HERE.parent / "spike" / name).read_text())}

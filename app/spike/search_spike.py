@@ -25,7 +25,7 @@ MODELS = {
 
 def load_chunks():
     """Return (scene key, text) pairs, splitting long scenes on line boundaries."""
-    episodes = json.loads((HERE.parent.parent / "office.json").read_text())
+    episodes = json.loads((HERE.parent.parent.parent / "office.json").read_text())
     chunks = []
     for episode in episodes:
         for index, scene in enumerate(episode["scenes"]):

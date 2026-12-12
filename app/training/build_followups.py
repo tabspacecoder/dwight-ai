@@ -27,7 +27,7 @@ from django.conf import settings
 from chat import rag
 from final_test_items import FACTUAL, UNANSWERABLE as TEST_UNANSWERABLE
 
-OUTPUT = APP.parent / "dwight-ai" / "data" / "followups.json"
+OUTPUT = APP.parent / "data" / "followups.json"
 
 
 def load(path):

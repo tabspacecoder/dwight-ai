@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 
 from final_test_items import FACTUAL  # noqa: E402
 
-OUTPUT = APP.parent / "dwight-ai" / "data" / "chats.json"
+OUTPUT = APP.parent / "data" / "chats.json"
 MAX_EXCHANGES = 6
 MIN_EXCHANGES = 2
 MAX_CHARS = 2400
@@ -91,7 +91,7 @@ def windows(messages):
 
 
 def main():
-    episodes = json.loads((APP.parent / "office.json").read_text())
+    episodes = json.loads((APP.parent.parent / "office.json").read_text())
     blocked = held_out()
     examples, skipped = [], Counter()
     for episode in episodes:

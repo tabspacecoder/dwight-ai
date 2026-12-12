@@ -26,7 +26,7 @@ from django.conf import settings
 from chat import rag
 from pilot_items import ANSWERABLE, UNANSWERABLE
 
-OUTPUT = APP.parent / "dwight-ai" / "data" / "scene_qa_pilot.json"
+OUTPUT = APP.parent / "data" / "scene_qa_pilot.json"
 
 
 def test_scene_ids():

@@ -49,7 +49,7 @@ def dev():
     sys.path.insert(0, str(HERE.parent / "training"))
     from pilot_items import ANSWERABLE
 
-    data = json.loads((HERE.parent.parent / "dwight-ai/data/scene_qa_pilot.json").read_text())
+    data = json.loads((HERE.parent.parent / "data/scene_qa_pilot.json").read_text())
     expected = [item[2] for item in ANSWERABLE]
     results = {}
     for name, system in SYSTEMS.items():

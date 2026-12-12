@@ -170,5 +170,6 @@ LOGGING = {
     'handlers': {'console': {'class': 'logging.StreamHandler', 'formatter': 'plain'}},
     'loggers': {'chat': {'handlers': ['console'], 'level': os.environ.get('LOG_LEVEL', 'INFO')}},
 }
-TRANSCRIPTS_PATH = BASE_DIR.parent / 'office.json'
+# office.json sits at the project root, above the dwight-ai repo; set TRANSCRIPTS_PATH to use another copy.
+TRANSCRIPTS_PATH = Path(os.environ.get('TRANSCRIPTS_PATH', BASE_DIR.parent.parent / 'office.json'))
 INDEX_DIR = BASE_DIR / 'index'

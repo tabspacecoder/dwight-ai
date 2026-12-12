@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ROOT = HERE.parent.parent
+ROOT = HERE.parent.parent.parent  # the project root, above the dwight-ai repo: office.json, dwight-extract.py
 DATA = ROOT / "dwight-ai" / "data"
 sys.path.insert(0, str(HERE))
 from final_test_items import FACTUAL  # noqa: E402
