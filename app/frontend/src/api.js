@@ -1,8 +1,9 @@
+export const csrfToken = () => document.cookie.match(/csrftoken=([^;]+)/)?.[1] ?? ''
+
 export async function askDwight(question, history, sessionId) {
-  const token = document.cookie.match(/csrftoken=([^;]+)/)?.[1] ?? ''
   const response = await fetch('/api/ask', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': token },
+    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken() },
     body: JSON.stringify({ question, history, session_id: sessionId }),
   })
   const data = await response.json().catch(() => ({}))

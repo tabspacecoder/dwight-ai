@@ -10,5 +10,7 @@ import './styles/motion.css'
 
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { trackVisit } from './analytics.js'
 
+trackVisit()
 createRoot(document.getElementById('root')).render(<App />)
