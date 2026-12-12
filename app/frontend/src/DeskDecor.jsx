@@ -9,6 +9,7 @@ import schruteBuck from './art/props/schrute-buck.webp'
 import trophy from './art/props/trophy.webp'
 
 // Office-flavoured stickers drifting behind the empty state, in the side margins of the 720 px column.
+// `width` is the full-size width in px; the styles scale it down as the window narrows.
 // All of it is aria-hidden and ignores the pointer.
 const PROPS = [
   { src: jello, width: 150, at: { left: '1.5%', top: '12%' }, r: '-6deg' },
@@ -40,8 +41,8 @@ export default function DeskDecor() {
       <Plane top="22%" width={120} height={60} color="#1f6f6b" opacity={0.34} />
       <Plane top="70%" width={96} height={48} color="#1c2330" opacity={0.22} delay="-9s" duration="21s" />
       {PROPS.map((prop) => (
-        <img key={prop.src} className="prop" src={prop.src} alt="" width={prop.width} draggable="false"
-          style={{ ...prop.at, '--r': prop.r, animationDelay: prop.delay }} />
+        <img key={prop.src} className="prop" src={prop.src} alt="" draggable="false"
+          style={{ ...prop.at, '--w': prop.width, '--r': prop.r, animationDelay: prop.delay }} />
       ))}
     </div>
   )

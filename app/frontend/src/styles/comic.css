@@ -159,10 +159,13 @@
 /* Empty-state decoration */
 .decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .plane { position: absolute; left: -130px; animation: cross 16s linear infinite; }
-.prop { position: absolute; height: auto; user-select: none; animation: drift 9s ease-in-out infinite; }
-/* The stickers need room on both sides of the 720 px column; measure the column, not the window. */
+.prop { position: absolute; width: calc(var(--w) * var(--k, 1) * 1px); height: auto; user-select: none; animation: drift 9s ease-in-out infinite; }
+/* Measure the column, not the window: the sidebar takes 300 px of it. */
 .conversation.empty { container-type: inline-size; }
-@container (max-width: 1099px) { .prop { display: none; } }
+/* As the column narrows the stickers shrink and fade, tucking behind the page's boxes; they go away on small screens. */
+@container (max-width: 1099px) { .prop { --k: .72; opacity: .65; } }
+@container (max-width: 859px) { .prop { --k: .5; opacity: .5; } }
+@container (max-width: 639px) { .prop { display: none; } }
 
 /* First-visit notice */
 .notice { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 28px 28px 24px; overflow-y: auto; background: var(--halftone-yellow), var(--panel); color: var(--ink); animation: bpop .5s cubic-bezier(.2, 1.5, .4, 1) backwards; }
