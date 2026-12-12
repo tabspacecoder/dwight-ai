@@ -44,6 +44,12 @@
 .chat-row:is(:hover, .active, :focus-within) .chat-delete { opacity: 1; }
 .chat-row:is(:hover, .active, :focus-within) .chat-delete:disabled { opacity: .4; }
 .model { display: flex; flex-direction: column; gap: 2px; padding-top: 16px; border-top: 3px dashed var(--ink); font-size: 13px; }
+/* Buy Me a Coffee: its script sets its own font with !important, so these rules are more specific. */
+.support:empty { display: none; }
+.support .bmc-btn-container { display: block; }
+.support .bmc-btn { width: 100%; min-width: 0; height: 48px; padding: 0 12px; justify-content: center; font-size: 16px; font-family: var(--body) !important; font-weight: 700 !important; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.support .bmc-btn-text { flex: 0 1 auto; width: auto; min-width: 0; margin-left: 8px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; font-family: var(--body) !important; font-weight: 700 !important; }
+.support .bmc-btn svg { height: 28px !important; }
 .status { position: relative; height: 20px; margin-top: 6px; font-size: 12px; color: var(--muted); }
 .status span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; animation: cycle 12s infinite; }
 .status span:nth-of-type(2) { animation-delay: 3s; }

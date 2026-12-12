@@ -8,6 +8,11 @@
 </head>
 <body>
   <div id="root" data-model="{{ model }}"></div>
+  {# Buy Me a Coffee draws its button with document.writeln, so the script has to sit here, parsed #}
+  {# with the page. The sidebar moves the finished button into its footer (see Sidebar.jsx). #}
+  <div id="bmc-source" class="bmc-wrap" hidden>
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="tabspacecoder" data-color="#FFDD00" data-emoji="☕" data-font="Comic" data-text="Buy me a peace of mind" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
+  </div>
   <script type="module" src="{% static 'chat/app.js' %}"></script>
 </body>
 </html>
