@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AskDwight</title>
   <link rel="stylesheet" href="{% static 'chat/main.css' %}">
+  {# Visitor analytics (Umami, cookieless). Production only, so local use is not counted. #}
+  {% if analytics %}<script defer src="https://cloud.umami.is/script.js" data-website-id="823a7dc4-aab9-4b8d-9558-d6ad42fbcf44"></script>{% endif %}
 </head>
 <body>
   <div id="root" data-model="{{ model }}"></div>

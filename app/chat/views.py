@@ -33,7 +33,7 @@ def clean_history(raw):
 @require_GET
 @ensure_csrf_cookie
 def home(request):
-    return render(request, "chat/home.html", {"model": settings.CHAT_MODEL})
+    return render(request, "chat/home.html", {"model": settings.CHAT_MODEL, "analytics": settings.PRODUCTION})
 
 
 @require_GET
