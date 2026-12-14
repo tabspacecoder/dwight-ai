@@ -34,6 +34,12 @@ class ApiTests(ApiTestCase):
         self.assertContains(response, 'id="root"')
         self.assertIn("csrftoken", response.cookies)
 
+    def test_analytics_script_is_in_production_only(self):
+        with override_settings(PRODUCTION=False):
+            self.assertNotContains(self.client.get("/"), "cloud.umami.is")
+        with override_settings(PRODUCTION=True):
+            self.assertContains(self.client.get("/"), "cloud.umami.is/script.js")
+
     def test_returns_answer_and_sources(self):
         with patch.object(rag, "answer", return_value=("Black bear.", [SOURCE])):
             data = self.ask({"question": "What kind of bear is best?"}).json()
