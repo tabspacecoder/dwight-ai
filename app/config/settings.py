@@ -170,6 +170,8 @@ BLOCKLIST_PATH = BASE_DIR / 'chat' / 'blocklist.txt'
 LANGFUSE_ENABLED = bool(os.environ.get('LANGFUSE_PUBLIC_KEY') and os.environ.get('LANGFUSE_SECRET_KEY')
                         and sys.argv[1:2] != ['test'])
 LANGFUSE_ENVIRONMENT = os.environ.get('LANGFUSE_TRACING_ENVIRONMENT', 'production' if PRODUCTION else 'development')
+# Send each trace before responding. Vercel sets VERCEL; its functions freeze between requests.
+LANGFUSE_FLUSH = LANGFUSE_ENABLED and 'VERCEL' in os.environ
 # Names the service on each trace (otherwise "unknown_service:python").
 os.environ.setdefault('OTEL_SERVICE_NAME', 'ask-dwight')
 

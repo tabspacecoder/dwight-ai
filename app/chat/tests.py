@@ -306,3 +306,11 @@ class TracingTests(ApiTestCase):
         self.assertEqual(data["answer"], safety.REFUSAL)
         self.assertIn("negro", generation["langfuse.observation.output"])
         self.assertNotIn("negro", root["langfuse.observation.output"])
+
+    def test_serverless_sends_the_trace_before_the_response_returns(self):
+        """Vercel freezes the function after responding, which stalls the SDK's background sender."""
+        with override_settings(LANGFUSE_FLUSH=True), patch.object(rag, "chat", return_value="ok"), \
+                patch.object(self.langfuse, "flush", wraps=self.langfuse.flush) as flush:
+            self.client.post("/api/ask", {"question": "hello there"}, content_type="application/json")
+        flush.assert_called_once()
+        self.assertIn("answer-question", [s.name for s in self.spans.get_finished_spans()])
